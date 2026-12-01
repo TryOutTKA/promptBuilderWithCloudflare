@@ -455,8 +455,9 @@
     }
 
     .field-group textarea {
-      min-height: 92px;
+      min-height: 52px;
       resize: vertical;
+      overflow-y: hidden;
     }
 
     /* Opsi Vertikal Penuh */
@@ -1158,6 +1159,75 @@
       accent-color: #facc15;
     }
 
+    .builder-inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    @media (min-width: 1001px) {
+      body[data-builder-layout="split"] .main-container {
+        display: grid;
+        grid-template-columns: minmax(0, 70%) minmax(0, calc(30% - 20px));
+        gap: 20px;
+        align-items: start;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col {
+        position: sticky;
+        top: calc(var(--sticky-header-h, 112px) + 10px);
+        max-height: calc(100vh - var(--sticky-header-h, 112px) - 20px);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        min-width: 0;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .prompt-output-pre {
+        order: -3;
+        flex: 1 1 auto;
+        min-height: 260px;
+        max-height: calc(100vh - var(--sticky-header-h, 112px) - 155px);
+        margin: 0 0 10px 0;
+        overflow-y: auto;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .bottom-action-row {
+        order: -2;
+        margin: 0 0 8px 0;
+        gap: 8px;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .bottom-action-row button {
+        padding: 8px 12px;
+        font-size: calc(13.5px * var(--fs-scale));
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .section-top-bar {
+        order: 1;
+        margin: 6px 0 8px;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .callout-box {
+        order: 2;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        font-size: calc(13.5px * var(--fs-scale));
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .card-footer-bar {
+        order: -1;
+        margin: 0 0 8px 0;
+        padding-top: 8px;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col.is-highlight-pulse {
+        box-shadow: 0 0 0 4px var(--accent-yellow);
+      }
+    }
+
     /* Responsif & Cetak A4 */
     @media (max-width: 768px) {
       .sticky-header {
@@ -1192,6 +1262,16 @@
         background: #ffffff;
         font-size: 13pt;
         line-height: 1.5;
+      }
+
+      body[data-builder-layout="split"] .main-container {
+        display: block;
+      }
+
+      .prompt-preview-col {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
       }
 
       .main-container {
@@ -1237,7 +1317,14 @@
           <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
         </nav>
 
-        <div class="header-a11y-bar" aria-label="Pengaturan Tema Kontras dan Ukuran Huruf Builder">
+        <div class="header-a11y-bar" aria-label="Pengaturan Tema Kontras, Ukuran Huruf, dan Layout Builder">
+          <div class="a11y-group">
+            <label class="a11y-label" for="selBuilderLayout">Layout:</label>
+            <select class="a11y-select" id="selBuilderLayout" title="Tata letak untuk layar desktop lebar (>1000px)">
+              <option value="split">2 Kolom (70% | 30%)</option>
+              <option value="single">1 Kolom (Standar)</option>
+            </select>
+          </div>
           <div class="a11y-group">
             <label class="a11y-label" for="selBuilderTheme">Tema:</label>
             <select class="a11y-select" id="selBuilderTheme" title="Pilih tema kontras layar untuk kenyamanan mata guru">
@@ -1260,6 +1347,7 @@
 
   <!-- Kontainer Utama 96% -->
   <main class="main-container">
+    <div class="builder-inputs-col">
 
     <!-- Kartu Ringkasan Dokumen & Tombol A4 / Reset -->
     <section class="card-box" id="sec-ringkasan">
@@ -1319,7 +1407,7 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpRole">Peran &amp; Wilayah Penyusun</label>
-          <input type="text" id="inpRole" value="guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta" />
+          <textarea id="inpRole" rows="2">guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta</textarea>
         </div>
         <div class="field-group">
           <label for="inpPeruntukan">Peruntukan Tes (TES / ASAS / ULHAR / TKA / TRY OUT)</label>
@@ -1345,7 +1433,7 @@
         </div>
         <div class="field-group">
           <label for="inpKurikulum">Kurikulum &amp; Cakupan Bab</label>
-          <input type="text" id="inpKurikulum" value="Kurikulum Merdeka • Bab 1–3" />
+          <textarea id="inpKurikulum" rows="2">Kurikulum Merdeka • Bab 1–3</textarea>
         </div>
         <div class="field-group">
           <label for="inpDurasi">Durasi Countdown (Menit)</label>
@@ -1596,7 +1684,7 @@
 
       <div class="field-group" style="margin-bottom: 16px;">
         <label for="inpBentukSoal">Jenis Bentuk Soal yang Diwajibkan</label>
-        <input type="text" id="inpBentukSoal" value="PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi." />
+        <textarea id="inpBentukSoal" rows="2">PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi.</textarea>
       </div>
 
       <div class="field-group" style="margin-bottom: 16px;">
@@ -1683,17 +1771,17 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpHeadingStandar">Format Heading &amp; Subjudul Standar</label>
-          <input type="text" id="inpHeadingStandar" value="Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi" />
+          <textarea id="inpHeadingStandar" rows="2">Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi</textarea>
         </div>
         <div class="field-group">
           <label for="inpMenuStandar">Tombol &amp; Panel Menu Standar</label>
-          <input type="text" id="inpMenuStandar" value="Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai &amp; Koreksi Semua" />
+          <textarea id="inpMenuStandar" rows="2">Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai &amp; Koreksi Semua</textarea>
         </div>
       </div>
 
       <div class="field-group">
         <label for="inpTimerStandar">Spesifikasi Timer &amp; Kotak TIME LEFT</label>
-        <input type="text" id="inpTimerStandar" value="Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer" />
+        <textarea id="inpTimerStandar" rows="3">Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer</textarea>
       </div>
 
       <div class="vertical-options" style="margin-top: 12px;">
@@ -1837,7 +1925,7 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpLayoutAkses">Catatan Tambahan Tata Letak &amp; Cetak A4</label>
-          <input type="text" id="inpLayoutAkses" value="Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)" />
+          <textarea id="inpLayoutAkses" rows="3">Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)</textarea>
         </div>
         <div class="field-group">
           <label for="inpFormatOutput">Arsitektur &amp; Format File Keluaran</label>
@@ -1852,7 +1940,7 @@
 
       <div class="field-group" style="margin-bottom: 16px;">
         <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus</label>
-        <input type="text" id="inpAturanSimbol" value="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar" />
+        <textarea id="inpAturanSimbol" rows="2">Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar</textarea>
         <div class="preset-chips" style="margin-top: 4px;">
           <span style="font-size: 13px; font-weight: 700; align-self: center;">Preset Simbol:</span>
           <button type="button" class="chip-btn" data-preset-simbol="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar">Teks / HTML Umum</button>
@@ -1880,9 +1968,10 @@
         <div class="feedback-inline" id="fb-5"></div>
       </div>
     </section>
+    </div>
 
     <!-- Blok 6: Hasil Kombinasi Prompt Siap Salin -->
-    <section class="section-card" id="sec-6">
+    <section class="section-card prompt-preview-col" id="sec-6">
       <div class="section-top-bar">
         <div class="section-badges">
           <span class="pill-num">Blok 6</span>
@@ -2397,7 +2486,18 @@
         ].join("\n");
       }
 
+      function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = `${el.scrollHeight + 2}px`;
+      }
+
+      function autoResizeAllTextareas() {
+        document.querySelectorAll("textarea").forEach((ta) => autoResizeTextarea(ta));
+      }
+
       function updatePromptOutput() {
+        autoResizeAllTextareas();
         document.getElementById("promptOutputBox").textContent = buildPromptText();
       }
 
@@ -2680,9 +2780,26 @@
         fb6.className = "feedback-inline ok";
       });
 
+      function isSplitDesktopActive() {
+        return document.body.getAttribute("data-builder-layout") === "split" && window.innerWidth > 1000;
+      }
+
+      function syncHeaderHeightVar() {
+        const headerEl = document.getElementById("mainStickyHeader");
+        if (!headerEl) return;
+        const h = Math.ceil(headerEl.getBoundingClientRect().height);
+        document.documentElement.style.setProperty("--sticky-header-h", `${h}px`);
+      }
+
       function scrollToSection(sectionId) {
         const target = document.getElementById(sectionId);
         if (!target) return;
+        if (sectionId === "sec-6" && isSplitDesktopActive()) {
+          target.scrollTo({ top: 0, behavior: "smooth" });
+          target.classList.add("is-highlight-pulse");
+          setTimeout(() => target.classList.remove("is-highlight-pulse"), 850);
+          return;
+        }
         const headerEl = document.getElementById("mainStickyHeader");
         const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 96;
         const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
@@ -2704,7 +2821,9 @@
       function updateActiveHeaderBlock() {
         const headerEl = document.getElementById("mainStickyHeader");
         const offset = (headerEl ? headerEl.getBoundingClientRect().height : 96) + 32;
-        const sectionIds = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6"];
+        const sectionIds = isSplitDesktopActive()
+          ? ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5"]
+          : ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6"];
         let activeId = "sec-1";
 
         sectionIds.forEach((id) => {
@@ -2796,14 +2915,32 @@
         updatePromptOutput();
       });
 
-      // Pengaturan Tema Kontras & Pembesar Huruf untuk Kenyamanan Mata Guru
+      // Pengaturan Layout Layar Lebar (2 Kolom >1000px), Tema Kontras & Pembesar Huruf
       const BUILDER_FONT_STEPS = [0.9, 1, 1.15, 1.3, 1.45, 1.6];
       const BUILDER_THEMES = ["standard", "warm-hc", "hc-light", "hc-dark"];
+      const BUILDER_LAYOUTS = ["split", "single"];
+      const selBuilderLayout = document.getElementById("selBuilderLayout");
       const selBuilderTheme = document.getElementById("selBuilderTheme");
       const btnBuilderFontDown = document.getElementById("btnBuilderFontDown");
       const btnBuilderFontReset = document.getElementById("btnBuilderFontReset");
       const btnBuilderFontUp = document.getElementById("btnBuilderFontUp");
       let currentBuilderScale = 1;
+
+      function applyBuilderLayout(layoutKey, persist = true) {
+        const safeLayout = BUILDER_LAYOUTS.includes(layoutKey) ? layoutKey : "split";
+        document.body.setAttribute("data-builder-layout", safeLayout);
+        if (selBuilderLayout) {
+          selBuilderLayout.value = safeLayout;
+        }
+        syncHeaderHeightVar();
+        autoResizeAllTextareas();
+        updateActiveHeaderBlock();
+        if (persist) {
+          try {
+            localStorage.setItem("pb_builder_layout", safeLayout);
+          } catch (e) {}
+        }
+      }
 
       function applyBuilderTheme(themeKey, persist = true) {
         const safeTheme = BUILDER_THEMES.includes(themeKey) ? themeKey : "standard";
@@ -2838,12 +2975,20 @@
         const idx = BUILDER_FONT_STEPS.indexOf(closest);
         if (btnBuilderFontDown) btnBuilderFontDown.disabled = idx <= 0;
         if (btnBuilderFontUp) btnBuilderFontUp.disabled = idx >= BUILDER_FONT_STEPS.length - 1;
+        syncHeaderHeightVar();
+        autoResizeAllTextareas();
 
         if (persist) {
           try {
             localStorage.setItem("pb_builder_font_scale", String(closest));
           } catch (e) {}
         }
+      }
+
+      if (selBuilderLayout) {
+        selBuilderLayout.addEventListener("change", () => {
+          applyBuilderLayout(selBuilderLayout.value, true);
+        });
       }
 
       if (selBuilderTheme) {
@@ -2873,16 +3018,26 @@
       }
 
       try {
+        const savedLayout = localStorage.getItem("pb_builder_layout");
         const savedTheme = localStorage.getItem("pb_builder_theme");
         const savedScale = localStorage.getItem("pb_builder_font_scale");
+        applyBuilderLayout(savedLayout || "split", false);
         if (savedTheme) applyBuilderTheme(savedTheme, false);
         if (savedScale) applyBuilderFontScale(savedScale, false);
         else applyBuilderFontScale(1, false);
       } catch (e) {
+        applyBuilderLayout("split", false);
         applyBuilderFontScale(1, false);
       }
 
+      window.addEventListener("resize", () => {
+        syncHeaderHeightVar();
+        autoResizeAllTextareas();
+        updateActiveHeaderBlock();
+      }, { passive: true });
+
       // Inisialisasi awal
+      syncHeaderHeightVar();
       syncMainModelRangeUI();
       syncBatchOptionsUI(1);
       updatePromptOutput();
