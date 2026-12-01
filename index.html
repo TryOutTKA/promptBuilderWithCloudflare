@@ -1874,7 +1874,7 @@
         </div>
         <div class="field-group">
           <label for="inpMenuStandar">Tombol &amp; Panel Menu Standar</label>
-          <textarea id="inpMenuStandar" rows="2">Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai &amp; Koreksi Semua</textarea>
+          <textarea id="inpMenuStandar" rows="3">Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai &amp; Koreksi Semua</textarea>
         </div>
       </div>
 
@@ -2587,6 +2587,11 @@
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
           `- Heading & subjudul: ${headingStandar}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
+          ...(/peta\s*nomor/i.test(menuStandar)
+            ? [
+                "  * Kotak/panel Peta Nomor wajib dilengkapi tombol tanda '✕' di pojok kanan atas untuk menutup panel secara manual, serta auto-close otomatis menutup kembali setelah 6 detik sejak dibuka (gunakan clearTimeout saat ditutup manual, diklik nomor, atau dibuka ulang agar timer tidak bentrok)."
+              ]
+            : []),
           `- Timer (${durasi} menit): ${timerStandar}.`,
           ...(tombolCekPerSoal
             ? [
@@ -3086,7 +3091,7 @@
         document.getElementById("chkModeMatematika").checked = false;
         document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
         document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
-        document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai & Koreksi Semua";
+        document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
         document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
         document.getElementById("chkTombolCekPerSoal").checked = true;
         document.getElementById("chkPembahasanSemuaOpsi").checked = true;
