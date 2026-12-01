@@ -1412,7 +1412,7 @@
           <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
           <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
           <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Tombol CEK per Soal, Penjelasan Tiap Opsi Salah, Ikon Google AI Mode, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
-          <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, SEO JSON-LD &amp; Googlebot, GA4/AdSense/GSC, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
           <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
         </nav>
 
@@ -1933,7 +1933,7 @@
           <span class="pill-num">Blok 5</span>
           <span class="pill-type">Desain Nyaman &amp; Fokus, Tipografi, Responsiveness &amp; Format Output</span>
         </div>
-        <span class="pill-topic">Palet Warna • Font • Header Ramping • Single HTML+CSS+JS</span>
+        <span class="pill-topic">Palet Warna • Font • SEO / JSON-LD / Googlebot • GA4 / AdSense / GSC • Single HTML</span>
       </div>
 
       <div class="callout-box">
@@ -2081,6 +2081,43 @@
         <button type="button" class="chip-btn" data-preset-gambar="AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.">Izinkan Cari &amp; Hotlink IMG HREF (GitHub Pages)</button>
         <button type="button" class="chip-btn" data-preset-gambar="KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.">Diagram Inline SVG Matematika (Kartesius, Sudut, Geometri)</button>
         <button type="button" class="chip-btn" data-preset-gambar="Tidak perlu menyertakan gambar eksternal; ubah stimulus visual menjadi deskripsi teks atau tabel HTML standar.">Teks / Tabel Saja (Tanpa Gambar)</button>
+      </div>
+
+      <div class="suboptions-panel" id="seoTrackingPanel">
+        <div class="block-sub-heading">
+          <span>SEO Otomatis, Crawlable Googlebot &amp; Snippet Kode (Analytics / AdSense / GSC)</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 14px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkAutoJsonLd" checked />
+            <div class="option-text-wrap">
+              <strong>Auto JSON-LD Schema.org Otomatis (<code>Quiz</code> / <code>LearningResource</code>) <span class="suboption-tag">Structured Data SEO</span></strong>
+              <span>Wajibkan Gemini AI menyisipkan data terstruktur JSON-LD otomatis di <code>&lt;head&gt;</code> yang mengisi metadata mata pelajaran, jenjang kelas, kurikulum, jumlah soal, serta ringkasan daftar pertanyaan agar terbaca sebagai rich result oleh mesin pencari.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkAutoMetaTags" checked />
+            <div class="option-text-wrap">
+              <strong>Auto Meta Tags SEO Lengkap (Title, Description, OpenGraph &amp; Twitter Card) <span class="suboption-tag">Meta &amp; Share Card</span></strong>
+              <span>Wajibkan Gemini AI membuat tag <code>&lt;title&gt;</code>, <code>meta description</code>, <code>meta keywords</code>, <code>meta robots</code>, OpenGraph (<code>og:title</code>, <code>og:description</code>, <code>og:type</code>), dan Twitter Card otomatis sesuai identitas paket soal.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkGooglebotCrawlable" checked />
+            <div class="option-text-wrap">
+              <strong>Crawlable by Googlebot (Terbaca Crawler Tanpa Halaman Kosong JS-Only) <span class="suboption-tag">Googlebot Ready</span></strong>
+              <span>Pastikan konten halaman kuis langsung terindeks oleh Googlebot: wajib memakai struktur HTML semantik (<code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;article&gt;</code>), merender ringkasan teks soal/kisi-kisi langsung di DOM HTML awal atau fallback semantik saat halaman dimuat (tidak kosong melompong sebelum interaksi klik), dan bebas tag <code>noindex</code>.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label for="inpSeoSnippets">Snippet Kode Google Analytics (GA4), Google AdSense, Verifikasi GSC, dll. (Opsional)</label>
+          <textarea id="inpSeoSnippets" rows="4" placeholder="Tempelkan kode Google Analytics (gtag.js), Google AdSense, meta tag google-site-verification (GSC), atau kode pelacakan lain di sini agar otomatis dibawa ke file HTML hasil generate (kosongkan jika belum ada)..."></textarea>
+        </div>
       </div>
 
       <div class="card-footer-bar">
@@ -2391,6 +2428,10 @@
         const fontControl = document.getElementById("chkFontControl").checked;
         const studentThemeSwitcher = document.getElementById("chkStudentThemeSwitcher").checked;
         const chartDataLabels = document.getElementById("chkChartDataLabels").checked;
+        const autoJsonLd = document.getElementById("chkAutoJsonLd").checked;
+        const autoMetaTags = document.getElementById("chkAutoMetaTags").checked;
+        const googlebotCrawlable = document.getElementById("chkGooglebotCrawlable").checked;
+        const seoSnippets = document.getElementById("inpSeoSnippets").value.trim();
 
         const selectedMain = getSelectedMainModels();
         const rentangRingkas =
@@ -2636,6 +2677,36 @@
           `- Gambar ilustrasi & hotlinking (GitHub Pages): ${gambarIlustrasi}`,
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
+          ...(autoJsonLd || autoMetaTags || googlebotCrawlable || seoSnippets
+            ? [
+                "",
+                "SEO OTOMATIS, CRAWLABLE GOOGLEBOT & KODE PELACAKAN / VERIFIKASI:",
+                ...(autoMetaTags
+                  ? [
+                      `- Auto Meta Tags SEO: wajib sertakan di dalam <head> tag <title> yang deskriptif, <meta name="description"> ringkas & relevan (${mapel}, ${kelas}, ${peruntukan}), <meta name="keywords">, <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">, OpenGraph (og:title, og:description, og:type="website", og:locale="id_ID"), serta Twitter Card (twitter:card, twitter:title, twitter:description) yang terisi otomatis sesuai identitas soal.`
+                    ]
+                  : []),
+                ...(autoJsonLd
+                  ? [
+                      `- Auto JSON-LD Schema.org: wajib sisipkan blok JSON-LD (type="application/ld+json") yang valid di dalam <head> menggunakan tipe @type ["Quiz", "LearningResource"] berisi name, description, educationalLevel ("${kelas}"), about ("${mapel}"), inLanguage "id", numberOfQuestions (${jumlahSoal}), serta properti hasPart yang merangkum daftar objek @type "Question" (text & educationalAlignment) agar terdeteksi sebagai structured data oleh Google.`
+                    ]
+                  : []),
+                ...(googlebotCrawlable
+                  ? [
+                      "- Crawlable by Googlebot: bangun struktur HTML semantik (<header>, <main>, <article>, <section>) yang langsung dapat di-crawl Googlebot. Pastikan judul paket soal, pengantar kisi-kisi, daftar pertanyaan/wacana soal tampil langsung di DOM HTML saat halaman dimuat (atau ter-render otomatis pada load awal DOM tanpa disembunyikan di balik halaman login/klik awal dan tanpa meta noindex), sehingga halaman HTML bukan kanvas kosong bagi crawler."
+                    ]
+                  : []),
+                ...(seoSnippets
+                  ? [
+                      "- SNIPPET KODE GOOGLE ANALYTICS / ADSENSE / GSC VERIFICATION (WAJIB DISERTAKAN UTUH):",
+                      "  * Tempelkan seluruh potongan kode berikut PERSIS APA ADANYA (verbatim tanpa mengubah ID pengukuran, kode publisher AdSense, atau token verifikasi GSC) ke dalam bagian <head> (atau posisi resmi sesuai standar masing-masing tag) pada file HTML hasil generate:",
+                      "--- AWAL SNIPPET KODE USER ---",
+                      seoSnippets,
+                      "--- AKHIR SNIPPET KODE USER ---"
+                    ]
+                  : [])
+              ]
+            : []),
           "",
           `FORMAT & ARSITEKTUR KELUARAN: ${formatOutput}.`
         ].join("\n");
@@ -3001,8 +3072,13 @@
               document.getElementById("inpLayoutAkses").value.trim() !== "" &&
               document.getElementById("inpGambarIlustrasi").value.trim() !== "";
             const isCentralCss = document.getElementById("inpFormatOutput").selectedIndex === 2;
+            const seoNotes = [];
+            if (document.getElementById("chkAutoJsonLd").checked) seoNotes.push("Auto JSON-LD");
+            if (document.getElementById("chkAutoMetaTags").checked) seoNotes.push("Auto Meta Tags");
+            if (document.getElementById("chkGooglebotCrawlable").checked) seoNotes.push("Googlebot Crawlable");
+            if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GA/AdSense/GSC");
             msg = ok
-              ? `Blok 5 valid: Palet warna, font, ukuran header, responsivitas, dan arsitektur ${isCentralCss ? "CSS terpusat" : "Single File HTML+CSS+JS"} sudah ditetapkan.`
+              ? `Blok 5 valid: Palet warna, font, ukuran header, responsivitas, arsitektur ${isCentralCss ? "CSS terpusat" : "Single File HTML+CSS+JS"}${seoNotes.length ? ", serta " + seoNotes.join(", ") : ""} sudah ditetapkan.`
               : "Blok 5 belum lengkap: Isi catatan tata letak dan aturan gambar ilustrasi.";
           }
 
@@ -3178,6 +3254,10 @@
           document.getElementById("inpFormatOutput").selectedIndex = 0;
           document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
+          document.getElementById("chkAutoJsonLd").checked = true;
+          document.getElementById("chkAutoMetaTags").checked = true;
+          document.getElementById("chkGooglebotCrawlable").checked = true;
+          document.getElementById("inpSeoSnippets").value = "";
 
           ["fb-1", "fb-2", "fb-3", "fb-4", "fb-5"].forEach((fbId) => {
             const fbEl = document.getElementById(fbId);
