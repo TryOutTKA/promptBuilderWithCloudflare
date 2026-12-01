@@ -422,13 +422,15 @@
       <p>Seluruh logika interaktif berada di dalam satu IIFE di bagian bawah <code>index.html</code> dengan pola aliran data satu arah ke fungsi utama <code>buildPromptText()</code>:</p>
       <pre class="code-block">Event input/change pada form
    ├── Jika .main-model-cb berubah -> syncMainModelRangeUI() + enableSignatureSubOptions()
-   ├── Jika tombol preset / split diklik -> ubah nilai input terkait
+   ├── Jika tombol preset / split / clear (✕) diklik -> ubah nilai input terkait
    └── Selalu akhiri dengan -> updatePromptOutput()
-                                  └── Mengisi #promptOutputBox.textContent = buildPromptText()</pre>
+                                  ├── Mengisi #promptOutputBox.textContent = buildPromptText()
+                                  └── Menyimpan seluruh variabel form ke localStorage (pb_form_state_v1)</pre>
       <ul>
         <li><strong>Listener Global:</strong> <code>document.querySelectorAll("input, select, textarea")</code> otomatis memicu <code>updatePromptOutput()</code> setiap kali ada ketikan atau perubahan pilihan (kecuali <code>.main-model-cb</code> yang ditangani khusus agar UI range &amp; sub-opsi ikut tersinkron).</li>
-        <li><strong>Validasi Per Blok:</strong> Tombol dengan atribut <code>data-check-block="1..5"</code> memvalidasi input kritis pada blok 1–5 dan menulis pesan status ke <code>#fb-1</code> s.d. <code>#fb-5</code> (sedangkan <code>#fb-6</code> dipakai untuk status salin/refresh di Blok 6).</li>
-        <li><strong>Reset Menyeluruh:</strong> Handler <code>#btnResetAllForm</code> mengembalikan semua value, select index, dan checkbox secara eksplisit lalu memanggil <code>syncMainModelRangeUI()</code> dan <code>updatePromptOutput()</code>.</li>
+        <li><strong>Simpan Otomatis Semua Variabel Form (<code>pb_form_state_v1</code>):</strong> Fungsi <code>saveFormStateToStorage()</code> otomatis menyimpan seluruh nilai <code>input</code>, <code>select</code>, <code>textarea</code>, dan <code>checkbox</code> di dalam <code>.main-container</code> ke <code>localStorage</code> setiap kali terjadi perubahan. Saat halaman dimuat ulang/di-refresh, <code>restoreFormStateFromStorage()</code> memulihkan semua nilai tersebut (termasuk status rentang nomor 1A/1B/1C dan opsi dinamis <code>#selBatchStep</code>) tanpa mengganggu preferensi tampilan aksesibilitas header.</li>
+        <li><strong>Validasi Per Blok:</strong> Tombol dengan atribut <code>data-check-block="1..5"</code> memvalidasi input kritis pada blok 1–5 dan menulis pesan status ke <code>#fb-1</code> s.d. <code>#fb-5</code> (sedangkan <code>#fb-6</code> dipakai untuk status salin/refresh/reset di Blok 6).</li>
+        <li><strong>Reset Menyeluruh:</strong> Handler <code>#btnResetAllForm</code> mengembalikan semua value, select index, dan checkbox secara eksplisit, menghapus <code>localStorage.removeItem("pb_form_state_v1")</code> (dengan guard <code>isRestoringFormState</code> agar nilai default tidak langsung ditimpa ulang ke storage), lalu memanggil <code>syncMainModelRangeUI()</code> dan <code>updatePromptOutput()</code>.</li>
       </ul>
     </section>
 
@@ -460,7 +462,7 @@
             <li>Perbarui pesan validasi <code>blockNum === X</code> dan fungsi reset <code>#btnResetAllForm</code>.</li>
           </ul>
         </li>
-        <li><strong>Menambah Simpan Otomatis (<code>localStorage</code>) atau Ekspor Preset JSON:</strong> Sangat cocok jika guru ingin menyimpan konfigurasi mapel tertentu agar tidak mengisi ulang saat membuat paket latihan bab berikutnya.</li>
+        <li><strong>Ekspor / Impor Preset JSON Multi-Mapel:</strong> Simpan otomatis per sesi sudah berjalan lewat <code>localStorage</code> (<code>pb_form_state_v1</code>). Sebagai pengembangan lanjutan, dapat ditambahkan fitur ekspor/impor preset berformat JSON bila guru ingin menyimpan beberapa profil mapel sekaligus.</li>
         <li><strong>Persiapan Portal Multi-Pelajaran (CSS Terpusat):</strong> Ketika kelak membangun satu website GitHub Pages berisi banyak mata pelajaran, buat satu stylesheet bersama (misalnya <code>assets/kuis-theme.css</code>) berdasarkan variabel desain di Blok 5 (<code>#designOptionsPanel</code>), lalu pilih opsi <em>Portal Multi-Pelajaran: HTML Terhubung ke CSS Terpusat</em> pada <code>#inpFormatOutput</code>.</li>
         <li><strong>Pratinjau Visual Palet &amp; Font:</strong> Dapat ditambahkan kotak preview mini di Blok 5 yang menampilkan simulasi tampilan kartu soal berdasarkan pilihan <code>#selPaletWarna</code>, <code>#selFontFamily</code>, dan <code>#selFontSize</code>.</li>
       </ol>

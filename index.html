@@ -2689,10 +2689,75 @@
         });
       }
 
+      const FORM_STORAGE_KEY = "pb_form_state_v1";
+      let isRestoringFormState = true;
+
+      function getPersistableFormFields() {
+        return Array.from(
+          document.querySelectorAll(".main-container input[id], .main-container select[id], .main-container textarea[id]")
+        );
+      }
+
+      function saveFormStateToStorage() {
+        const snapshot = {};
+        getPersistableFormFields().forEach((el) => {
+          snapshot[el.id] = el.type === "checkbox" ? Boolean(el.checked) : el.value;
+        });
+        try {
+          localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify(snapshot));
+        } catch (e) {}
+      }
+
+      function restoreFormStateFromStorage() {
+        let savedState = null;
+        try {
+          const raw = localStorage.getItem(FORM_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              savedState = parsed;
+            }
+          }
+        } catch (e) {
+          savedState = null;
+        }
+
+        if (!savedState) {
+          syncMainModelRangeUI();
+          syncBatchOptionsUI(1);
+          return;
+        }
+
+        getPersistableFormFields().forEach((el) => {
+          if (el.id === "selBatchStep") return;
+          if (!Object.prototype.hasOwnProperty.call(savedState, el.id)) return;
+          const val = savedState[el.id];
+          if (el.type === "checkbox") {
+            el.checked = Boolean(val);
+          } else if (el.tagName === "SELECT") {
+            const strVal = String(val);
+            if (Array.from(el.options).some((opt) => opt.value === strVal)) {
+              el.value = strVal;
+            }
+          } else {
+            el.value = String(val);
+          }
+        });
+
+        syncMainModelRangeUI();
+        const savedBatchStep = Object.prototype.hasOwnProperty.call(savedState, "selBatchStep")
+          ? parseInt(savedState.selBatchStep, 10) || 1
+          : 1;
+        syncBatchOptionsUI(savedBatchStep);
+      }
+
       function updatePromptOutput() {
         autoResizeAllTextareas();
         syncAllClearButtons();
         document.getElementById("promptOutputBox").textContent = buildPromptText();
+        if (!isRestoringFormState) {
+          saveFormStateToStorage();
+        }
       }
 
       // Sinkronkan status range & sub-opsi saat checkbox Opsi Utama (1A/1B/1C) diubah
@@ -3059,60 +3124,82 @@
 
       // Reset Semua Input ke Nilai Standar
       document.getElementById("btnResetAllForm").addEventListener("click", () => {
-        document.getElementById("inpRole").value = "guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta";
-        document.getElementById("inpPeruntukan").value = "ASAS";
-        document.getElementById("inpMapel").value = "Bahasa Indonesia";
-        document.getElementById("inpKelas").value = "Kelas 8 SMP";
-        document.getElementById("inpTahun").value = "";
-        document.getElementById("inpKurikulum").value = "";
-        document.getElementById("inpDurasi").value = "100";
-        document.getElementById("inpJumlahSoal").value = "50";
-        document.getElementById("selBatchMode").value = "single";
-        document.getElementById("inpBatchSize").value = "50";
-        document.getElementById("chkModelA").checked = true;
-        document.getElementById("chkModelB").checked = false;
-        document.getElementById("chkModelC").checked = false;
-        document.getElementById("inpRangeAStart").value = "1";
-        document.getElementById("inpRangeAEnd").value = "50";
-        document.getElementById("inpRangeBStart").value = "16";
-        document.getElementById("inpRangeBEnd").value = "35";
-        document.getElementById("inpRangeCStart").value = "36";
-        document.getElementById("inpRangeCEnd").value = "50";
-        syncMainModelRangeUI();
-        syncBatchOptionsUI(1);
-        applySubOptionPresetForSelected(["literasi_banyak"]);
+        isRestoringFormState = true;
+        try {
+          document.getElementById("inpRole").value = "guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta";
+          document.getElementById("inpPeruntukan").value = "ASAS";
+          document.getElementById("inpMapel").value = "Bahasa Indonesia";
+          document.getElementById("inpKelas").value = "Kelas 8 SMP";
+          document.getElementById("inpTahun").value = "";
+          document.getElementById("inpKurikulum").value = "";
+          document.getElementById("inpDurasi").value = "100";
+          document.getElementById("inpJumlahSoal").value = "50";
+          document.getElementById("selBatchMode").value = "single";
+          document.getElementById("inpBatchSize").value = "50";
+          document.getElementById("chkModelA").checked = true;
+          document.getElementById("chkModelB").checked = false;
+          document.getElementById("chkModelC").checked = false;
+          document.getElementById("inpRangeAStart").value = "1";
+          document.getElementById("inpRangeAEnd").value = "50";
+          document.getElementById("inpRangeBStart").value = "16";
+          document.getElementById("inpRangeBEnd").value = "35";
+          document.getElementById("inpRangeCStart").value = "36";
+          document.getElementById("inpRangeCEnd").value = "50";
+          syncMainModelRangeUI();
+          syncBatchOptionsUI(1);
+          applySubOptionPresetForSelected(["literasi_banyak"]);
 
-        document.getElementById("inpBentukSoal").value = "PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi.";
-        document.getElementById("inpKisiKisi").value = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
-        document.getElementById("chkOverrideKisiKisi").checked = true;
-        document.getElementById("chkStrictWordingIndikator").checked = true;
-        document.getElementById("chkAuditInternalKisiKisi").checked = true;
-        document.getElementById("chkRujukanContohSoal").checked = true;
-        document.getElementById("chkModeMatematika").checked = false;
-        document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
-        document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
-        document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
-        document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
-        document.getElementById("chkTombolCekPerSoal").checked = true;
-        document.getElementById("chkPembahasanSemuaOpsi").checked = true;
-        document.getElementById("chkGoogleAiOpsi").checked = true;
-        document.getElementById("chkGoogleAiSoal").checked = true;
-        document.getElementById("selPaletWarna").selectedIndex = 0;
-        document.getElementById("selFontFamily").selectedIndex = 0;
-        document.getElementById("selFontSize").selectedIndex = 0;
-        document.getElementById("selUkuranHeader").selectedIndex = 0;
-        document.getElementById("selModeFokus").selectedIndex = 0;
-        document.getElementById("chkRespTouch").checked = true;
-        document.getElementById("chkFokusTenang").checked = true;
-        document.getElementById("chkFontControl").checked = true;
-        document.getElementById("chkStudentThemeSwitcher").checked = true;
-        document.getElementById("chkChartDataLabels").checked = true;
-        document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
-        document.getElementById("inpFormatOutput").selectedIndex = 0;
-        document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
-        document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
+          document.getElementById("inpBentukSoal").value = "PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi.";
+          document.getElementById("inpKisiKisi").value = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
+          document.getElementById("chkOverrideKisiKisi").checked = true;
+          document.getElementById("chkStrictWordingIndikator").checked = true;
+          document.getElementById("chkAuditInternalKisiKisi").checked = true;
+          document.getElementById("chkRujukanContohSoal").checked = true;
+          document.getElementById("chkModeMatematika").checked = false;
+          document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
+          document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
+          document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
+          document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
+          document.getElementById("chkTombolCekPerSoal").checked = true;
+          document.getElementById("chkPembahasanSemuaOpsi").checked = true;
+          document.getElementById("chkGoogleAiOpsi").checked = true;
+          document.getElementById("chkGoogleAiSoal").checked = true;
+          document.getElementById("selPaletWarna").selectedIndex = 0;
+          document.getElementById("selFontFamily").selectedIndex = 0;
+          document.getElementById("selFontSize").selectedIndex = 0;
+          document.getElementById("selUkuranHeader").selectedIndex = 0;
+          document.getElementById("selModeFokus").selectedIndex = 0;
+          document.getElementById("chkRespTouch").checked = true;
+          document.getElementById("chkFokusTenang").checked = true;
+          document.getElementById("chkFontControl").checked = true;
+          document.getElementById("chkStudentThemeSwitcher").checked = true;
+          document.getElementById("chkChartDataLabels").checked = true;
+          document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
+          document.getElementById("inpFormatOutput").selectedIndex = 0;
+          document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
+          document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
 
-        updatePromptOutput();
+          ["fb-1", "fb-2", "fb-3", "fb-4", "fb-5"].forEach((fbId) => {
+            const fbEl = document.getElementById(fbId);
+            if (fbEl) {
+              fbEl.textContent = "";
+              fbEl.className = "feedback-inline";
+            }
+          });
+          const fb6 = document.getElementById("fb-6");
+          if (fb6) {
+            fb6.textContent = "Semua input form telah dikembalikan ke pengaturan default.";
+            fb6.className = "feedback-inline ok";
+          }
+
+          try {
+            localStorage.removeItem(FORM_STORAGE_KEY);
+          } catch (e) {}
+
+          updatePromptOutput();
+        } finally {
+          isRestoringFormState = false;
+        }
       });
 
       // Pengaturan Layout Layar Lebar (2 Kolom >1000px), Tema Kontras & Pembesar Huruf
@@ -3238,10 +3325,10 @@
 
       // Inisialisasi awal
       initClearableFields();
+      restoreFormStateFromStorage();
       syncHeaderHeightVar();
-      syncMainModelRangeUI();
-      syncBatchOptionsUI(1);
       updatePromptOutput();
+      isRestoringFormState = false;
     })();
   </script>
 </body>
