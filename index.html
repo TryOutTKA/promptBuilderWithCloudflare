@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prompt Builder ASAS — ala Pak @proyek</title>
+  <title>PROMPT BUILDER - KOMBINASI SPEK SOAL ONLINE INTERAKTIF</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -41,64 +41,6 @@
       line-height: 1.65;
       color: var(--text-main);
       background-color: var(--bg-page);
-    }
-
-    /* Baris Timer Atas */
-    .timer-strip {
-      background-color: var(--bg-subbar);
-      color: #e2e8f0;
-      padding: 8px 2%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 14px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .timer-strip-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-strip-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-pill-inline {
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-mini {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-mini:hover {
-      background: #334155;
-    }
-
-    .btn-mini.active {
-      background: #dc2626;
-      border-color: #ef4444;
-      color: #ffffff;
     }
 
     /* Sticky Header Utama */
@@ -152,149 +94,6 @@
       margin: 2px 0 0;
       font-size: 13.5px;
       color: #cbd5e1;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-terjawab {
-      background-color: #1e293b;
-      color: #facc15;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-peta {
-      background-color: #1e293b;
-      color: #ffffff;
-      border: 1px solid #64748b;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-peta:hover,
-    .btn-terjawab:hover {
-      background-color: #334155;
-    }
-
-    .btn-selesai-hijau {
-      background-color: var(--accent-green);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-selesai-hijau:hover {
-      background-color: var(--accent-green-hover);
-    }
-
-    /* Panel Peta Nomor 1-50 */
-    .peta-panel {
-      width: 96%;
-      margin: 12px auto 0;
-      background: #ffffff;
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-card);
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .peta-panel.hidden {
-      display: none;
-    }
-
-    .peta-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .peta-header strong {
-      font-size: 16px;
-    }
-
-    .legenda-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    .leg-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .leg-box {
-      width: 15px;
-      height: 15px;
-      border-radius: 4px;
-      border: 1px solid #94a3b8;
-      display: inline-block;
-    }
-
-    .leg-belum { background: #ffffff; }
-    .leg-terisi { background: #2563eb; border-color: #1d4ed8; }
-    .leg-benar { background: #16a34a; border-color: #15803d; }
-    .leg-salah { background: #dc2626; border-color: #b91c1c; }
-
-    .peta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-      gap: 8px;
-    }
-
-    .map-num-btn {
-      padding: 7px 0;
-      border-radius: 6px;
-      border: 1px solid #94a3b8;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .map-num-btn.status-terisi {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-
-    .map-num-btn.status-benar {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-
-    .map-num-btn.status-salah {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #b91c1c;
-    }
-
-    .map-num-btn.active-jump {
-      outline: 3px solid #f59e0b;
     }
 
     /* Kontainer Utama 96% */
@@ -414,6 +213,7 @@
       border-radius: var(--radius-card);
       padding: 22px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 96px;
     }
 
     .section-top-bar {
@@ -563,6 +363,120 @@
       color: var(--text-muted);
     }
 
+    .block-sub-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 14px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .suboptions-panel {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .suboptions-panel .block-sub-heading {
+      margin-top: 0;
+    }
+
+    .option-row-card.sub-card {
+      padding: 10px 14px;
+    }
+
+    .suboption-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    .main-model-card {
+      flex-direction: column;
+      gap: 10px;
+      cursor: default;
+    }
+
+    .main-option-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .main-option-toggle input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: #1d4ed8;
+      cursor: pointer;
+    }
+
+    .model-range-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-left: 28px;
+      padding: 9px 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .model-range-row.is-disabled {
+      opacity: 0.52;
+    }
+
+    .model-range-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .model-range-inputs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .model-range-inputs input[type="number"] {
+      width: 82px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .model-range-inputs input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .model-range-inputs input[type="number"]:disabled {
+      background: #e2e8f0;
+      cursor: not-allowed;
+    }
+
     .preset-chips {
       display: flex;
       flex-wrap: wrap;
@@ -596,6 +510,13 @@
       border-top: 1px solid #e2e8f0;
     }
 
+    .footer-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .btn-cek-soal {
       background-color: #1d4ed8;
       color: #ffffff;
@@ -609,6 +530,21 @@
 
     .btn-cek-soal:hover {
       background-color: #1e40af;
+    }
+
+    .btn-prompt-shortcut {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-prompt-shortcut:hover {
+      background-color: var(--accent-green-hover);
     }
 
     .feedback-inline {
@@ -688,84 +624,34 @@
       background-color: #f1f5f9;
     }
 
-    /* Floating Time Left Widget (Movable) */
-    .floating-timer-box {
-      position: fixed;
-      right: 18px;
-      top: 46%;
-      transform: translateY(-50%);
-      z-index: 950;
-      width: 128px;
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    .btn-back-top {
+      background-color: #0f172a;
       color: #ffffff;
-      border: 2px solid #38bdf8;
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
-      user-select: none;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: auto;
     }
 
-    .drag-handle {
-      font-size: 12px;
-      color: #94a3b8;
-      cursor: grab;
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .drag-handle:active {
-      cursor: grabbing;
-    }
-
-    .float-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #38bdf8;
-      text-transform: uppercase;
-    }
-
-    .float-clock {
-      font-size: 24px;
-      font-weight: 800;
-      margin: 4px 0 2px;
-      font-variant-numeric: tabular-nums;
-      color: #ffffff;
-    }
-
-    .float-status {
-      font-size: 12px;
-      color: #cbd5e1;
-      font-weight: 600;
+    .btn-back-top:hover {
+      background-color: #1e293b;
     }
 
     /* Responsif & Cetak A4 */
     @media (max-width: 768px) {
-      .floating-timer-box {
-        width: 104px;
-        right: 10px;
-        padding: 8px;
-      }
-
-      .float-clock {
-        font-size: 19px;
-      }
-
       .brand-title-wrap h1 {
         font-size: 17.5px;
       }
     }
 
     @media print {
-      .timer-strip,
       .sticky-header,
-      .peta-panel,
-      .floating-timer-box,
       .doc-btn-group,
       .btn-cek-soal,
+      .btn-prompt-shortcut,
       .preset-chips,
       .bottom-action-row {
         display: none !important;
@@ -800,59 +686,17 @@
 </head>
 <body>
 
-  <!-- Baris Timer Atas -->
-  <div class="timer-strip">
-    <div class="timer-strip-left">
-      <span>Waktu Sesi Penyusunan: <strong id="timerDurationLabel">100 Menit</strong> (otomatis mulai saat klik opsi/input pertama)</span>
-    </div>
-    <div class="timer-strip-right">
-      <span class="timer-pill-inline" id="topClockDisplay">100:00</span>
-      <button type="button" class="btn-mini" id="btnTogglePause">Jeda</button>
-      <button type="button" class="btn-mini" id="btnDisableTimer">Matikan Timer</button>
-      <button type="button" class="btn-mini" id="btnResetTimer">Reset</button>
-    </div>
-  </div>
-
-  <!-- Header Utama ala Pak @proyek -->
+  <!-- Header Utama -->
   <header class="sticky-header">
     <div class="header-inner">
       <div class="brand-block">
-        <span class="badge-asas" id="headerBadge">ASAS 1 • 2026/2027</span>
+        <span class="badge-asas" id="headerBadge">Pak @proyek</span>
         <div class="brand-title-wrap">
-          <h1 id="headerMainTitle">Prompt Builder Soal ASAS — ala Pak @proyek</h1>
-          <div class="brand-subtitle" id="headerSubTitle">Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi</div>
+          <h1 id="headerMainTitle">PROMPT BUILDER - KOMBINASI SPEK SOAL ONLINE INTERAKTIF</h1>
         </div>
-      </div>
-
-      <div class="header-actions">
-        <button type="button" class="btn-terjawab" id="btnCounterStatus" title="Jumlah bagian spesifikasi yang telah diisi">Konfigurasi: 0 / 6</button>
-        <button type="button" class="btn-peta" id="btnToggleMap">Peta Nomor (1–50)</button>
-        <button type="button" class="btn-selesai-hijau" id="btnBuildAndCopy">Selesai &amp; Buat Prompt</button>
       </div>
     </div>
   </header>
-
-  <!-- Panel Peta Nomor 1-50 -->
-  <section class="peta-panel hidden" id="numberMapPanel" aria-label="Peta Nomor 1 sampai 50">
-    <div class="peta-header">
-      <strong>Peta Nomor Soal (1–50) — Klik Nomor untuk Lompat ke Seksi &amp; Preset Rentang</strong>
-      <div class="legenda-row">
-        <span class="leg-item"><span class="leg-box leg-belum"></span> Belum</span>
-        <span class="leg-item"><span class="leg-box leg-terisi"></span> Terisi</span>
-        <span class="leg-item"><span class="leg-box leg-benar"></span> Valid</span>
-        <span class="leg-item"><span class="leg-box leg-salah"></span> Kurang</span>
-      </div>
-    </div>
-    <div class="peta-grid" id="numberMapGrid"></div>
-  </section>
-
-  <!-- Kotak Time Left Mengambang di Sisi Kanan -->
-  <aside class="floating-timer-box" id="floatingTimerBox" aria-label="Indikator Sisa Waktu">
-    <div class="drag-handle" id="timerDragHandle">⋮⋮ Geser</div>
-    <div class="float-label">TIME LEFT</div>
-    <div class="float-clock" id="floatClockDisplay">100:00</div>
-    <div class="float-status" id="floatStatusText">Menunggu klik</div>
-  </aside>
 
   <!-- Kontainer Utama 96% -->
   <main class="main-container">
@@ -861,9 +705,8 @@
     <section class="card-box" id="sec-ringkasan">
       <div class="doc-top-meta">
         <div>
-          <div class="doc-kicker">GENERATOR KOMBINASI PROMPT GEMINI AI • STANDAR KISI-KISI ASAS</div>
-          <h2 class="doc-main-title" id="docTitleDisplay">KOMBINASI PROMPT SOAL INTERAKTIF ASAS</h2>
-          <div class="doc-meta-line" id="docMetaLine">Mata Pelajaran: Bahasa Indonesia / IPS | Kelas: VIII (Delapan) | Tahun Ajaran: 2026/2027</div>
+          <div class="doc-kicker">GENERATOR PROMPT GEMINI AI • BERSTANDAR KISI KISI</div>
+          <div class="doc-meta-line" id="docMetaLine">untuk ASAS / ULHAR / TKA / TRY OUT Mata Pelajaran.</div>
         </div>
         <div class="doc-btn-group">
           <button type="button" class="btn-dark-a4" id="btnPrintA4">Cetak / Simpan PDF (A4)</button>
@@ -885,7 +728,7 @@
           <ul>
             <li>Badge tahun ajaran, judul <code>... — ala Pak @proyek</code>, &amp; subjudul kisi-kisi.</li>
             <li>Tombol counter, toggle Peta Nomor (1–50), &amp; tombol hijau aksi utama.</li>
-            <li>Timer 100 menit di baris atas + kotak <code>TIME LEFT</code> mengambang yang bisa digeser.</li>
+            <li>Timer di baris atas + kotak <code>TIME LEFT</code> mengambang yang kecil, compact, background transparan, &amp; bisa digeser.</li>
           </ul>
         </div>
         <div>
@@ -910,14 +753,21 @@
       </div>
 
       <div class="callout-box">
-        <strong>Instruksi Konfigurasi:</strong> Tentukan identitas penyusun soal, mata pelajaran, jenjang kelas, tahun ajaran, kurikulum, serta durasi waktu ujian yang akan disisipkan ke dalam prompt Gemini AI.
+        <strong>Instruksi Konfigurasi:</strong> Tentukan identitas penyusun soal, peruntukan tes, mata pelajaran, jenjang kelas, tahun ajaran &amp; semester, kurikulum, serta durasi waktu ujian yang akan disisipkan ke dalam prompt Gemini AI.
       </div>
 
-      <div class="form-grid-3">
+      <div class="form-grid-2">
         <div class="field-group">
           <label for="inpRole">Peran &amp; Wilayah Penyusun</label>
           <input type="text" id="inpRole" value="guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta" />
         </div>
+        <div class="field-group">
+          <label for="inpPeruntukan">Peruntukan Tes (TES / ASAS / ULHAR / TKA / TRY OUT)</label>
+          <input type="text" id="inpPeruntukan" value="ASAS" placeholder="Contoh: TES / ASAS / ULHAR / TKA / TRY OUT" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
         <div class="field-group">
           <label for="inpMapel">Mata Pelajaran</label>
           <input type="text" id="inpMapel" value="Bahasa Indonesia" />
@@ -931,7 +781,7 @@
       <div class="form-grid-3">
         <div class="field-group">
           <label for="inpTahun">Tahun Ajaran &amp; Semester</label>
-          <input type="text" id="inpTahun" value="ASAS 1 • 2026/2027" />
+          <input type="text" id="inpTahun" value="Semester 1 - 2026/2027" />
         </div>
         <div class="field-group">
           <label for="inpKurikulum">Kurikulum &amp; Cakupan Bab</label>
@@ -944,7 +794,16 @@
       </div>
 
       <div class="preset-chips">
-        <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Cepat:</span>
+        <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Peruntukan:</span>
+        <button type="button" class="chip-btn" data-preset-peruntukan="TES">TES</button>
+        <button type="button" class="chip-btn" data-preset-peruntukan="ASAS">ASAS</button>
+        <button type="button" class="chip-btn" data-preset-peruntukan="ULHAR">ULHAR</button>
+        <button type="button" class="chip-btn" data-preset-peruntukan="TKA">TKA</button>
+        <button type="button" class="chip-btn" data-preset-peruntukan="TRY OUT">TRY OUT</button>
+      </div>
+
+      <div class="preset-chips">
+        <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Mapel:</span>
         <button type="button" class="chip-btn" data-preset-mapel="Bahasa Indonesia|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">B. Indonesia Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="IPS / Ilmu Pengetahuan Sosial|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">IPS Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="Matematika|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">Matematika Kelas 8</button>
@@ -952,7 +811,10 @@
       </div>
 
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="1">Cek Kelengkapan Blok 1</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="1">Cek Kelengkapan Blok 1</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-1"></div>
       </div>
     </section>
@@ -962,90 +824,208 @@
       <div class="section-top-bar">
         <div class="section-badges">
           <span class="pill-num">Blok 2</span>
-          <span class="pill-type">Model Prompt Dasar (Pilih 1 Utama)</span>
+          <span class="pill-type">Opsi Utama &amp; Target Nomor Soal (Pilih 1, 2, atau 3)</span>
         </div>
-        <span class="pill-topic">Literasi Banyak • Literasi Sedikit • Analitis HOTS C3–C5</span>
+        <span class="pill-topic">Literasi Panjang • Literasi Singkat • Analitis HOTS C3–C5</span>
       </div>
 
       <div class="callout-box">
-        <strong>Variasi Model Prompt:</strong> Pilih fondasi prompt yang paling sesuai dengan karakteristik mata pelajaran dan kisi-kisi soal Anda. Anda tetap dapat menggabungkannya dengan opsi tambahan di blok berikutnya.
+        <strong>Opsi Utama &amp; Sub-Opsi:</strong> Centang <strong>1, 2, atau 3 Opsi Utama</strong> (1A, 1B, 1C) dan tentukan <strong>Rentang / Target Nomor Soal</strong> untuk masing-masing opsi yang dipilih (misalnya 1A untuk No. 1–15, 1B untuk No. 16–35, dan 1C untuk No. 36–50). Lalu atur <strong>Sub-Opsi</strong> di bawahnya.
+      </div>
+
+      <div class="field-group" style="max-width: 320px; margin-bottom: 14px;">
+        <label for="inpJumlahSoal">Total Jumlah Butir Soal</label>
+        <input type="number" id="inpJumlahSoal" min="5" max="100" value="50" />
+      </div>
+
+      <div class="block-sub-heading">
+        <span>1. Opsi Utama &amp; Rentang Nomor Soal (Boleh Pilih 1, 2, atau 3)</span>
+        <button type="button" class="chip-btn" id="btnAutoSplitRange">Bagi Rata Rentang Sesuai Opsi Terpilih</button>
       </div>
 
       <div class="vertical-options" id="modelPromptOptions">
-        <label class="option-row-card">
-          <input type="radio" name="promptModel" value="literasi_banyak" checked />
-          <div class="option-text-wrap">
-            <strong>A. Model Prompt Literasi Bacaan Banyak (3–8 Paragraf per Soal)</strong>
-            <span>Setiap nomor soal mendapat wacana baru 100% orisinal (3–8 paragraf), topik kontekstual SMP, beda bacaan tiap soal, tanpa meniru bank soal kisi-kisi.</span>
+        <div class="option-row-card main-model-card">
+          <label class="main-option-toggle">
+            <input type="checkbox" class="main-model-cb" id="chkModelA" value="literasi_banyak" checked />
+            <div class="option-text-wrap">
+              <strong>1A. Model Literasi Bacaan Panjang (3–8 Paragraf per Soal)</strong>
+              <span>Fokus wacana mendalam 3–8 paragraf per soal dengan topik kontekstual tingkat SMP.</span>
+            </div>
+          </label>
+          <div class="model-range-row" id="rangeRowA">
+            <span class="model-range-label">Rentang / Target Nomor Soal (1A):</span>
+            <div class="model-range-inputs">
+              <span>Nomor</span>
+              <input type="number" id="inpRangeAStart" min="1" max="100" value="1" aria-label="Nomor awal 1A" />
+              <span>hingga</span>
+              <input type="number" id="inpRangeAEnd" min="1" max="100" value="50" aria-label="Nomor akhir 1A" />
+            </div>
           </div>
-        </label>
+        </div>
 
-        <label class="option-row-card">
-          <input type="radio" name="promptModel" value="literasi_sedikit" />
-          <div class="option-text-wrap">
-            <strong>B. Model Prompt Literasi Bacaan Sedikit (1–2 Paragraf + Variasi Huruf Kunci + URL Gambar)</strong>
-            <span>Wacana singkat 1–2 paragraf yang berbeda tiap nomor, kunci jawaban bervariasi huruf opsinya, mendukung URL gambar (<code>IMG HREF</code>) untuk GitHub Pages.</span>
+        <div class="option-row-card main-model-card">
+          <label class="main-option-toggle">
+            <input type="checkbox" class="main-model-cb" id="chkModelB" value="literasi_sedikit" />
+            <div class="option-text-wrap">
+              <strong>1B. Model Literasi Bacaan Singkat (1–2 Paragraf per Soal)</strong>
+              <span>Fokus wacana ringkas dan padat 1–2 paragraf per soal dengan topik kontekstual tingkat SMP.</span>
+            </div>
+          </label>
+          <div class="model-range-row is-disabled" id="rangeRowB">
+            <span class="model-range-label">Rentang / Target Nomor Soal (1B):</span>
+            <div class="model-range-inputs">
+              <span>Nomor</span>
+              <input type="number" id="inpRangeBStart" min="1" max="100" value="16" disabled aria-label="Nomor awal 1B" />
+              <span>hingga</span>
+              <input type="number" id="inpRangeBEnd" min="1" max="100" value="35" disabled aria-label="Nomor akhir 1B" />
+            </div>
           </div>
-        </label>
+        </div>
 
-        <label class="option-row-card">
-          <input type="radio" name="promptModel" value="analitis_hots" />
-          <div class="option-text-wrap">
-            <strong>C. Model Prompt Analitis HOTS (C3–C5 + Studi Kasus/Tabel + Pembahasan Logis)</strong>
-            <span>Menekankan level kognitif C3–C5, kasus/data/tabel numerik, urutan sebab-akibat, serta pembahasan logis mengapa opsi benar dan mengapa pengecoh keliru.</span>
+        <div class="option-row-card main-model-card">
+          <label class="main-option-toggle">
+            <input type="checkbox" class="main-model-cb" id="chkModelC" value="analitis_hots" />
+            <div class="option-text-wrap">
+              <strong>1C. Model Analitis HOTS Berjenjang (C3–C5)</strong>
+              <span>Fokus penalaran tingkat tinggi (aplikasi, analisis, evaluasi) tanpa terikat format wacana panjang.</span>
+            </div>
+          </label>
+          <div class="model-range-row is-disabled" id="rangeRowC">
+            <span class="model-range-label">Rentang / Target Nomor Soal (1C):</span>
+            <div class="model-range-inputs">
+              <span>Nomor</span>
+              <input type="number" id="inpRangeCStart" min="1" max="100" value="36" disabled aria-label="Nomor awal 1C" />
+              <span>hingga</span>
+              <input type="number" id="inpRangeCEnd" min="1" max="100" value="50" disabled aria-label="Nomor akhir 1C" />
+            </div>
           </div>
-        </label>
+        </div>
       </div>
 
-      <div class="form-grid-2" style="margin-top: 16px;">
-        <div class="field-group">
-          <label for="inpJumlahSoal">Jumlah Butir Soal</label>
-          <input type="number" id="inpJumlahSoal" min="5" max="100" value="50" />
+      <div class="suboptions-panel" id="subOptionsPanel">
+        <div class="block-sub-heading">
+          <span>2. Sub-Opsi Fitur &amp; Irisan Model (Centang untuk Dipadukan)</span>
+          <button type="button" class="chip-btn" id="btnApplyDefaultSub">Terapkan Bawaan Opsi Terpilih</button>
         </div>
-        <div class="field-group">
-          <label for="inpRentangFokus">Rentang / Target Nomor Soal</label>
-          <input type="text" id="inpRentangFokus" value="Nomor 1 hingga 50" />
+
+        <div class="vertical-options">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subWacanaUnik" checked />
+            <div class="option-text-wrap">
+              <strong>Wacana / Stimulus 100% Baru &amp; Berbeda Tiap Nomor <span class="suboption-tag">Irisan 1A &amp; 1B</span></strong>
+              <span>Wajib membuat bacaan/stimulus berbeda untuk tiap nomor soal tanpa mengutip atau meniru dari bank soal sumber yang diunggah.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subVariasiKunci" checked />
+            <div class="option-text-wrap">
+              <strong>Variasi Huruf Kunci Jawaban Merata <span class="suboption-tag">Irisan 1A, 1B &amp; 1C</span></strong>
+              <span>Kunci jawaban tidak menumpuk di huruf opsi tertentu saja; sebar huruf kunci pilihan ganda secara merata.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subPembahasanLogis" checked />
+            <div class="option-text-wrap">
+              <strong>Pembahasan Detail Kunci Benar &amp; Alasan Pengecoh Keliru <span class="suboption-tag">Irisan 1A &amp; 1C</span></strong>
+              <span>Sertakan penjelasan akurat mengapa kunci jawaban terpilih benar sekaligus analisis mengapa opsi pengecoh kurang tepat.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subLabelHots" />
+            <div class="option-text-wrap">
+              <strong>Cantumkan Label Level Kognitif (C3–C5) &amp; Bentuk Soal <span class="suboption-tag">Khas 1C • Opsional 1A/1B</span></strong>
+              <span>Tampilkan keterangan level kognitif (seperti C3, C4, C5) dan bentuk soal pada setiap butir soal.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subStimulusData" />
+            <div class="option-text-wrap">
+              <strong>Stimulus Kasus Kontekstual, Tabel/Data Numerik &amp; Sebab-Akibat <span class="suboption-tag">Khas 1C • Opsional 1A/1B</span></strong>
+              <span>Variasikan stimulus menggunakan kasus nyata, tabel/data angka, perhitungan sederhana, atau urutan sebab-akibat.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subUrlGambar" />
+            <div class="option-text-wrap">
+              <strong>Dukungan Gambar Ilustrasi URL <code>IMG HREF</code> Siap GitHub Pages <span class="suboption-tag">Khas 1B • Opsional 1A/1C</span></strong>
+              <span>Izinkan penyertaan gambar ilustrasi menggunakan format URL <code>IMG HREF</code> yang mendukung hotlinking di GitHub Pages.</span>
+            </div>
+          </label>
         </div>
       </div>
 
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="2">Cek Kelengkapan Blok 2</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="2">Cek Kelengkapan Blok 2</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-2"></div>
       </div>
     </section>
 
-    <!-- Blok 3: Jenis Soal, Kisi-Kisi & Aturan Wacana -->
+    <!-- Blok 3: Jenis Bentuk Soal & Kisi-Kisi -->
     <section class="section-card" id="sec-3">
       <div class="section-top-bar">
         <div class="section-badges">
           <span class="pill-num">Blok 3</span>
-          <span class="pill-type">Bentuk Soal &amp; Spesifikasi Wacana</span>
+          <span class="pill-type">Bentuk Soal &amp; Ringkasan Kisi-Kisi</span>
         </div>
-        <span class="pill-topic">PG • PGK • Benar-Salah • Menjodohkan • Kisi-Kisi</span>
+        <span class="pill-topic">PG • PGK • Menjodohkan • Isian • B-S • Kisi-Kisi</span>
       </div>
 
       <div class="callout-box">
-        <strong>Aturan Bentuk Soal &amp; Wacana:</strong> Sesuaikan jenis soal dan rentang panjang wacana agar selaras dengan indikator pada kisi-kisi yang diunggah.
+        <strong>Aturan Bentuk Soal &amp; Kisi-Kisi:</strong> Tentukan jenis bentuk soal dan tempelkan ringkasan materi atau indikator kisi-kisi (pengaturan panjang paragraf wacana &amp; keunikan tiap nomor sudah diatur pada Blok 2).
       </div>
 
-      <div class="form-grid-2">
-        <div class="field-group">
-          <label for="inpBentukSoal">Jenis Bentuk Soal yang Diwajibkan</label>
-          <input type="text" id="inpBentukSoal" value="PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), dan B-S (Benar-Salah) sesuai indikator kisi-kisi" />
-        </div>
-        <div class="field-group">
-          <label for="inpPanjangParagraf">Aturan Panjang Paragraf Wacana</label>
-          <input type="text" id="inpPanjangParagraf" value="Minimal 3 paragraf dan maksimal 8 paragraf per teks per soal, 100% baru dan berbeda tiap nomor" />
-        </div>
+      <div class="field-group" style="margin-bottom: 16px;">
+        <label for="inpBentukSoal">Jenis Bentuk Soal yang Diwajibkan</label>
+        <input type="text" id="inpBentukSoal" value="PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi." />
       </div>
 
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom: 16px;">
         <label for="inpKisiKisi">Ringkasan Materi / Indikator Kisi-Kisi</label>
         <textarea id="inpKisiKisi" placeholder="Tempelkan poin bab, indikator kompetensi, atau pemetaan nomor soal sesuai kisi-kisi...">Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.</textarea>
       </div>
 
+      <div class="suboptions-panel" id="overridePanel">
+        <div class="block-sub-heading">
+          <span>Prioritas File Kisi-Kisi (Override) &amp; Rujukan Contoh Soal</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkOverrideKisiKisi" checked />
+            <div class="option-text-wrap">
+              <strong>Prioritas Utama File Kisi-Kisi (Override Otomatis) <span class="suboption-tag">Sumber Kebenaran Utama</span></strong>
+              <span>Izinkan Gemini AI otomatis meng-override <strong>jumlah soal</strong> (termasuk Peta Nomor &amp; penghitung <code>X / N</code>), <strong>format/bentuk soal</strong>, <strong>rentang nomor</strong>, serta <strong>indikator subyek soal</strong> jika isi file kisi-kisi yang diunggah berbeda dari setelan awal di form.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkRujukanContohSoal" checked />
+            <div class="option-text-wrap">
+              <strong>Baca File Contoh Soal sebagai Pertimbangan <span class="suboption-tag">Opsional Jika Diunggah</span></strong>
+              <span>Instruksikan Gemini AI membaca file contoh soal / bank soal rujukan yang ikut diunggah sebagai bahan pertimbangan gaya bahasa, tingkat kesukaran, struktur stimulus, dan kualitas pengecoh (tetap membuat butir soal baru tanpa menyalin mentah).</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label for="inpCatatanRujukan">Instruksi Tambahan Override Kisi-Kisi &amp; Pertimbangan Contoh Soal</label>
+          <textarea id="inpCatatanRujukan" rows="3" placeholder="Tambahkan aturan prioritas file kisi-kisi atau cara membaca file contoh soal...">Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.</textarea>
+        </div>
+      </div>
+
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="3">Cek Kelengkapan Blok 3</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="3">Cek Kelengkapan Blok 3</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-3"></div>
       </div>
     </section>
@@ -1077,51 +1057,152 @@
 
       <div class="field-group">
         <label for="inpTimerStandar">Spesifikasi Timer &amp; Kotak TIME LEFT</label>
-        <input type="text" id="inpTimerStandar" value="Countdown 100 menit mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser" />
+        <input type="text" id="inpTimerStandar" value="Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser — dipastikan ukuran timernya kecil saja, background transparan, dan compact agar tidak menutupi teks soal" />
       </div>
 
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="4">Cek Kelengkapan Blok 4</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="4">Cek Kelengkapan Blok 4</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-4"></div>
       </div>
     </section>
 
-    <!-- Blok 5: Tata Letak, Aksesibilitas, Kontras & Format Output -->
+    <!-- Blok 5: Desain Visual, Tata Letak, Aksesibilitas & Format Output -->
     <section class="section-card" id="sec-5">
       <div class="section-top-bar">
         <div class="section-badges">
           <span class="pill-num">Blok 5</span>
-          <span class="pill-type">Tata Letak, Aksesibilitas &amp; Format Output</span>
+          <span class="pill-type">Desain Nyaman &amp; Fokus, Tipografi, Responsiveness &amp; Format Output</span>
         </div>
-        <span class="pill-topic">Vertikal • 17px / 1.65 / 96% • Cetak A4 • Single HTML</span>
+        <span class="pill-topic">Palet Warna • Font • Header Ramping • Single HTML+CSS+JS</span>
       </div>
 
       <div class="callout-box">
-        <strong>Kenyamanan Baca &amp; Format File:</strong> Atur susunan vertikal soal dan opsi, ukuran huruf, jarak baris, lebar kontainer, kontras warna, dan format keluaran (Single HTML/JS/CSS atau Google Docs).
+        <strong>Desain Fokus Siswa, Gambar Hotlinking &amp; Arsitektur File:</strong> Atur palet warna anti-silau, jenis &amp; ukuran font, ukuran header, responsivitas HP, dan mode fokus pengerjaan soal. Secara bawaan seluruh HTML, CSS, dan JS digabung dalam <strong>1 file output mandiri</strong> (siap GitHub Pages), dengan opsi CSS terpusat bila kelak membangun portal banyak mata pelajaran.
+      </div>
+
+      <div class="suboptions-panel" id="designOptionsPanel" style="margin-top: 0; margin-bottom: 16px;">
+        <div class="block-sub-heading">
+          <span>Kustomisasi Desain &amp; Kenyamanan Belajar Anak</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="selPaletWarna">Coloring Palette (Anti-Silau &amp; Fokus)</label>
+            <select id="selPaletWarna">
+              <option value="Kertas Hangat Anti-Silau: latar canvas #F8F9FA/#F6F4EE, kartu soal putih #FFFFFF dengan border #E2E8F0, teks utama abu-abu arang #1E293B (bukan hitam pekat), satu aksen biru teduh #2563EB; warna hijau/merah koreksi hanya tampil setelah klik Selesai" selected>Kertas Hangat Anti-Silau (Direkomendasikan)</option>
+              <option value="Putih Bersih Kontras Tinggi: canvas #F1F5F9, kartu #FFFFFF, teks #0F172A, aksen biru tegas #1D4ED8 untuk kejelasan maksimal di ruangan terang">Putih Bersih Kontras Tinggi</option>
+              <option value="Krem Sepia Lembut: canvas #FDFBF7, kartu #FFFDF9, teks cokelat-arang #292524, aksen hijau teduh #15803D untuk sesi baca panjang">Krem Sepia Lembut (Ramah Baca Lama)</option>
+              <option value="Dual Theme (Kertas Hangat sebagai default + tombol toggle Mode Malam Lembut latar #0F172A, kartu #1E293B, teks #E2E8F0)">Dual Theme (Kertas Hangat + Toggle Mode Malam)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="selFontFamily">Jenis Font (Ramah Baca &amp; Anti-Bingung Huruf)</label>
+            <select id="selFontFamily">
+              <option value="Plus Jakarta Sans atau Lexend (Google Fonts ringan + fallback 'Segoe UI', Roboto, system-ui, sans-serif) agar karakter I/l/1 jelas, ditambah font-variant-numeric: tabular-nums untuk angka & timer" selected>Plus Jakarta Sans / Lexend + Fallback System UI</option>
+              <option value="Atkinson Hyperlegible (Google Fonts + fallback sans-serif) untuk membedakan huruf mirip secara maksimal, ditambah tabular-nums untuk angka">Atkinson Hyperlegible (Paling Jelas Huruf Mirip)</option>
+              <option value="System UI Native ('Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif) tanpa font eksternal agar super ringan & 100% instan offline">System UI Native (100% Offline &amp; Instan)</option>
+              <option value="Kombinasi Noto Serif/Georgia untuk teks wacana panjang dan Sans-Serif bersih untuk pertanyaan, tombol, serta opsi jawaban">Kombinasi Serif (Wacana) + Sans-Serif (Opsi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="selFontSize">Font Size &amp; Jarak Baris</label>
+            <select id="selFontSize">
+              <option value="Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px" selected>Nyaman Standar (17px • LH 1.7)</option>
+              <option value="Besar Ramah HP & Mata Lelah: teks wacana 18px (line-height 1.75), pertanyaan 19px tebal, opsi jawaban 17px, pembahasan 15.5px, lebar kolom baca max 820px">Besar Ramah HP (18px • LH 1.75)</option>
+              <option value="Kompak Rapi: teks wacana 16px (line-height 1.65), pertanyaan 16.5px tebal, opsi jawaban 15.5px, pembahasan 14.5px">Kompak Rapi (16px • LH 1.65)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="selUkuranHeader">Ukuran Header Output</label>
+            <select id="selUkuranHeader">
+              <option value="Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)" selected>Ramping &amp; Compact (85%+ Layar untuk Soal)</option>
+              <option value="Header Ultra-Minimalis (judul 1 baris sangat ringkas + bar sticky tipis untuk Terjawab, Peta Nomor & Timer)">Ultra-Minimalis + Bar Sticky Tipis</option>
+              <option value="Header Informatif Proporsional (badge tahun ajaran, judul, subjudul & bar status lengkap namun tetap ringkas di layar HP)">Informatif Proporsional</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="selModeFokus">Mode Fokus Pengerjaan</label>
+            <select id="selModeFokus">
+              <option value="Daftar Vertikal Fokus Baca (1 kolom vertikal ke bawah, kontainer tengah max-width 820px, jeda antar kartu soal lega 22px)" selected>Daftar Vertikal Fokus Baca (1 Kolom)</option>
+              <option value="Sediakan tombol toggle agar siswa bisa memilih Tampilkan Semua Soal Vertikal atau Mode Fokus 1 Soal per Layar (Sebelumnya/Selanjutnya)">Toggle: Semua Soal / 1 Soal per Layar</option>
+              <option value="Mode Fokus 1 Soal per Layar sebagai tampilan utama dilengkapi tombol Sebelumnya/Selanjutnya dan Peta Nomor cepat">1 Soal per Layar (Step-by-Step)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="vertical-options">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkRespTouch" checked />
+            <div class="option-text-wrap">
+              <strong>Responsif HP &amp; Touch Target Aman Jari <span class="suboption-tag">Mobile-First</span></strong>
+              <span>Seluruh kotak opsi jawaban dapat diklik dengan tinggi sentuh minimal 48px, tanpa scroll horizontal (<code>overflow-x: auto</code> pada tabel), dan soal Menjodohkan otomatis menyesuaikan tata letak di layar HP sempit.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkFokusTenang" checked />
+            <div class="option-text-wrap">
+              <strong>Desain Tenang Minim Distraksi Saat Mengerjakan <span class="suboption-tag">Fokus Anak</span></strong>
+              <span>Hindari animasi memantul/badge warna-warni berlebihan. Opsi terpilih cukup ditandai sorotan biru lembut agar anak yakin jawabannya tersimpan dan tetap fokus membaca.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkFontControl" checked />
+            <div class="option-text-wrap">
+              <strong>Sediakan Kontrol Ukuran Huruf Siswa (<code>A-</code> / <code>A</code> / <code>A+</code>) <span class="suboption-tag">Aksesibilitas</span></strong>
+              <span>Siswa bisa memperbesar atau memperkecil ukuran teks soal langsung di layar HP/laptop sesuai kenyamanan mata masing-masing.</span>
+            </div>
+          </label>
+        </div>
       </div>
 
       <div class="form-grid-2">
         <div class="field-group">
-          <label for="inpLayoutAkses">Tata Letak, Tipografi &amp; Cetak A4</label>
-          <input type="text" id="inpLayoutAkses" value="Susun nomor soal dan opsi jawaban secara vertikal ke bawah, huruf besar (17px), jarak baris lega (1.65), lebar kontainer 96%, kontras warna tinggi agar teks mudah dibedakan dari warna dasar, responsif di HP/desktop, dan siap cetak A4 (@media print)" />
+          <label for="inpLayoutAkses">Catatan Tambahan Tata Letak &amp; Cetak A4</label>
+          <input type="text" id="inpLayoutAkses" value="Susun nomor soal dan opsi jawaban secara vertikal ke bawah, lebar kontainer responsif (96% di HP, max 820px di desktop), kontras warna tinggi, dan siap cetak A4 (@media print)" />
         </div>
         <div class="field-group">
-          <label for="inpFormatOutput">Format Keluaran yang Diminta</label>
+          <label for="inpFormatOutput">Arsitektur &amp; Format File Keluaran</label>
           <select id="inpFormatOutput">
-            <option value="Single HTML output lengkap dengan JS dan CSS (boleh Google Docs jika tidak memungkinkan Single HTML)" selected>Single HTML lengkap dengan JS dan CSS (fallback Google Docs)</option>
-            <option value="Single HTML lengkap dengan JS dan CSS siap upload ke GitHub Pages">Single HTML dengan JS dan CSS siap GitHub Pages</option>
+            <option value="Single File HTML mandiri yang menyatukan seluruh kode HTML, CSS (inline style), dan JS (inline script) dalam satu file siap upload ke GitHub Pages" selected>Single File HTML + CSS + JS (1 File Mandiri, Siap GitHub Pages)</option>
+            <option value="Single File HTML lengkap dengan CSS dan JS dalam satu file (boleh Google Docs hanya jika tidak memungkinkan)">Single File HTML + CSS + JS (Fallback Google Docs)</option>
+            <option value="Arsitektur Website Portal Multi-Pelajaran: file HTML soal ini memakai link stylesheet CSS terpusat (mis. assets/kuis-theme.css) dengan JS mandiri atau terstruktur agar konsisten untuk banyak mapel di GitHub Pages (sertakan pula isi CSS terpusatnya jika diminta)">Portal Multi-Pelajaran: HTML Terhubung ke CSS Terpusat</option>
             <option value="Format Google Docs terstruktur rapi lengkap dengan kunci jawaban dan pembahasan">Format Google Docs (Kunci &amp; Pembahasan)</option>
           </select>
         </div>
       </div>
 
+      <div class="field-group" style="margin-bottom: 16px;">
+        <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus</label>
+        <input type="text" id="inpAturanSimbol" value="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar" />
+      </div>
+
       <div class="field-group">
-        <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus / Gambar</label>
-        <input type="text" id="inpAturanSimbol" value="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar, dan gunakan URL IMG HREF jika menyertakan gambar" />
+        <label for="inpGambarIlustrasi">Hak Pencarian Gambar Ilustrasi &amp; Hotlinking HTML (GitHub Pages)</label>
+        <textarea id="inpGambarIlustrasi" placeholder="Aturan izin pencarian gambar ilustrasi dan hotlinking URL untuk GitHub Pages...">AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.</textarea>
+      </div>
+
+      <div class="preset-chips">
+        <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Gambar:</span>
+        <button type="button" class="chip-btn" data-preset-gambar="AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.">Izinkan Cari &amp; Hotlink IMG HREF (GitHub Pages)</button>
+        <button type="button" class="chip-btn" data-preset-gambar="Tidak perlu menyertakan gambar eksternal; ubah stimulus visual menjadi deskripsi teks atau tabel HTML standar.">Teks / Tabel Saja (Tanpa Gambar)</button>
       </div>
 
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="5">Cek Kelengkapan Blok 5</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="5">Cek Kelengkapan Blok 5</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-5"></div>
       </div>
     </section>
@@ -1145,10 +1226,14 @@
       <div class="bottom-action-row">
         <button type="button" class="btn-copy-primary" id="btnCopyPromptBottom">Salin Prompt ke Clipboard</button>
         <button type="button" class="btn-secondary-outline" id="btnRegenerateNow">Perbarui Ulang Prompt</button>
+        <button type="button" class="btn-back-top" id="btnBackToTop">⬆ Back to TOP</button>
       </div>
 
       <div class="card-footer-bar">
-        <button type="button" class="btn-cek-soal" data-check-block="6">Cek Kelengkapan Blok 6</button>
+        <div class="footer-btn-group">
+          <button type="button" class="btn-cek-soal" data-check-block="6">Cek Kelengkapan Blok 6</button>
+          <button type="button" class="btn-prompt-shortcut" data-jump-prompt>PROMPT</button>
+        </div>
         <div class="feedback-inline" id="fb-6"></div>
       </div>
     </section>
@@ -1157,250 +1242,154 @@
 
   <script>
     (function () {
-      // --- 1. Status Peta Nomor 1-50 & Konfigurasi ---
-      const TOTAL_SOAL = 50;
-      const TOTAL_BLOK = 6;
-      const questionStatus = {};
-      for (let i = 1; i <= TOTAL_SOAL; i++) {
-        questionStatus[i] = "belum";
-      }
-
-      // Tandai beberapa nomor awal sebagai preset kombinasi/referensi agar peta nomor hidup
-      [1, 2, 3, 4, 5].forEach((n) => (questionStatus[n] = "benar"));
-      for (let n = 6; n <= 18; n++) {
-        questionStatus[n] = "terisi";
-      }
-
-      const numberMapPanel = document.getElementById("numberMapPanel");
-      const numberMapGrid = document.getElementById("numberMapGrid");
-      const btnToggleMap = document.getElementById("btnToggleMap");
-      const btnCounterStatus = document.getElementById("btnCounterStatus");
-
-      function renderNumberMap() {
-        let html = "";
-        for (let i = 1; i <= TOTAL_SOAL; i++) {
-          const st = questionStatus[i] || "belum";
-          const cls =
-            st === "terisi"
-              ? "status-terisi"
-              : st === "benar"
-              ? "status-benar"
-              : st === "salah"
-              ? "status-salah"
-              : "";
-          html += `<button type="button" class="map-num-btn ${cls}" id="map-btn-${i}" data-qnum="${i}">${i}</button>`;
+      // --- Generator Prompt Kombinasi ---
+      const MAIN_MODELS = [
+        {
+          chkId: "chkModelA",
+          rowId: "rangeRowA",
+          startId: "inpRangeAStart",
+          endId: "inpRangeAEnd",
+          key: "literasi_banyak",
+          code: "1A",
+          title: "1A. MODEL LITERASI BACAAN PANJANG (3–8 PARAGRAF PER SOAL)",
+          desc: "Gunakan wacana teks minimal 3 paragraf dan maksimal 8 paragraf per soal dengan topik kontekstual tingkat SMP."
+        },
+        {
+          chkId: "chkModelB",
+          rowId: "rangeRowB",
+          startId: "inpRangeBStart",
+          endId: "inpRangeBEnd",
+          key: "literasi_sedikit",
+          code: "1B",
+          title: "1B. MODEL LITERASI BACAAN SINGKAT (1–2 PARAGRAF PER SOAL)",
+          desc: "Gunakan wacana teks ringkas minimal 1 paragraf dan maksimal 2 paragraf per soal dengan topik kontekstual tingkat SMP."
+        },
+        {
+          chkId: "chkModelC",
+          rowId: "rangeRowC",
+          startId: "inpRangeCStart",
+          endId: "inpRangeCEnd",
+          key: "analitis_hots",
+          code: "1C",
+          title: "1C. MODEL ANALITIS HOTS BERJENJANG (C3–C5)",
+          desc: "Fokuskan soal pada penalaran tingkat tinggi (aplikasi C3, analisis C4, dan evaluasi C5) yang menguji pemahaman konsep mendalam."
         }
-        numberMapGrid.innerHTML = html;
+      ];
 
-        numberMapGrid.querySelectorAll(".map-num-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const num = parseInt(btn.getAttribute("data-qnum"), 10);
-            handleJumpByNumber(num);
-          });
+      function getSelectedMainModels() {
+        return MAIN_MODELS.filter((m) => document.getElementById(m.chkId).checked).map((m) => {
+          const startVal = parseInt(document.getElementById(m.startId).value, 10) || 1;
+          const endVal = parseInt(document.getElementById(m.endId).value, 10) || startVal;
+          return {
+            ...m,
+            start: startVal,
+            end: endVal
+          };
         });
       }
 
-      function handleJumpByNumber(num) {
-        // Pemetaan nomor soal ke blok spesifikasi & preset rentang
-        let targetSecId = "sec-3";
-        const rentangInput = document.getElementById("inpRentangFokus");
-
-        if (num <= 10) {
-          targetSecId = "sec-2";
-          rentangInput.value = `Nomor 1 hingga ${Math.max(10, num)} (Fokus Awal/Literasi)`;
-        } else if (num <= 35) {
-          targetSecId = "sec-3";
-          rentangInput.value = `Nomor 1 hingga 50 (Sorotan Khusus Nomor ${num})`;
-        } else {
-          targetSecId = "sec-5";
-          rentangInput.value = `Nomor 1 hingga 50 (Penutup & Evaluasi hingga Nomor ${num})`;
-        }
-
-        questionStatus[num] = "benar";
-        renderNumberMap();
-        updatePromptOutput();
-
-        const targetEl = document.getElementById(targetSecId);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-
-        numberMapGrid.querySelectorAll(".map-num-btn").forEach((b) => b.classList.remove("active-jump"));
-        const activeBtn = document.getElementById(`map-btn-${num}`);
-        if (activeBtn) activeBtn.classList.add("active-jump");
+      function syncMainModelRangeUI() {
+        MAIN_MODELS.forEach((m) => {
+          const checked = document.getElementById(m.chkId).checked;
+          const row = document.getElementById(m.rowId);
+          const inpStart = document.getElementById(m.startId);
+          const inpEnd = document.getElementById(m.endId);
+          if (row) row.classList.toggle("is-disabled", !checked);
+          if (inpStart) inpStart.disabled = !checked;
+          if (inpEnd) inpEnd.disabled = !checked;
+        });
       }
 
-      btnToggleMap.addEventListener("click", () => {
-        numberMapPanel.classList.toggle("hidden");
-      });
+      function autoSplitSelectedRanges() {
+        const total = Math.max(5, parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50);
+        const selected = MAIN_MODELS.filter((m) => document.getElementById(m.chkId).checked);
+        if (selected.length === 0) return;
 
-      // --- 2. Countdown Timer (100 Menit Default, Mulai Saat Klik Pertama, Jeda, Matikan, Reset) ---
-      let totalSeconds = 100 * 60;
-      let timerStarted = false;
-      let timerPaused = false;
-      let timerDisabled = false;
-      let timerInterval = null;
+        const baseSize = Math.floor(total / selected.length);
+        const remainder = total % selected.length;
+        let cursor = 1;
 
-      const topClockDisplay = document.getElementById("topClockDisplay");
-      const floatClockDisplay = document.getElementById("floatClockDisplay");
-      const floatStatusText = document.getElementById("floatStatusText");
-      const timerDurationLabel = document.getElementById("timerDurationLabel");
-      const btnTogglePause = document.getElementById("btnTogglePause");
-      const btnDisableTimer = document.getElementById("btnDisableTimer");
-      const btnResetTimer = document.getElementById("btnResetTimer");
-
-      function formatClock(sec) {
-        const safeSec = Math.max(0, sec);
-        const mins = Math.floor(safeSec / 60);
-        const rem = safeSec % 60;
-        return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+        selected.forEach((m, idx) => {
+          const count = baseSize + (idx < remainder ? 1 : 0);
+          const startNum = cursor;
+          const endNum = cursor + count - 1;
+          document.getElementById(m.startId).value = String(startNum);
+          document.getElementById(m.endId).value = String(endNum);
+          cursor = endNum + 1;
+        });
       }
 
-      function syncClockUI() {
-        if (timerDisabled) {
-          topClockDisplay.textContent = "NONAKTIF";
-          floatClockDisplay.textContent = "OFF";
-          floatStatusText.textContent = "Dimatikan";
-          btnDisableTimer.classList.add("active");
-          btnDisableTimer.textContent = "Aktifkan Timer";
-          return;
+      const SUB_OPTION_PRESETS = {
+        literasi_banyak: {
+          subWacanaUnik: true,
+          subVariasiKunci: true,
+          subPembahasanLogis: true,
+          subLabelHots: false,
+          subStimulusData: false,
+          subUrlGambar: false
+        },
+        literasi_sedikit: {
+          subWacanaUnik: true,
+          subVariasiKunci: true,
+          subPembahasanLogis: true,
+          subLabelHots: false,
+          subStimulusData: false,
+          subUrlGambar: true
+        },
+        analitis_hots: {
+          subWacanaUnik: true,
+          subVariasiKunci: true,
+          subPembahasanLogis: true,
+          subLabelHots: true,
+          subStimulusData: true,
+          subUrlGambar: false
         }
+      };
 
-        btnDisableTimer.classList.remove("active");
-        btnDisableTimer.textContent = "Matikan Timer";
-        const formatted = formatClock(totalSeconds);
-        topClockDisplay.textContent = formatted;
-        floatClockDisplay.textContent = formatted;
-
-        if (!timerStarted) {
-          floatStatusText.textContent = "Menunggu klik";
-        } else if (timerPaused) {
-          floatStatusText.textContent = "Dijeda";
-        } else {
-          floatStatusText.textContent = "Berjalan";
-        }
+      function applySubOptionPresetForSelected(selectedKeys) {
+        const keys = selectedKeys.length > 0 ? selectedKeys : ["literasi_banyak"];
+        const merged = {
+          subWacanaUnik: false,
+          subVariasiKunci: false,
+          subPembahasanLogis: false,
+          subLabelHots: false,
+          subStimulusData: false,
+          subUrlGambar: false
+        };
+        keys.forEach((key) => {
+          const preset = SUB_OPTION_PRESETS[key];
+          if (!preset) return;
+          Object.keys(merged).forEach((id) => {
+            if (preset[id]) merged[id] = true;
+          });
+        });
+        Object.keys(merged).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.checked = merged[id];
+        });
       }
 
-      function startTimerIfNeeded() {
-        if (timerDisabled || timerStarted) return;
-        timerStarted = true;
-        timerPaused = false;
-        syncClockUI();
-
-        if (timerInterval) clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-          if (!timerPaused && !timerDisabled && timerStarted) {
-            if (totalSeconds > 0) {
-              totalSeconds -= 1;
-              syncClockUI();
-            } else {
-              clearInterval(timerInterval);
-              floatStatusText.textContent = "Waktu Habis";
-            }
+      function enableSignatureSubOptions(modelKey) {
+        const preset = SUB_OPTION_PRESETS[modelKey];
+        if (!preset) return;
+        Object.keys(preset).forEach((id) => {
+          if (preset[id]) {
+            const el = document.getElementById(id);
+            if (el) el.checked = true;
           }
-        }, 1000);
-      }
-
-      function resetTimerFromInput() {
-        const durInput = parseInt(document.getElementById("inpDurasi").value, 10);
-        const mins = Number.isFinite(durInput) && durInput > 0 ? durInput : 100;
-        timerDurationLabel.textContent = `${mins} Menit`;
-        if (timerInterval) clearInterval(timerInterval);
-        totalSeconds = mins * 60;
-        timerStarted = false;
-        timerPaused = false;
-        syncClockUI();
-      }
-
-      btnTogglePause.addEventListener("click", () => {
-        if (timerDisabled) return;
-        if (!timerStarted) {
-          startTimerIfNeeded();
-          return;
-        }
-        timerPaused = !timerPaused;
-        btnTogglePause.textContent = timerPaused ? "Lanjutkan" : "Jeda";
-        syncClockUI();
-      });
-
-      btnDisableTimer.addEventListener("click", () => {
-        timerDisabled = !timerDisabled;
-        if (timerDisabled && timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        } else if (!timerDisabled && timerStarted && !timerPaused) {
-          timerStarted = false;
-          startTimerIfNeeded();
-        }
-        syncClockUI();
-      });
-
-      btnResetTimer.addEventListener("click", () => {
-        resetTimerFromInput();
-        btnTogglePause.textContent = "Jeda";
-      });
-
-      // Mulai countdown saat user mengeklik opsi/kontrol pertama kali
-      document.addEventListener("click", (ev) => {
-        if (
-          ev.target.closest("#btnTogglePause") ||
-          ev.target.closest("#btnDisableTimer") ||
-          ev.target.closest("#btnResetTimer")
-        ) {
-          return;
-        }
-        startTimerIfNeeded();
-      });
-
-      // --- 3. Kotak TIME LEFT Mengambang (Movable / Drag) ---
-      const floatingTimerBox = document.getElementById("floatingTimerBox");
-      const timerDragHandle = document.getElementById("timerDragHandle");
-      let isDragging = false;
-      let offsetX = 0;
-      let offsetY = 0;
-
-      timerDragHandle.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        const rect = floatingTimerBox.getBoundingClientRect();
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
-        floatingTimerBox.style.transform = "none";
-        floatingTimerBox.style.left = `${rect.left}px`;
-        floatingTimerBox.style.top = `${rect.top}px`;
-        floatingTimerBox.style.right = "auto";
-      });
-
-      document.addEventListener("mousemove", (e) => {
-        if (!isDragging) return;
-        const maxX = window.innerWidth - floatingTimerBox.offsetWidth - 8;
-        const maxY = window.innerHeight - floatingTimerBox.offsetHeight - 8;
-        const nextX = Math.max(8, Math.min(maxX, e.clientX - offsetX));
-        const nextY = Math.max(8, Math.min(maxY, e.clientY - offsetY));
-        floatingTimerBox.style.left = `${nextX}px`;
-        floatingTimerBox.style.top = `${nextY}px`;
-      });
-
-      document.addEventListener("mouseup", () => {
-        isDragging = false;
-      });
-
-      // --- 4. Generator Prompt Kombinasi ---
-      function getSelectedModel() {
-        const checked = document.querySelector('input[name="promptModel"]:checked');
-        return checked ? checked.value : "literasi_banyak";
+        });
       }
 
       function buildPromptText() {
         const role = document.getElementById("inpRole").value.trim() || "guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta";
+        const peruntukan = document.getElementById("inpPeruntukan").value.trim() || "ASAS";
         const mapel = document.getElementById("inpMapel").value.trim() || "Bahasa Indonesia";
         const kelas = document.getElementById("inpKelas").value.trim() || "Kelas 8 SMP";
-        const tahun = document.getElementById("inpTahun").value.trim() || "ASAS 1 • 2026/2027";
+        const tahun = document.getElementById("inpTahun").value.trim() || "Semester 1 - 2026/2027";
         const kurikulum = document.getElementById("inpKurikulum").value.trim() || "Kurikulum Merdeka • Bab 1–3";
         const durasi = parseInt(document.getElementById("inpDurasi").value, 10) || 100;
         const jumlahSoal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50;
-        const rentangFokus = document.getElementById("inpRentangFokus").value.trim() || `Nomor 1 hingga ${jumlahSoal}`;
         const bentukSoal = document.getElementById("inpBentukSoal").value.trim();
-        const panjangParagraf = document.getElementById("inpPanjangParagraf").value.trim();
         const kisiKisi = document.getElementById("inpKisiKisi").value.trim();
         const headingStandar = document.getElementById("inpHeadingStandar").value.trim();
         const menuStandar = document.getElementById("inpMenuStandar").value.trim();
@@ -1408,101 +1397,185 @@
         const layoutAkses = document.getElementById("inpLayoutAkses").value.trim();
         const formatOutput = document.getElementById("inpFormatOutput").value;
         const aturanSimbol = document.getElementById("inpAturanSimbol").value.trim();
-        const modelKey = getSelectedModel();
+        const gambarIlustrasi = document.getElementById("inpGambarIlustrasi").value.trim();
+        const overrideKisiKisi = document.getElementById("chkOverrideKisiKisi").checked;
+        const rujukanContohSoal = document.getElementById("chkRujukanContohSoal").checked;
+        const catatanRujukan = document.getElementById("inpCatatanRujukan").value.trim();
 
-        let modelSpecificBlock = "";
-        if (modelKey === "literasi_banyak") {
-          modelSpecificBlock = [
-            "MODEL UTAMA: LITERASI BACAAN BANYAK",
-            "- Wacana wajib 100% baru (minimal 3 paragraf dan maksimal 8 paragraf per teks per soal) dengan topik kontekstual tingkat SMP.",
-            "- Wajib membuat bacaan yang berbeda untuk setiap nomor soal tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diupload.",
-            "- Sertakan penjelasan mengapa kunci jawaban tersebut tepat dan akurat."
-          ].join("\n");
-        } else if (modelKey === "literasi_sedikit") {
-          modelSpecificBlock = [
-            "MODEL UTAMA: LITERASI BACAAN SEDIKIT + VARIASI KUNCI + URL GAMBAR",
-            "- Wacana wajib 100% baru (minimal 1 paragraf dan maksimal 2 paragraf per teks per soal) dengan topik kontekstual tingkat SMP.",
-            "- Wajib membuat bacaan yang berbeda untuk setiap nomor soal tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diupload.",
-            "- Kunci jawaban jangan hanya di opsi huruf tertentu saja; variasikan huruf opsi jawaban secara merata.",
-            "- Jika menggunakan gambar, boleh berbentuk URL IMG HREF agar siap diunggah ke GitHub Pages."
-          ].join("\n");
+        const paletWarna = document.getElementById("selPaletWarna").value;
+        const fontFamily = document.getElementById("selFontFamily").value;
+        const fontSize = document.getElementById("selFontSize").value;
+        const ukuranHeader = document.getElementById("selUkuranHeader").value;
+        const modeFokus = document.getElementById("selModeFokus").value;
+        const respTouch = document.getElementById("chkRespTouch").checked;
+        const fokusTenang = document.getElementById("chkFokusTenang").checked;
+        const fontControl = document.getElementById("chkFontControl").checked;
+
+        const selectedMain = getSelectedMainModels();
+        const rentangRingkas =
+          selectedMain.length === 0
+            ? `Nomor 1 hingga ${jumlahSoal}`
+            : selectedMain.length === 1
+            ? `Nomor ${selectedMain[0].start} hingga ${selectedMain[0].end}`
+            : selectedMain.map((m) => `${m.code}: Nomor ${m.start}–${m.end}`).join("; ");
+
+        const mainModelLines = [];
+        if (selectedMain.length === 0) {
+          mainModelLines.push(
+            "OPSI UTAMA AKTIF:",
+            `- Belum ada opsi 1A/1B/1C yang dicentang; gunakan distribusi proporsional untuk Nomor 1 hingga ${jumlahSoal}.`
+          );
         } else {
-          modelSpecificBlock = [
-            "MODEL UTAMA: ANALITIS HOTS BERJENJANG (C3–C5)",
-            "- Cantumkan level kognitif (seperti C3, C4, C5) dan bentuk soal pada setiap butir soal.",
-            "- Variasikan soal menggunakan kasus kontekstual, tabel/data numerik, perhitungan sederhana, atau urutan sebab-akibat.",
-            "- Sertakan pembahasan detail dan analisis logis mengapa opsi terpilih benar serta mengapa pengecoh kurang tepat."
-          ].join("\n");
+          mainModelLines.push("OPSI UTAMA AKTIF & TARGET NOMOR SOAL:");
+          selectedMain.forEach((m) => {
+            mainModelLines.push(`- [${m.code}] Untuk Nomor ${m.start} hingga ${m.end}: ${m.title.replace(/^\d[A-C]\.\s*/, "")} — ${m.desc}`);
+          });
         }
 
+        const subOptionLines = [];
+        if (document.getElementById("subWacanaUnik").checked) {
+          subOptionLines.push("- Wacana/stimulus wajib 100% baru dan berbeda untuk setiap nomor soal tanpa mengutip atau meniru bank soal dari sumber yang diunggah.");
+        }
+        if (document.getElementById("subVariasiKunci").checked) {
+          subOptionLines.push("- Kunci jawaban jangan menumpuk di opsi huruf tertentu saja; variasikan huruf opsi jawaban secara merata.");
+        }
+        if (document.getElementById("subPembahasanLogis").checked) {
+          subOptionLines.push("- Sertakan pembahasan detail dan analisis logis mengapa opsi terpilih benar/akurat serta mengapa opsi pengecoh kurang tepat.");
+        }
+        if (document.getElementById("subLabelHots").checked) {
+          subOptionLines.push("- Cantumkan label level kognitif (seperti C3, C4, C5) dan bentuk soal pada setiap butir soal.");
+        }
+        if (document.getElementById("subStimulusData").checked) {
+          subOptionLines.push("- Variasikan stimulus menggunakan kasus kontekstual, tabel/data numerik, perhitungan sederhana, atau urutan sebab-akibat.");
+        }
+        if (document.getElementById("subUrlGambar").checked) {
+          subOptionLines.push("- Jika menyertakan gambar pada soal, gunakan format URL IMG HREF agar kompatibel untuk diunggah dan di-hosting di GitHub Pages.");
+        }
+
+        const modelSpecificBlock = [
+          ...mainModelLines,
+          ...(subOptionLines.length > 0 ? ["", "SUB-OPSI AKTIF:", ...subOptionLines] : [])
+        ].join("\n");
+
+        const filePriorityLines = [];
+        if (overrideKisiKisi || rujukanContohSoal || catatanRujukan) {
+          filePriorityLines.push("ATURAN PRIORITAS FILE UNGGAHAN (OVERRIDE KISI-KISI & RUJUKAN CONTOH SOAL):");
+          if (overrideKisiKisi) {
+            filePriorityLines.push(
+              "- [PRIORITAS TERTINGGI / OVERRIDE]: Baca dan parsing seluruh isi file kisi-kisi yang diunggah terlebih dahulu dan jadikan sebagai Single Source of Truth.",
+              "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total soal, pemetaan rentang nomor 1A/1B/1C, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya ketentuan di dalam file kisi-kisi tersebut.",
+              "- Jika total jumlah soal berubah mengikuti file kisi-kisi (misalnya bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol 'Terjawab: X / [Total Soal]', serta 'Peta Nomor (1–[Total Soal])' agar sinkron."
+            );
+          }
+          if (rujukanContohSoal) {
+            filePriorityLines.push(
+              "- [RUJUKAN FILE CONTOH SOAL]: Apabila turut diunggah file contoh soal / bank soal rujukan, baca dan pelajari terlebih dahulu sebagai bahan pertimbangan dalam menyusun soal (gaya bahasa, level kedalaman materi, bobot kesukaran/HOTS, struktur stimulus/wacana, dan kualitas opsi pengecoh), sambil tetap memproduksi butir soal baru yang orisinal (tidak menyalin mentah kecuali diminta khusus)."
+            );
+          }
+          if (catatanRujukan) {
+            filePriorityLines.push(`- Catatan tambahan prioritas & rujukan: ${catatanRujukan}`);
+          }
+        }
+
+        const designLines = [
+          "DESAIN VISUAL, PALET WARNA, TIPOGRAFI, HEADER & FOKUS SISWA:",
+          `- Coloring palette: ${paletWarna}.`,
+          `- Jenis font: ${fontFamily}.`,
+          `- Ukuran font & hierarki: ${fontSize}.`,
+          `- Ukuran header: ${ukuranHeader}.`,
+          `- Mode fokus & alur tampilan: ${modeFokus}.`
+        ];
+        if (respTouch) {
+          designLines.push("- Responsiveness HP & touch target: seluruh area kartu opsi dapat diklik dengan tinggi sentuh minimal 48px, bebas scroll horizontal (tabel dibungkus overflow-x: auto, gambar max-width: 100%), dan soal menjodohkan otomatis menyesuaikan di layar HP sempit.");
+        }
+        if (fokusTenang) {
+          designLines.push("- Desain tenang minim distraksi: hindari animasi/badge mencolok saat mengerjakan; tandai pilihan siswa dengan sorotan biru lembut agar anak tetap tenang dan fokus.");
+        }
+        if (fontControl) {
+          designLines.push("- Kontrol kenyamanan mata siswa: sertakan tombol kecil A- / A / A+ di bar atas agar siswa dapat memperbesar atau memperkecil ukuran teks soal secara langsung.");
+        }
+
+        const introCountPhrase = overrideKisiKisi
+          ? `dengan target awal ${jumlahSoal} soal (${rentangRingkas}, dapat otomatis di-override mengikuti jumlah & pemetaan pada file kisi-kisi yang diunggah)`
+          : `sebanyak ${jumlahSoal} soal (${rentangRingkas})`;
+
         return [
-          `Kamu adalah ${role}. Saya sudah mengunggah materi pelajaran dan kisi-kisi soal ujian akhir semester (${tahun}) untuk ${kelas}. Buatkan Paket Soal Latihan ${tahun} mata pelajaran ${mapel} (${kelas}) sebanyak ${jumlahSoal} soal (${rentangFokus}) yang disusun berdasarkan indikator dan bentuk soal pada kisi-kisi tersebut.`,
+          `Kamu adalah ${role}. Saya sudah mengunggah materi pelajaran, file kisi-kisi soal${rujukanContohSoal ? ", dan/atau file contoh soal rujukan" : ""} ${peruntukan} (${tahun}, ${kurikulum}) untuk ${kelas}. Buatkan Paket Soal Latihan ${peruntukan} mata pelajaran ${mapel} (${kelas}) — ${tahun} ${introCountPhrase} yang disusun berdasarkan indikator dan bentuk soal pada kisi-kisi tersebut.`,
           "",
+          ...(filePriorityLines.length > 0 ? [...filePriorityLines, ""] : []),
           modelSpecificBlock,
           "",
           "KETENTUAN BENTUK SOAL & KISI-KISI:",
-          `- Bentuk soal: ${bentukSoal}.`,
-          `- Aturan wacana: ${panjangParagraf}.`,
-          `- Acuan materi & kisi-kisi: ${kisiKisi}.`,
+          `- Bentuk soal: ${bentukSoal}`,
+          `- Acuan materi & kisi-kisi: ${kisiKisi}`,
           "",
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
           `- Heading & subjudul: ${headingStandar}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
           `- Timer (${durasi} menit): ${timerStandar}.`,
           "",
+          ...designLines,
+          "",
           "TATA LETAK, AKSESIBILITAS & KONTROL KUALITAS:",
-          `- Tata letak & aksesibilitas: ${layoutAkses}.`,
-          `- Aturan simbol/media: ${aturanSimbol}.`,
+          `- Tata letak & cetak A4: ${layoutAkses}.`,
+          `- Aturan simbol/rumus: ${aturanSimbol}.`,
+          `- Gambar ilustrasi & hotlinking (GitHub Pages): ${gambarIlustrasi}`,
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
           "",
-          `FORMAT KELUARAN: ${formatOutput}.`
+          `FORMAT & ARSITEKTUR KELUARAN: ${formatOutput}.`
         ].join("\n");
-      }
-
-      function updateHeaderAndCounter() {
-        const mapel = document.getElementById("inpMapel").value.trim() || "Mata Pelajaran";
-        const kelas = document.getElementById("inpKelas").value.trim() || "Kelas 8 SMP";
-        const tahun = document.getElementById("inpTahun").value.trim() || "ASAS 1 • 2026/2027";
-        const kurikulum = document.getElementById("inpKurikulum").value.trim() || "Kurikulum Merdeka • Bab 1–3";
-        const jumlahSoal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50;
-
-        document.getElementById("headerBadge").textContent = tahun;
-        document.getElementById("headerMainTitle").textContent = `Prompt Builder ${mapel} ${kelas} — ala Pak @proyek`;
-        document.getElementById("headerSubTitle").textContent = `${kurikulum} • ${jumlahSoal} Soal Standar Kisi-Kisi`;
-        document.getElementById("docTitleDisplay").textContent = `KOMBINASI PROMPT SOAL INTERAKTIF — ${mapel.toUpperCase()}`;
-        document.getElementById("docMetaLine").textContent = `Mata Pelajaran: ${mapel} | Kelas: ${kelas} | ${tahun}`;
-
-        // Hitung berapa blok spesifikasi yang terisi bermakna
-        const checks = [
-          document.getElementById("inpMapel").value.trim().length > 0 && document.getElementById("inpKelas").value.trim().length > 0,
-          Boolean(document.querySelector('input[name="promptModel"]:checked')),
-          document.getElementById("inpBentukSoal").value.trim().length > 0 && document.getElementById("inpKisiKisi").value.trim().length > 0,
-          document.getElementById("inpHeadingStandar").value.trim().length > 0 && document.getElementById("inpMenuStandar").value.trim().length > 0,
-          document.getElementById("inpLayoutAkses").value.trim().length > 0,
-          document.getElementById("promptOutputBox").textContent.trim().length > 50
-        ];
-        const filledCount = checks.filter(Boolean).length;
-        btnCounterStatus.textContent = `Konfigurasi: ${filledCount} / ${TOTAL_BLOK}`;
       }
 
       function updatePromptOutput() {
         document.getElementById("promptOutputBox").textContent = buildPromptText();
-        updateHeaderAndCounter();
       }
 
-      // Pasang listener real-time pada semua input/select/textarea/radio
-      document.querySelectorAll("input, select, textarea").forEach((el) => {
-        el.addEventListener("input", () => {
-          if (el.id === "inpDurasi") {
-            resetTimerFromInput();
+      // Sinkronkan status range & sub-opsi saat checkbox Opsi Utama (1A/1B/1C) diubah
+      document.querySelectorAll(".main-model-cb").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          syncMainModelRangeUI();
+          if (cb.checked) {
+            enableSignatureSubOptions(cb.value);
           }
           updatePromptOutput();
         });
+      });
+
+      document.getElementById("btnAutoSplitRange").addEventListener("click", () => {
+        autoSplitSelectedRanges();
+        updatePromptOutput();
+      });
+
+      document.getElementById("btnApplyDefaultSub").addEventListener("click", () => {
+        const selectedKeys = getSelectedMainModels().map((m) => m.key);
+        applySubOptionPresetForSelected(selectedKeys);
+        updatePromptOutput();
+      });
+
+      // Pasang listener real-time pada semua input/select/textarea/checkbox
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.classList.contains("main-model-cb")) return;
+        el.addEventListener("input", () => {
+          updatePromptOutput();
+        });
         el.addEventListener("change", () => {
-          if (el.id === "inpDurasi") {
-            resetTimerFromInput();
-          }
+          updatePromptOutput();
+        });
+      });
+
+      // Preset cepat peruntukan tes
+      document.querySelectorAll(".chip-btn[data-preset-peruntukan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("inpPeruntukan").value = btn.getAttribute("data-preset-peruntukan");
+          updatePromptOutput();
+        });
+      });
+
+      // Preset cepat gambar ilustrasi
+      document.querySelectorAll(".chip-btn[data-preset-gambar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("inpGambarIlustrasi").value = btn.getAttribute("data-preset-gambar");
           updatePromptOutput();
         });
       });
@@ -1530,22 +1603,42 @@
 
           if (blockNum === 1) {
             ok =
+              document.getElementById("inpPeruntukan").value.trim() !== "" &&
               document.getElementById("inpMapel").value.trim() !== "" &&
               document.getElementById("inpKelas").value.trim() !== "";
             msg = ok
-              ? "Blok 1 valid: Identitas mata pelajaran, kelas, dan durasi waktu sudah terisi."
-              : "Blok 1 belum lengkap: Isi nama mata pelajaran dan jenjang kelas terlebih dahulu.";
+              ? "Blok 1 valid: Peruntukan tes, identitas mata pelajaran, kelas, dan durasi waktu sudah terisi."
+              : "Blok 1 belum lengkap: Isi peruntukan tes, nama mata pelajaran, dan jenjang kelas terlebih dahulu.";
           } else if (blockNum === 2) {
-            ok = (parseInt(document.getElementById("inpJumlahSoal").value, 10) || 0) >= 5;
-            msg = ok
-              ? "Blok 2 valid: Model prompt utama dan jumlah butir soal telah dipilih."
-              : "Blok 2 belum lengkap: Masukkan jumlah soal minimal 5.";
+            const selectedMain = getSelectedMainModels();
+            const checkedSubCount = document.querySelectorAll(".sub-option-cb:checked").length;
+            const totalSoalVal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 0;
+            const invalidRange = selectedMain.find((m) => m.start < 1 || m.end < m.start);
+            if (totalSoalVal < 5) {
+              ok = false;
+              msg = "Blok 2 belum lengkap: Masukkan total jumlah soal minimal 5.";
+            } else if (selectedMain.length === 0) {
+              ok = false;
+              msg = "Blok 2 belum lengkap: Centang minimal 1 Opsi Utama (1A, 1B, atau 1C).";
+            } else if (invalidRange) {
+              ok = false;
+              msg = `Rentang nomor pada ${invalidRange.code} tidak valid (nomor awal harus >= 1 dan <= nomor akhir).`;
+            } else {
+              ok = true;
+              const summary = selectedMain.map((m) => `${m.code} (No. ${m.start}–${m.end})`).join(", ");
+              msg = `Blok 2 valid: ${summary} • ${checkedSubCount} sub-opsi aktif • Total ${totalSoalVal} soal.`;
+            }
           } else if (blockNum === 3) {
+            const overrideOn = document.getElementById("chkOverrideKisiKisi").checked;
+            const refOn = document.getElementById("chkRujukanContohSoal").checked;
             ok =
               document.getElementById("inpBentukSoal").value.trim() !== "" &&
               document.getElementById("inpKisiKisi").value.trim() !== "";
+            const modeNotes = [];
+            if (overrideOn) modeNotes.push("Override Kisi-Kisi Aktif");
+            if (refOn) modeNotes.push("Rujukan Contoh Soal Aktif");
             msg = ok
-              ? "Blok 3 valid: Bentuk soal, aturan wacana, dan acuan kisi-kisi sudah siap."
+              ? `Blok 3 valid: Bentuk soal dan acuan kisi-kisi siap${modeNotes.length ? ` (${modeNotes.join(" • ")})` : ""}.`
               : "Blok 3 belum lengkap: Lengkapi bentuk soal dan ringkasan kisi-kisi.";
           } else if (blockNum === 4) {
             ok =
@@ -1555,10 +1648,13 @@
               ? "Blok 4 valid: Standar heading ala Pak @proyek, peta nomor, dan timer sudah diatur."
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
           } else if (blockNum === 5) {
-            ok = document.getElementById("inpLayoutAkses").value.trim() !== "";
+            ok =
+              document.getElementById("inpLayoutAkses").value.trim() !== "" &&
+              document.getElementById("inpGambarIlustrasi").value.trim() !== "";
+            const isCentralCss = document.getElementById("inpFormatOutput").selectedIndex === 2;
             msg = ok
-              ? "Blok 5 valid: Tata letak vertikal, aksesibilitas, dan format output sudah ditetapkan."
-              : "Blok 5 belum lengkap: Isi ketentuan tata letak dan aksesibilitas.";
+              ? `Blok 5 valid: Palet warna, font, ukuran header, responsivitas, dan arsitektur ${isCentralCss ? "CSS terpusat" : "Single File HTML+CSS+JS"} sudah ditetapkan.`
+              : "Blok 5 belum lengkap: Isi catatan tata letak dan aturan gambar ilustrasi.";
           } else if (blockNum === 6) {
             updatePromptOutput();
             ok = document.getElementById("promptOutputBox").textContent.trim().length > 100;
@@ -1569,11 +1665,6 @@
 
           fb.textContent = msg;
           fb.className = `feedback-inline ${ok ? "ok" : "warn"}`;
-
-          // Sinkronkan status salah satu nomor di peta sebagai umpan balik visual
-          const mapIdx = Math.min(50, blockNum * 8);
-          questionStatus[mapIdx] = ok ? "benar" : "salah";
-          renderNumberMap();
         });
       });
 
@@ -1598,11 +1689,6 @@
         }
       }
 
-      document.getElementById("btnBuildAndCopy").addEventListener("click", () => {
-        copyPromptToClipboard();
-        document.getElementById("sec-6").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-
       document.getElementById("btnCopyPromptBottom").addEventListener("click", copyPromptToClipboard);
       document.getElementById("btnRegenerateNow").addEventListener("click", () => {
         updatePromptOutput();
@@ -1611,8 +1697,20 @@
         fb6.className = "feedback-inline ok";
       });
 
-      btnCounterStatus.addEventListener("click", () => {
-        document.getElementById("sec-1").scrollIntoView({ behavior: "smooth", block: "start" });
+      // Tombol shortcut PROMPT di sebelah Cek Kelengkapan -> lompat ke preview prompt
+      document.querySelectorAll("[data-jump-prompt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          updatePromptOutput();
+          const sec6 = document.getElementById("sec-6");
+          if (sec6) {
+            sec6.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Tombol Back to TOP di bawah kotak preview prompt
+      document.getElementById("btnBackToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       // Cetak / Simpan PDF (A4)
@@ -1624,33 +1722,51 @@
       // Reset Semua Input ke Nilai Standar
       document.getElementById("btnResetAllForm").addEventListener("click", () => {
         document.getElementById("inpRole").value = "guru senior mata pelajaran di Sleman, Provinsi Daerah Istimewa Yogyakarta";
+        document.getElementById("inpPeruntukan").value = "ASAS";
         document.getElementById("inpMapel").value = "Bahasa Indonesia";
         document.getElementById("inpKelas").value = "Kelas 8 SMP";
-        document.getElementById("inpTahun").value = "ASAS 1 • 2026/2027";
+        document.getElementById("inpTahun").value = "Semester 1 - 2026/2027";
         document.getElementById("inpKurikulum").value = "Kurikulum Merdeka • Bab 1–3";
         document.getElementById("inpDurasi").value = "100";
         document.getElementById("inpJumlahSoal").value = "50";
-        document.getElementById("inpRentangFokus").value = "Nomor 1 hingga 50";
-        document.getElementById("inpBentukSoal").value = "PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), dan B-S (Benar-Salah) sesuai indikator kisi-kisi";
-        document.getElementById("inpPanjangParagraf").value = "Minimal 3 paragraf dan maksimal 8 paragraf per teks per soal, 100% baru dan berbeda tiap nomor";
+        document.getElementById("chkModelA").checked = true;
+        document.getElementById("chkModelB").checked = false;
+        document.getElementById("chkModelC").checked = false;
+        document.getElementById("inpRangeAStart").value = "1";
+        document.getElementById("inpRangeAEnd").value = "50";
+        document.getElementById("inpRangeBStart").value = "16";
+        document.getElementById("inpRangeBEnd").value = "35";
+        document.getElementById("inpRangeCStart").value = "36";
+        document.getElementById("inpRangeCEnd").value = "50";
+        syncMainModelRangeUI();
+        applySubOptionPresetForSelected(["literasi_banyak"]);
+
+        document.getElementById("inpBentukSoal").value = "PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi.";
         document.getElementById("inpKisiKisi").value = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
+        document.getElementById("chkOverrideKisiKisi").checked = true;
+        document.getElementById("chkRujukanContohSoal").checked = true;
+        document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
         document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
         document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai & Koreksi Semua";
-        document.getElementById("inpTimerStandar").value = "Countdown 100 menit mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser";
-        document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah, huruf besar (17px), jarak baris lega (1.65), lebar kontainer 96%, kontras warna tinggi agar teks mudah dibedakan dari warna dasar, responsif di HP/desktop, dan siap cetak A4 (@media print)";
+        document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser — dipastikan ukuran timernya kecil saja, background transparan, dan compact agar tidak menutupi teks soal";
+        document.getElementById("selPaletWarna").selectedIndex = 0;
+        document.getElementById("selFontFamily").selectedIndex = 0;
+        document.getElementById("selFontSize").selectedIndex = 0;
+        document.getElementById("selUkuranHeader").selectedIndex = 0;
+        document.getElementById("selModeFokus").selectedIndex = 0;
+        document.getElementById("chkRespTouch").checked = true;
+        document.getElementById("chkFokusTenang").checked = true;
+        document.getElementById("chkFontControl").checked = true;
+        document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah, lebar kontainer responsif (96% di HP, max 820px di desktop), kontras warna tinggi, dan siap cetak A4 (@media print)";
         document.getElementById("inpFormatOutput").selectedIndex = 0;
-        document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar, dan gunakan URL IMG HREF jika menyertakan gambar";
+        document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
+        document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
 
-        const firstRadio = document.querySelector('input[name="promptModel"][value="literasi_banyak"]');
-        if (firstRadio) firstRadio.checked = true;
-
-        resetTimerFromInput();
         updatePromptOutput();
       });
 
       // Inisialisasi awal
-      renderNumberMap();
-      syncClockUI();
+      syncMainModelRangeUI();
       updatePromptOutput();
     })();
   </script>
