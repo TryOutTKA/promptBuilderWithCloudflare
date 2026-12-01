@@ -1409,9 +1409,9 @@
       <div class="header-controls-row">
         <nav class="header-block-nav" aria-label="Shortcut Navigasi Blok">
           <button type="button" class="header-nav-btn is-active" data-jump-block="sec-1" title="Peran guru, peruntukan tes, mapel, kelas, tahun ajaran, kurikulum, durasi, Preset Matematika">1. Identitas</button>
-          <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Model Soal Utama, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
           <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
-          <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Tombol CEK per Soal, Penjelasan Tiap Opsi Salah, Ikon Google AI Mode, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, tombol angka 0/N &amp; Peta (1–N), auto-hide header 1 baris, Tombol CEK per Soal, Penjelasan Tiap Opsi Salah, Ikon Google AI Mode, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
           <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, SEO JSON-LD &amp; Googlebot, GA4/AdSense/GSC, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
           <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
         </nav>
@@ -1474,7 +1474,7 @@
           <h3>Standar Menu &amp; Tampilan Web</h3>
           <ul>
             <li>Badge tahun ajaran, judul <code>... — ala Pak @proyek</code>, &amp; subjudul kisi-kisi.</li>
-            <li>Tombol counter, toggle Peta Nomor (1–50), tombol <code>CEK</code> per soal, ikon <code>G</code> Google AI Mode, &amp; tombol hijau <code>Selesai &amp; Koreksi Semua</code>.</li>
+            <li>Tombol angka progres <code>0/50</code> (tanpa kata <em>Terjawab</em>), tombol toggle <code>Peta (1–50)</code> (sesuai rentang nomor), header auto-hide menyisakan 1 baris tombol <code>Peta</code>, tombol <code>CEK</code> per soal, ikon <code>G</code> Google AI Mode, &amp; tombol hijau <code>Selesai &amp; Koreksi Semua</code>.</li>
             <li>Timer di baris atas + kotak <code>TIME LEFT</code> mengambang default di tengah paling bawah layar (compact, transparan, &amp; bisa digeser).</li>
           </ul>
         </div>
@@ -1482,7 +1482,7 @@
           <h3>Kontrol Output &amp; Aksesibilitas</h3>
           <ul>
             <li>Tata letak vertikal per soal &amp; per opsi agar mudah dibaca di HP.</li>
-            <li>Kontras warna jelas, opsi bebas LaTeX/HTML, &amp; siap cetak A4.</li>
+            <li>Kontras warna jelas, prioritas simbol Unicode sebagai alternatif sintaks/LaTeX, &amp; siap cetak A4.</li>
             <li>Output akhir langsung dapat disalin ke Gemini AI (Single HTML/JS/CSS atau Google Docs).</li>
           </ul>
         </div>
@@ -1578,7 +1578,7 @@
       </div>
 
       <div class="callout-box">
-        <strong>Opsi Utama &amp; Sub-Opsi:</strong> Centang <strong>1, 2, atau 3 Opsi Utama</strong> (1A, 1B, 1C) dan tentukan <strong>Rentang / Target Nomor Soal</strong> untuk masing-masing opsi yang dipilih (misalnya 1A untuk No. 1–15, 1B untuk No. 16–35, dan 1C untuk No. 36–50). Lalu atur <strong>Sub-Opsi</strong> di bawahnya.
+        <strong>Opsi Utama &amp; Sub-Opsi:</strong> Centang <strong>1, 2, atau 3 Model Soal Utama</strong> dan tentukan <strong>Rentang / Target Nomor Soal</strong> untuk masing-masing model yang dipilih (misalnya Literasi Panjang untuk No. 1–15, Literasi Singkat untuk No. 16–35, dan Analitis HOTS untuk No. 36–50). Lalu atur <strong>Sub-Opsi</strong> di bawahnya.
       </div>
 
       <div class="form-grid-2">
@@ -1639,17 +1639,17 @@
           <label class="main-option-toggle">
             <input type="checkbox" class="main-model-cb" id="chkModelA" value="literasi_banyak" checked />
             <div class="option-text-wrap">
-              <strong>1A. Model Literasi Bacaan Panjang (3–8 Paragraf per Soal)</strong>
+              <strong>Model Literasi Bacaan Panjang (3–8 Paragraf per Soal)</strong>
               <span>Fokus wacana mendalam 3–8 paragraf per soal dengan topik kontekstual tingkat SMP.</span>
             </div>
           </label>
           <div class="model-range-row" id="rangeRowA">
-            <span class="model-range-label">Rentang / Target Nomor Soal (1A):</span>
+            <span class="model-range-label">Rentang / Target Nomor Soal (Literasi Panjang):</span>
             <div class="model-range-inputs">
               <span>Nomor</span>
-              <input type="number" id="inpRangeAStart" min="1" max="100" value="1" aria-label="Nomor awal 1A" />
+              <input type="number" id="inpRangeAStart" min="1" max="100" value="1" aria-label="Nomor awal Literasi Panjang" />
               <span>hingga</span>
-              <input type="number" id="inpRangeAEnd" min="1" max="100" value="50" aria-label="Nomor akhir 1A" />
+              <input type="number" id="inpRangeAEnd" min="1" max="100" value="50" aria-label="Nomor akhir Literasi Panjang" />
             </div>
           </div>
         </div>
@@ -1658,17 +1658,17 @@
           <label class="main-option-toggle">
             <input type="checkbox" class="main-model-cb" id="chkModelB" value="literasi_sedikit" />
             <div class="option-text-wrap">
-              <strong>1B. Model Literasi Bacaan Singkat (1–2 Paragraf per Soal)</strong>
+              <strong>Model Literasi Bacaan Singkat (1–2 Paragraf per Soal)</strong>
               <span>Fokus wacana ringkas dan padat 1–2 paragraf per soal dengan topik kontekstual tingkat SMP.</span>
             </div>
           </label>
           <div class="model-range-row is-disabled" id="rangeRowB">
-            <span class="model-range-label">Rentang / Target Nomor Soal (1B):</span>
+            <span class="model-range-label">Rentang / Target Nomor Soal (Literasi Singkat):</span>
             <div class="model-range-inputs">
               <span>Nomor</span>
-              <input type="number" id="inpRangeBStart" min="1" max="100" value="16" disabled aria-label="Nomor awal 1B" />
+              <input type="number" id="inpRangeBStart" min="1" max="100" value="16" disabled aria-label="Nomor awal Literasi Singkat" />
               <span>hingga</span>
-              <input type="number" id="inpRangeBEnd" min="1" max="100" value="35" disabled aria-label="Nomor akhir 1B" />
+              <input type="number" id="inpRangeBEnd" min="1" max="100" value="35" disabled aria-label="Nomor akhir Literasi Singkat" />
             </div>
           </div>
         </div>
@@ -1677,17 +1677,17 @@
           <label class="main-option-toggle">
             <input type="checkbox" class="main-model-cb" id="chkModelC" value="analitis_hots" />
             <div class="option-text-wrap">
-              <strong>1C. Model Analitis HOTS Berjenjang (C3–C5)</strong>
+              <strong>Model Analitis HOTS Berjenjang (C3–C5)</strong>
               <span>Fokus penalaran tingkat tinggi (aplikasi, analisis, evaluasi) tanpa terikat format wacana panjang.</span>
             </div>
           </label>
           <div class="model-range-row is-disabled" id="rangeRowC">
-            <span class="model-range-label">Rentang / Target Nomor Soal (1C):</span>
+            <span class="model-range-label">Rentang / Target Nomor Soal (Analitis HOTS):</span>
             <div class="model-range-inputs">
               <span>Nomor</span>
-              <input type="number" id="inpRangeCStart" min="1" max="100" value="36" disabled aria-label="Nomor awal 1C" />
+              <input type="number" id="inpRangeCStart" min="1" max="100" value="36" disabled aria-label="Nomor awal Analitis HOTS" />
               <span>hingga</span>
-              <input type="number" id="inpRangeCEnd" min="1" max="100" value="50" disabled aria-label="Nomor akhir 1C" />
+              <input type="number" id="inpRangeCEnd" min="1" max="100" value="50" disabled aria-label="Nomor akhir Analitis HOTS" />
             </div>
           </div>
         </div>
@@ -1695,7 +1695,7 @@
 
       <div class="suboptions-panel" id="subOptionsPanel">
         <div class="block-sub-heading">
-          <span>2. Sub-Opsi Fitur &amp; Irisan Model (Centang untuk Dipadukan)</span>
+          <span>2. Sub-Opsi Fitur Pendukung (Centang Sesuai Kebutuhan)</span>
           <button type="button" class="chip-btn" id="btnApplyDefaultSub">Terapkan Bawaan Opsi Terpilih</button>
         </div>
 
@@ -1703,7 +1703,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subWacanaUnik" checked />
             <div class="option-text-wrap">
-              <strong>Wacana / Stimulus 100% Baru &amp; Berbeda Tiap Nomor <span class="suboption-tag">Irisan 1A &amp; 1B</span></strong>
+              <strong>Wacana / Stimulus 100% Baru &amp; Berbeda Tiap Nomor</strong>
               <span>Wajib membuat bacaan/stimulus berbeda untuk tiap nomor soal tanpa mengutip atau meniru dari bank soal sumber yang diunggah.</span>
             </div>
           </label>
@@ -1711,7 +1711,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subVariasiKunci" checked />
             <div class="option-text-wrap">
-              <strong>Variasi Huruf Kunci Jawaban Merata <span class="suboption-tag">Irisan 1A, 1B &amp; 1C</span></strong>
+              <strong>Variasi Huruf Kunci Jawaban Merata</strong>
               <span>Kunci jawaban tidak menumpuk di huruf opsi tertentu saja; sebar huruf kunci pilihan ganda secara merata.</span>
             </div>
           </label>
@@ -1719,7 +1719,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subPembahasanLogis" checked />
             <div class="option-text-wrap">
-              <strong>Pembahasan Detail Kunci Benar &amp; Alasan Tiap Opsi Salah Tidak Dapat Diterima <span class="suboption-tag">Irisan 1A, 1B &amp; 1C</span></strong>
+              <strong>Pembahasan Detail Kunci Benar &amp; Alasan Tiap Opsi Salah Tidak Dapat Diterima</strong>
               <span>Sertakan penjelasan akurat mengapa kunci jawaban benar sekaligus jelaskan <strong>satu per satu untuk setiap opsi yang bukan jawaban benar</strong> mengapa opsi tersebut tidak dapat diterima sebagai jawaban soal tersebut.</span>
             </div>
           </label>
@@ -1727,7 +1727,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subLabelHots" />
             <div class="option-text-wrap">
-              <strong>Cantumkan Label Level Kognitif (C3–C5) &amp; Bentuk Soal <span class="suboption-tag">Khas 1C • Opsional 1A/1B</span></strong>
+              <strong>Cantumkan Label Level Kognitif (C3–C5) &amp; Bentuk Soal</strong>
               <span>Tampilkan keterangan level kognitif (seperti C3, C4, C5) dan bentuk soal pada setiap butir soal.</span>
             </div>
           </label>
@@ -1735,7 +1735,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subStimulusData" />
             <div class="option-text-wrap">
-              <strong>Stimulus Kasus Kontekstual, Tabel/Data Numerik &amp; Sebab-Akibat <span class="suboption-tag">Khas 1C • Opsional 1A/1B</span></strong>
+              <strong>Stimulus Kasus Kontekstual, Tabel/Data Numerik &amp; Sebab-Akibat</strong>
               <span>Variasikan stimulus menggunakan kasus nyata, tabel/data angka, perhitungan sederhana, atau urutan sebab-akibat.</span>
             </div>
           </label>
@@ -1743,7 +1743,7 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subUrlGambar" />
             <div class="option-text-wrap">
-              <strong>Dukungan Gambar Ilustrasi URL <code>IMG HREF</code> Siap GitHub Pages <span class="suboption-tag">Khas 1B • Opsional 1A/1C</span></strong>
+              <strong>Dukungan Gambar Ilustrasi URL <code>IMG HREF</code> Siap GitHub Pages</strong>
               <span>Izinkan penyertaan gambar ilustrasi menggunakan format URL <code>IMG HREF</code> yang mendukung hotlinking di GitHub Pages.</span>
             </div>
           </label>
@@ -1751,8 +1751,8 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="subSvgSimbol" checked />
             <div class="option-text-wrap">
-              <strong>Boleh Gambar Inline <code>SVG</code> &amp; Simbol Unicode / HTML / ASCII <span class="suboption-tag">Irisan 1A, 1B &amp; 1C</span></strong>
-              <span>Izinkan penyertaan ilustrasi/diagram mandiri langsung via inline <code>SVG</code> responsif serta penulisan simbol atau bagan sederhana memakai <strong>Unicode</strong> (° ∠ √ π × ÷ ≈ ≠ ≤ ≥), tag <strong>HTML</strong> (<code>&lt;sup&gt;</code>/<code>&lt;sub&gt;</code>/pecahan), atau diagram <strong>ASCII</strong> tanpa bergantung pada URL gambar luar.</span>
+              <strong>Prioritaskan Simbol <code>Unicode</code> + Boleh Inline <code>SVG</code> / HTML / ASCII</strong>
+              <span>Tekankan penggunaan karakter <strong>Unicode</strong> (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ₁ ₂ ½ → ⇒ Δ α β θ) sebagai alternatif utama penulisan sintaks/simbol agar selalu terbaca rapi di semua HP/browser tanpa error LaTeX, serta izinkan diagram inline <code>SVG</code>, tag <strong>HTML</strong> (<code>&lt;sup&gt;</code>/<code>&lt;sub&gt;</code>), atau skema <strong>ASCII</strong>.</span>
             </div>
           </label>
         </div>
@@ -1801,7 +1801,7 @@
             <input type="checkbox" class="sub-option-cb" id="chkOverrideKisiKisi" checked />
             <div class="option-text-wrap">
               <strong>Prioritas Utama File Kisi-Kisi (Override Otomatis) <span class="suboption-tag">Sumber Kebenaran Utama</span></strong>
-              <span>Izinkan Gemini AI otomatis meng-override <strong>jumlah soal</strong> (termasuk Peta Nomor &amp; penghitung <code>X / N</code>), <strong>format/bentuk soal</strong>, <strong>rentang nomor</strong>, serta <strong>indikator subyek soal</strong> jika isi file kisi-kisi yang diunggah berbeda dari setelan awal di form.</span>
+              <span>Izinkan Gemini AI otomatis meng-override <strong>jumlah soal</strong> (termasuk rentang tombol <code>Peta ([Awal]–[Akhir])</code> &amp; tombol angka <code>0/N</code>), <strong>format/bentuk soal</strong>, <strong>rentang nomor</strong>, serta <strong>indikator subyek soal</strong> jika isi file kisi-kisi yang diunggah berbeda dari setelan awal di form.</span>
             </div>
           </label>
 
@@ -1860,11 +1860,11 @@
           <span class="pill-num">Blok 4</span>
           <span class="pill-type">Standar Heading, Menu &amp; Countdown Timer</span>
         </div>
-        <span class="pill-topic">ala Pak @proyek • Peta Nomor • Tombol CEK • Google AI Mode • Time Left</span>
+        <span class="pill-topic">ala Pak @proyek • Peta (1–N) • Auto-Hide Header • Tombol CEK • Google AI Mode • Time Left</span>
       </div>
 
       <div class="callout-box">
-        <strong>Standar Antarmuka Gambar:</strong> Bagian ini memastikan aplikasi kuis interaktif hasil Gemini AI memiliki struktur heading, tombol status, Peta Nomor 1–50, dan timer yang konsisten.
+        <strong>Standar Antarmuka Kuis:</strong> Bagian ini memastikan aplikasi kuis interaktif hasil Gemini AI memiliki struktur heading, tombol angka <code>0/N</code>, tombol <code>Peta ([Awal]–[Akhir])</code>, auto-hide header saat scroll, dan timer yang konsisten.
       </div>
 
       <div class="form-grid-2">
@@ -1874,7 +1874,7 @@
         </div>
         <div class="field-group">
           <label for="inpMenuStandar">Tombol &amp; Panel Menu Standar</label>
-          <textarea id="inpMenuStandar" rows="3">Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai &amp; Koreksi Semua</textarea>
+          <textarea id="inpMenuStandar" rows="3">Tombol angka progres 0/50 (tampilkan angkanya saja tanpa kata 'Terjawab', mis. 0/5 atau 0/50), tombol toggle Peta (1–50) menyesuaikan rentang nomor soal aktif (mis. Peta (46-50), tanpa kata 'Nomor') dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai &amp; Koreksi Semua</textarea>
         </div>
       </div>
 
@@ -1884,6 +1884,14 @@
       </div>
 
       <div class="vertical-options" style="margin-top: 12px;">
+        <label class="option-row-card sub-card">
+          <input type="checkbox" class="sub-option-cb" id="chkHeaderAutoHidePeta" checked />
+          <div class="option-text-wrap">
+            <strong>Header Auto-Hide Saat Scroll Down (Sisakan 1 Baris Tombol <code>Peta</code>) <span class="suboption-tag">Fokus Layar Penuh</span></strong>
+            <span>Secara default, saat siswa menggulir layar ke bawah (scroll down), panel header otomatis tersembunyi dan hanya menyisakan <strong>1 baris ringkas berisi tombol <code>Peta ([Awal]–[Akhir])</code></strong> (mis. <code>Peta (46-50)</code>). Panel header penuh muncul kembali ketika siswa menekan tombol <code>Peta</code> tersebut (atau saat kembali ke bagian paling atas halaman).</span>
+          </div>
+        </label>
+
         <label class="option-row-card sub-card">
           <input type="checkbox" class="sub-option-cb" id="chkTombolCekPerSoal" checked />
           <div class="option-text-wrap">
@@ -1984,10 +1992,10 @@
           </div>
 
           <div class="field-group">
-            <label for="selUkuranHeader">Ukuran Header Output</label>
+            <label for="selUkuranHeader">Ukuran &amp; Perilaku Header Output</label>
             <select id="selUkuranHeader">
-              <option value="Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)" selected>Ramping &amp; Compact (85%+ Layar untuk Soal)</option>
-              <option value="Header Ultra-Minimalis (judul 1 baris sangat ringkas + bar sticky tipis untuk Terjawab, Peta Nomor & Timer)">Ultra-Minimalis + Bar Sticky Tipis</option>
+              <option value="Header Ramping & Auto-Hide Saat Scroll Down (default menyusut setelah scroll ke bawah dan hanya menyisakan 1 baris tipis berisi tombol Peta ([Awal]–[Akhir]); panel header penuh muncul kembali saat tombol Peta diklik atau scroll di paling atas)" selected>Auto-Hide Saat Scroll (Sisakan 1 Baris Tombol Peta)</option>
+              <option value="Header Ultra-Minimalis (judul 1 baris sangat ringkas + bar sticky tipis untuk tombol angka 0/N, tombol Peta & Timer)">Ultra-Minimalis + Bar Sticky Tipis</option>
               <option value="Header Informatif Proporsional (badge tahun ajaran, judul, subjudul & bar status lengkap namun tetap ringkas di layar HP)">Informatif Proporsional</option>
             </select>
           </div>
@@ -1997,7 +2005,7 @@
             <select id="selModeFokus">
               <option value="Daftar Vertikal Fokus Baca (1 kolom vertikal ke bawah, kontainer tengah max-width 820px, jeda antar kartu soal lega 22px)" selected>Daftar Vertikal Fokus Baca (1 Kolom)</option>
               <option value="Sediakan tombol toggle agar siswa bisa memilih Tampilkan Semua Soal Vertikal atau Mode Fokus 1 Soal per Layar (Sebelumnya/Selanjutnya)">Toggle: Semua Soal / 1 Soal per Layar</option>
-              <option value="Mode Fokus 1 Soal per Layar sebagai tampilan utama dilengkapi tombol Sebelumnya/Selanjutnya dan Peta Nomor cepat">1 Soal per Layar (Step-by-Step)</option>
+              <option value="Mode Fokus 1 Soal per Layar sebagai tampilan utama dilengkapi tombol Sebelumnya/Selanjutnya dan tombol Peta cepat">1 Soal per Layar (Step-by-Step)</option>
             </select>
           </div>
         </div>
@@ -2062,12 +2070,12 @@
       </div>
 
       <div class="field-group" style="margin-bottom: 16px;">
-        <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus</label>
-        <textarea id="inpAturanSimbol" rows="2">Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar</textarea>
+        <label for="inpAturanSimbol">Aturan Penulisan Simbol / Rumus (Prioritas Alternatif Unicode)</label>
+        <textarea id="inpAturanSimbol" rows="3">Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) atau tag HTML standar (sup/sub) sebagai alternatif penulisan sintaks/simbol rumus &amp; sains agar selalu terbaca rapi tanpa error rendering di HP maupun saat disalin; hindari sintaks LaTeX mentah ($...$ atau \frac) yang tampil sebagai teks mentah.</textarea>
         <div class="preset-chips" style="margin-top: 4px;">
           <span style="font-size: 13px; font-weight: 700; align-self: center;">Preset Simbol:</span>
-          <button type="button" class="chip-btn" data-preset-simbol="Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar">Teks / HTML Umum</button>
-          <button type="button" class="chip-btn" data-preset-simbol="Gunakan tag HTML standar & Unicode matematika yang rapi (sup/sub pangkat & indeks, derajat °, sudut ∠, akar √, pi π, ×, ÷, ≤, ≥, ≠, serta pecahan CSS rapi); hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.">Notasi Matematika HTML/Unicode Rapi</button>
+          <button type="button" class="chip-btn" data-preset-simbol="Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) atau tag HTML standar (sup/sub) sebagai alternatif penulisan sintaks/simbol rumus & sains agar selalu terbaca rapi tanpa error rendering di HP maupun saat disalin; hindari sintaks LaTeX mentah ($...$ atau \frac) yang tampil sebagai teks mentah.">Unicode + HTML Umum (Default)</button>
+          <button type="button" class="chip-btn" data-preset-simbol="Wajib utamakan simbol Unicode matematika/sains (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ∈ ⊂ ∪ ∩ ² ³ ₁ ₂ ½ → ⇒ Δ α β θ) dan tag HTML standar (sup/sub serta pecahan CSS rapi) sebagai pengganti sintaks LaTeX mentah ($...$ atau \\frac) agar rumus tampil jernih dan ringan di semua browser.">Notasi Matematika &amp; IPA Unicode/HTML Rapi</button>
         </div>
       </div>
 
@@ -2167,8 +2175,8 @@
           startId: "inpRangeAStart",
           endId: "inpRangeAEnd",
           key: "literasi_banyak",
-          code: "1A",
-          title: "1A. MODEL LITERASI BACAAN PANJANG (3–8 PARAGRAF PER SOAL)",
+          label: "Literasi Panjang",
+          title: "MODEL LITERASI BACAAN PANJANG (3–8 PARAGRAF PER SOAL)",
           desc: "Gunakan wacana teks minimal 3 paragraf dan maksimal 8 paragraf per soal dengan topik kontekstual tingkat SMP."
         },
         {
@@ -2177,8 +2185,8 @@
           startId: "inpRangeBStart",
           endId: "inpRangeBEnd",
           key: "literasi_sedikit",
-          code: "1B",
-          title: "1B. MODEL LITERASI BACAAN SINGKAT (1–2 PARAGRAF PER SOAL)",
+          label: "Literasi Singkat",
+          title: "MODEL LITERASI BACAAN SINGKAT (1–2 PARAGRAF PER SOAL)",
           desc: "Gunakan wacana teks ringkas minimal 1 paragraf dan maksimal 2 paragraf per soal dengan topik kontekstual tingkat SMP."
         },
         {
@@ -2187,8 +2195,8 @@
           startId: "inpRangeCStart",
           endId: "inpRangeCEnd",
           key: "analitis_hots",
-          code: "1C",
-          title: "1C. MODEL ANALITIS HOTS BERJENJANG (C3–C5)",
+          label: "Analitis HOTS",
+          title: "MODEL ANALITIS HOTS BERJENJANG (C3–C5)",
           desc: "Fokuskan soal pada penalaran tingkat tinggi (aplikasi C3, analisis C4, dan evaluasi C5) yang menguji pemahaman konsep mendalam."
         }
       ];
@@ -2380,7 +2388,7 @@
         if (active && hintEl) {
           if (active.step === 1) {
             hintEl.innerHTML =
-              `<strong>Cara Pakai Gelombang 1:</strong> Salin prompt &amp; unggah kisi-kisi ke Gemini AI untuk menghasilkan <strong>1 file HTML lengkap</strong> (Timer + Peta Nomor 1–${total}) berisi soal <strong>Nomor ${active.start}–${active.end}</strong> saja. Setelah selesai, ganti ke <em>Gelombang 2</em>.`;
+              `<strong>Cara Pakai Gelombang 1:</strong> Salin prompt &amp; unggah kisi-kisi ke Gemini AI untuk menghasilkan <strong>1 file HTML lengkap</strong> (Timer + tombol Peta 1–${total}) berisi soal <strong>Nomor ${active.start}–${active.end}</strong> saja. Setelah selesai, ganti ke <em>Gelombang 2</em>.`;
           } else {
             hintEl.innerHTML =
               `<strong>Cara Pakai Gelombang ${active.step}:</strong> Salin prompt ini lalu unggah/tempelkan bersama <strong>file HTML hasil Gelombang ${active.step - 1}</strong> dan kisi-kisi agar Gemini AI menambahkan soal <strong>Nomor ${active.start}–${active.end}</strong> ke dalam file HTML yang sama (1 timer terpadu).`;
@@ -2403,6 +2411,7 @@
         const headingStandar = document.getElementById("inpHeadingStandar").value.trim();
         const menuStandar = document.getElementById("inpMenuStandar").value.trim();
         const timerStandar = document.getElementById("inpTimerStandar").value.trim();
+        const headerAutoHidePeta = document.getElementById("chkHeaderAutoHidePeta").checked;
         const tombolCekPerSoal = document.getElementById("chkTombolCekPerSoal").checked;
         const pembahasanSemuaOpsi = document.getElementById("chkPembahasanSemuaOpsi").checked;
         const googleAiOpsi = document.getElementById("chkGoogleAiOpsi").checked;
@@ -2439,18 +2448,18 @@
             ? `Nomor 1 hingga ${jumlahSoal}`
             : selectedMain.length === 1
             ? `Nomor ${selectedMain[0].start} hingga ${selectedMain[0].end}`
-            : selectedMain.map((m) => `${m.code}: Nomor ${m.start}–${m.end}`).join("; ");
+            : selectedMain.map((m) => `${m.label}: Nomor ${m.start}–${m.end}`).join("; ");
 
         const mainModelLines = [];
         if (selectedMain.length === 0) {
           mainModelLines.push(
-            "OPSI UTAMA AKTIF:",
-            `- Belum ada opsi 1A/1B/1C yang dicentang; gunakan distribusi proporsional untuk Nomor 1 hingga ${jumlahSoal}.`
+            "MODEL SOAL UTAMA:",
+            `- Belum ada model soal utama yang dicentang; gunakan distribusi proporsional untuk Nomor 1 hingga ${jumlahSoal}.`
           );
         } else {
-          mainModelLines.push("OPSI UTAMA AKTIF & TARGET NOMOR SOAL:");
+          mainModelLines.push("MODEL SOAL UTAMA & TARGET NOMOR SOAL:");
           selectedMain.forEach((m) => {
-            mainModelLines.push(`- [${m.code}] Untuk Nomor ${m.start} hingga ${m.end}: ${m.title.replace(/^\d[A-C]\.\s*/, "")} — ${m.desc}`);
+            mainModelLines.push(`- Untuk Nomor ${m.start} hingga ${m.end}: ${m.title} — ${m.desc}`);
           });
         }
 
@@ -2474,7 +2483,7 @@
           subOptionLines.push("- Jika menyertakan gambar pada soal, gunakan format URL IMG HREF agar kompatibel untuk diunggah dan di-hosting di GitHub Pages.");
         }
         if (document.getElementById("subSvgSimbol").checked) {
-          subOptionLines.push("- Boleh menggunakan gambar/diagram mandiri inline SVG (responsif, ber-viewBox jelas, dan kontras dengan tema) serta simbol Unicode (° ∠ √ π × ÷ ≈ ≠ ≤ ≥), tag HTML (sup/sub/pecahan), maupun bagan/skema teks ASCII (dalam pre/monospace rapi) bila diperlukan oleh soal atau pembahasan.");
+          subOptionLines.push("- PENTING — Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) sebagai alternatif utama penulisan sintaks/simbol matematika, kimia, fisika, dan logika agar langsung terbaca rapi di semua perangkat tanpa error LaTeX; boleh pula memadukan diagram/ilustrasi mandiri inline SVG (responsif, ber-viewBox jelas, kontras tema), tag HTML (sup/sub/pecahan), maupun skema teks ASCII (pre/monospace rapi).");
         }
 
         const modelSpecificBlock = [
@@ -2488,7 +2497,7 @@
           if (batchInfo.step === 1) {
             batchLines.push(
               `- [GELOMBANG 1 DARI ${batchInfo.totalSteps} — FOKUS NOMOR ${batchInfo.start} s.d. ${batchInfo.end}]:`,
-              `  * Bangun kerangka lengkap aplikasi web kuis dalam 1 file HTML + CSS + JS (Header, tombol 'Terjawab: X / ${jumlahSoal}', 'Peta Nomor (1–${jumlahSoal})', countdown timer terpadu ${durasi} menit, dan mesin koreksi otomatis).`,
+              `  * Bangun kerangka lengkap aplikasi web kuis dalam 1 file HTML + CSS + JS (Header, tombol angka '0/${jumlahSoal}' tanpa kata 'Terjawab', tombol 'Peta (${batchInfo.start}–${batchInfo.end})' atau 'Peta (1–${jumlahSoal})' sesuai rentang soal aktif, countdown timer terpadu ${durasi} menit, dan mesin koreksi otomatis).`,
               `  * Simpan daftar soal dalam satu struktur array JS bersih (mis. const QUESTIONS_DATA = [ ... ];), lalu pada GELOMBANG 1 ini WAJIB ISI LENGKAP HANYA Soal Nomor ${batchInfo.start} hingga ${batchInfo.end} saja.`,
               `  * Di akhir array QUESTIONS_DATA, tulis penanda komentar: // [GELOMBANG BERIKUTNYA: TAMBAHKAN SOAL NOMOR ${batchInfo.end + 1}–${jumlahSoal} DI SINI]`,
               `  * DILARANG KERAS menulis soal dummy, placeholder, atau komentar 'dan seterusnya' untuk Nomor ${batchInfo.start}–${batchInfo.end}, dan JANGAN memaksakan membuat Nomor ${batchInfo.end + 1}–${jumlahSoal} pada respons ini agar kualitas wacana, indikator, dan kunci jawaban tetap 100% akurat tanpa terpotong.`
@@ -2498,7 +2507,7 @@
               `- [GELOMBANG ${batchInfo.step} DARI ${batchInfo.totalSteps} — FOKUS NOMOR ${batchInfo.start} s.d. ${batchInfo.end}]:`,
               `  * Saya melampirkan/menyertakan kode file HTML hasil Gelombang sebelumnya (berisi soal Nomor 1–${batchInfo.start - 1}) beserta file kisi-kisi.`,
               `  * Tugas Anda pada GELOMBANG ${batchInfo.step} ini adalah menghasilkan butir soal Nomor ${batchInfo.start} hingga ${batchInfo.end} secara LENGKAP (100% baru, sesuai bentuk soal & wording indikator kisi-kisi pada nomor tersebut) mengikuti persis skema objek JS pada array QUESTIONS_DATA di file HTML sebelumnya.`,
-              `  * Gabungkan/sisipkan objek soal Nomor ${batchInfo.start}–${batchInfo.end} tersebut ke dalam array QUESTIONS_DATA pada posisi komentar penanda gelombang sebelumnya (JANGAN mengubah atau meringkas soal Nomor 1–${batchInfo.start - 1} yang sudah jadi), sehingga seluruh paket soal tetap berada dalam 1 file HTML dengan 1 timer dan Peta Nomor (1–${jumlahSoal}) yang utuh.`,
+              `  * Gabungkan/sisipkan objek soal Nomor ${batchInfo.start}–${batchInfo.end} tersebut ke dalam array QUESTIONS_DATA pada posisi komentar penanda gelombang sebelumnya (JANGAN mengubah atau meringkas soal Nomor 1–${batchInfo.start - 1} yang sudah jadi), sehingga seluruh paket soal tetap berada dalam 1 file HTML dengan 1 timer dan tombol 'Peta (1–${jumlahSoal})' yang utuh.`,
               `  * Jika panjang kode gabungan berisiko terpotong batas output, keluarkan blok kode JS objek soal Nomor ${batchInfo.start}–${batchInfo.end} yang siap ditempelkan ke array QUESTIONS_DATA secara utuh tanpa satu pun placeholder.`
             );
           }
@@ -2511,9 +2520,9 @@
             filePriorityLines.push(
               "- [PRIORITAS TERTINGGI / OVERRIDE]: Baca dan parsing seluruh isi file kisi-kisi yang diunggah terlebih dahulu dan jadikan sebagai Single Source of Truth.",
               batchInfo.mode === "batch"
-                ? `- Apabila file kisi-kisi berbeda dengan parameter awal (bentuk/format soal, pemetaan 1A/1B/1C, atau indikator subyek materi untuk Nomor ${batchInfo.start}–${batchInfo.end}, serta total final soal), WAJIB OVERRIDE mengikuti kisi-kisi; namun tetap patuhi batas pengerjaan sesi ini yaitu HANYA Nomor ${batchInfo.start}–${batchInfo.end}.`
-                : "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total soal, pemetaan rentang nomor 1A/1B/1C, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya ketentuan di dalam file kisi-kisi tersebut.",
-              "- Jika total jumlah soal final pada kisi-kisi berbeda (misalnya bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol 'Terjawab: X / [Total Soal]', serta 'Peta Nomor (1–[Total Soal])' agar sinkron."
+                ? `- Apabila file kisi-kisi berbeda dengan parameter awal (bentuk/format soal, pemetaan model/rentang nomor soal, atau indikator subyek materi untuk Nomor ${batchInfo.start}–${batchInfo.end}, serta total final soal), WAJIB OVERRIDE mengikuti kisi-kisi; namun tetap patuhi batas pengerjaan sesi ini yaitu HANYA Nomor ${batchInfo.start}–${batchInfo.end}.`
+                : "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total soal, pemetaan model/rentang nomor soal, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya ketentuan di dalam file kisi-kisi tersebut.",
+              "- Jika total jumlah soal final atau rentang nomor pada kisi-kisi berbeda (misalnya hanya 5 soal Nomor 46–50 atau bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol angka progres '0/[Total]' (hanya angka tanpa kata 'Terjawab'), serta label tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)' tanpa kata 'Nomor') agar sinkron."
             );
           }
           if (strictWordingIndikator) {
@@ -2598,6 +2607,7 @@
             "- Perancangan angka terencana (anti-angka aneh): rancang koefisien, koordinat titik (x, y), ukuran sudut, dan panjang sisi secara terbalik dari kunci jawaban bulat atau pecahan sederhana yang rapi (kecuali kisi-kisi meminta desimal).",
             "- Verifikasi hitung wajib langkah demi langkah: sebelum menetapkan kunci jawaban dan pembahasan, hitung ulang seluruh persamaan aljabar, tanda positif/negatif gradien m = (y2 - y1) / (x2 - x1), sudut berpelurus (180°) / berpenyiku (90°) / bertolak belakang / sehadap, teorema Pythagoras, serta perbandingan trigonometri secara substitusi langsung.",
             "- Pengecoh logis: buat opsi pengecoh dari miskonsepsi umum siswa (misal salah tanda +/-, terbalik Δx/Δy pada gradien, atau tertukar sudut sehadap vs berpelurus), jangan angka acak.",
+            "- Prioritaskan simbol Unicode & HTML: tulis simbol derajat (°), sudut (∠), akar (√), pi (π), kali/bagi (× ÷), pertidaksamaan (≤ ≥ ≠ ≈), pangkat/indeks (² ³ atau <sup>/<sub>) memakai Unicode asli sebagai alternatif penulisan sintaks rumus agar tidak rusak/tampil mentah seperti kode LaTeX.",
             "- Diagram visual wajib inline SVG: setiap soal yang memuat bidang koordinat Kartesius, grafik garis/gradien, garis sejajar & besar sudut, segitiga siku-siku, atau bangun geometri WAJIB digambar menggunakan inline SVG langsung di dalam HTML dengan sumbu, grid, label huruf titik, busur sudut, dan angka yang 100% cocok dengan teks soal (max-width: 100%; height: auto)."
           );
         }
@@ -2628,9 +2638,19 @@
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
           `- Heading & subjudul: ${headingStandar}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
-          ...(/peta\s*nomor/i.test(menuStandar)
+          "  * Penulisan label tombol counter & Peta WAJIB ringkas:",
+          "    - Tombol penghitung progres soal HANYA menampilkan angka saja TANPA kata 'Terjawab' (misalnya '0/5' atau '0/50', dan berubah menjadi '3/5' saat 3 soal terisi).",
+          "    - Tombol Peta soal WAJIB ditulis 'Peta ([Awal]–[Akhir])' tanpa kata 'Nomor', menyesuaikan konteks rentang nomor soal pada halaman (misalnya 'Peta (46-50)' untuk 5 soal nomor 46–50, atau 'Peta (1–50)' untuk 50 soal).",
+          ...(/peta/i.test(menuStandar)
             ? [
-                "  * Kotak/panel Peta Nomor wajib dilengkapi tombol tanda '✕' di pojok kanan atas untuk menutup panel secara manual, serta auto-close otomatis menutup kembali setelah 6 detik sejak dibuka (gunakan clearTimeout saat ditutup manual, diklik nomor, atau dibuka ulang agar timer tidak bentrok)."
+                "  * Kotak/panel Peta wajib dilengkapi tombol tanda '✕' di pojok kanan atas untuk menutup panel secara manual, serta auto-close otomatis menutup kembali setelah 6 detik sejak dibuka (gunakan clearTimeout saat ditutup manual, diklik nomor, atau dibuka ulang agar timer tidak bentrok)."
+              ]
+            : []),
+          ...(headerAutoHidePeta
+            ? [
+                "- Perilaku Auto-Hide Panel Header Saat Scroll Down (Default Aktif):",
+                "  * Jadikan panel header sticky/fixed di atas layar, namun saat siswa menggulir halaman ke bawah (scroll down, mis. window.scrollY > 60px), panel header OTOMATIS menyusut/auto-hide (menyembunyikan judul, subjudul, badge, tombol angka '0/N', tombol 'Selesai & Koreksi Semua', 'A-/A/A+', pemilih tema, dan baris 'Reset'/timer atas) sehingga hanya menyisakan 1 BARIS TIPIS SAJA yang berisi tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)').",
+                "  * Ketika siswa menekan tombol 'Peta ([Awal]–[Akhir])' saat header dalam keadaan tersembunyi/menyusut, panel header penuh LANGSUNG MUNCUL KEMBALI (bersamaan dengan membuka/toggle kotak Peta soal), dan tetap muncul rapi sampai siswa menutup/menggulir halaman lebih lanjut; saat scroll kembali ke posisi paling atas (<= 30px), header penuh juga tampil normal."
               ]
             : []),
           `- Timer (${durasi} menit): ${timerStandar}.`,
@@ -2638,7 +2658,7 @@
             ? [
                 "- Tombol CEK di Akhir Tiap Soal (Mode Ganda: Per-Nomor & Akhir Paket):",
                 "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai.",
-                "  * Saat tombol 'CEK' pada Soal Nomor X diklik: jika nomor X belum dijawab, tampilkan pesan singkat agar memilih/mengisi jawaban terlebih dahulu (jangan langsung membocorkan kunci). Jika sudah dijawab, langsung koreksi Soal Nomor X itu saja (tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkapnya tepat di bawah soal nomor X), perbarui warna status nomor X di Peta Nomor dan hitungan skor berjalan, tanpa mengoreksi soal lain dan tanpa menghentikan timer.",
+                "  * Saat tombol 'CEK' pada Soal Nomor X diklik: jika nomor X belum dijawab, tampilkan pesan singkat agar memilih/mengisi jawaban terlebih dahulu (jangan langsung membocorkan kunci). Jika sudah dijawab, langsung koreksi Soal Nomor X itu saja (tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkapnya tepat di bawah soal nomor X), perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan, tanpa mengoreksi soal lain dan tanpa menghentikan timer.",
                 "  * Tetap pertahankan tombol global 'Selesai & Koreksi Semua' di bar atas agar siswa yang sabar menyelesaikan seluruh paket tetap bisa melihat rekap nilai total dan seluruh pembahasan sekaligus di akhir."
               ]
             : []),
@@ -2673,7 +2693,7 @@
           "",
           "TATA LETAK, AKSESIBILITAS & KONTROL KUALITAS:",
           `- Tata letak & cetak A4: ${layoutAkses}.`,
-          `- Aturan simbol/rumus: ${aturanSimbol}.`,
+          `- Aturan penulisan sintaks/simbol (Prioritas Alternatif Unicode): ${aturanSimbol || "Prioritaskan karakter Unicode bersih (° ∠ √ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ₁ ₂ → ⇒) sebagai alternatif utama penulisan sintaks/simbol rumus agar terbaca universal tanpa sintaks LaTeX mentah."}.`,
           `- Gambar ilustrasi & hotlinking (GitHub Pages): ${gambarIlustrasi}`,
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
@@ -2761,6 +2781,11 @@
       }
 
       const FORM_STORAGE_KEY = "pb_form_state_v1";
+      const DEFAULT_ATURAN_SIMBOL = "Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) atau tag HTML standar (sup/sub) sebagai alternatif penulisan sintaks/simbol rumus & sains agar selalu terbaca rapi tanpa error rendering di HP maupun saat disalin; hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.";
+      const OLD_DEFAULT_ATURAN_SIMBOL = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
+      const DEFAULT_MENU_STANDAR = "Tombol angka progres 0/50 (tampilkan angkanya saja tanpa kata 'Terjawab', mis. 0/5 atau 0/50), tombol toggle Peta (1–50) menyesuaikan rentang nomor soal aktif (mis. Peta (46-50), tanpa kata 'Nomor') dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
+      const OLD_DEFAULT_MENU_STANDAR = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
+      const OLD_DEFAULT_UKURAN_HEADER = "Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)";
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -2807,11 +2832,20 @@
             el.checked = Boolean(val);
           } else if (el.tagName === "SELECT") {
             const strVal = String(val);
-            if (Array.from(el.options).some((opt) => opt.value === strVal)) {
+            if (el.id === "selUkuranHeader" && strVal === OLD_DEFAULT_UKURAN_HEADER) {
+              el.selectedIndex = 0;
+            } else if (Array.from(el.options).some((opt) => opt.value === strVal)) {
               el.value = strVal;
             }
           } else {
-            el.value = String(val);
+            const strVal = String(val);
+            if (el.id === "inpAturanSimbol" && strVal.trim() === OLD_DEFAULT_ATURAN_SIMBOL) {
+              el.value = DEFAULT_ATURAN_SIMBOL;
+            } else if (el.id === "inpMenuStandar" && strVal.trim() === OLD_DEFAULT_MENU_STANDAR) {
+              el.value = DEFAULT_MENU_STANDAR;
+            } else {
+              el.value = strVal;
+            }
           }
         });
 
@@ -2831,7 +2865,7 @@
         }
       }
 
-      // Sinkronkan status range & sub-opsi saat checkbox Opsi Utama (1A/1B/1C) diubah
+      // Sinkronkan status range & sub-opsi saat checkbox Model Soal Utama diubah
       document.querySelectorAll(".main-model-cb").forEach((cb) => {
         cb.addEventListener("change", () => {
           syncMainModelRangeUI();
@@ -2981,13 +3015,13 @@
         document.getElementById("chkModeMatematika").checked = true;
 
         document.getElementById("inpAturanSimbol").value =
-          "Gunakan tag HTML standar & Unicode matematika yang rapi (sup/sub pangkat & indeks, derajat °, sudut ∠, akar √, pi π, ×, ÷, ≤, ≥, ≠, serta pecahan CSS rapi); hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.";
+          "Wajib utamakan simbol Unicode matematika/sains (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ∈ ⊂ ∪ ∩ ² ³ ₁ ₂ ½ → ⇒ Δ α β θ) dan tag HTML standar (sup/sub serta pecahan CSS rapi) sebagai pengganti sintaks LaTeX mentah ($...$ atau \\\\frac) agar rumus tampil jernih dan ringan di semua browser.";
         document.getElementById("inpGambarIlustrasi").value =
           "KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.";
 
         const fb1 = document.getElementById("fb-1");
         if (fb1) {
-          fb1.textContent = "Preset Lengkap Matematika aktif: Blok 1, Blok 2 (Model 1C + Data Numerik), Blok 3 (Validasi Hitung), dan Blok 5 (Notasi HTML + Inline SVG) telah disetel.";
+          fb1.textContent = "Preset Lengkap Matematika aktif: Blok 1, Blok 2 (Model Analitis HOTS + Data Numerik), Blok 3 (Validasi Hitung), dan Blok 5 (Notasi HTML + Inline SVG) telah disetel.";
           fb1.className = "feedback-inline ok";
         }
 
@@ -3020,13 +3054,13 @@
               msg = "Blok 2 belum lengkap: Masukkan total jumlah soal minimal 5.";
             } else if (selectedMain.length === 0) {
               ok = false;
-              msg = "Blok 2 belum lengkap: Centang minimal 1 Opsi Utama (1A, 1B, atau 1C).";
+              msg = "Blok 2 belum lengkap: Centang minimal 1 Model Soal Utama.";
             } else if (invalidRange) {
               ok = false;
-              msg = `Rentang nomor pada ${invalidRange.code} tidak valid (nomor awal harus >= 1 dan <= nomor akhir).`;
+              msg = `Rentang nomor pada ${invalidRange.label} tidak valid (nomor awal harus >= 1 dan <= nomor akhir).`;
             } else {
               ok = true;
-              const summary = selectedMain.map((m) => `${m.code} (No. ${m.start}–${m.end})`).join(", ");
+              const summary = selectedMain.map((m) => `${m.label} (No. ${m.start}–${m.end})`).join(", ");
               const bInfo = getActiveBatchInfo();
               const batchNote =
                 bInfo.mode === "batch"
@@ -3053,6 +3087,7 @@
               ? `Blok 3 valid: Bentuk soal dan acuan kisi-kisi siap${modeNotes.length ? ` (${modeNotes.join(" • ")})` : ""}.`
               : "Blok 3 belum lengkap: Lengkapi bentuk soal dan ringkasan kisi-kisi.";
           } else if (blockNum === 4) {
+            const autoHideOn = document.getElementById("chkHeaderAutoHidePeta").checked;
             const cekPerSoalOn = document.getElementById("chkTombolCekPerSoal").checked;
             const bahasSemuaOpsiOn = document.getElementById("chkPembahasanSemuaOpsi").checked;
             const gAiOpsiOn = document.getElementById("chkGoogleAiOpsi").checked;
@@ -3061,11 +3096,12 @@
               document.getElementById("inpHeadingStandar").value.trim() !== "" &&
               document.getElementById("inpMenuStandar").value.trim() !== "";
             const extras4 = [];
+            if (autoHideOn) extras4.push("header auto-hide 1 baris Peta");
             if (cekPerSoalOn) extras4.push("tombol CEK per soal");
             if (bahasSemuaOpsiOn) extras4.push("penjelasan tiap opsi salah");
             if (gAiOpsiOn || gAiSoalOn) extras4.push("ikon G Google AI Mode");
             msg = ok
-              ? `Blok 4 valid: Standar heading ala Pak @proyek, peta nomor, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
+              ? `Blok 4 valid: Standar heading ala Pak @proyek, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
           } else if (blockNum === 5) {
             ok =
@@ -3234,8 +3270,9 @@
           document.getElementById("chkModeMatematika").checked = false;
           document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
           document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
-          document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
+          document.getElementById("inpMenuStandar").value = DEFAULT_MENU_STANDAR;
           document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
+          document.getElementById("chkHeaderAutoHidePeta").checked = true;
           document.getElementById("chkTombolCekPerSoal").checked = true;
           document.getElementById("chkPembahasanSemuaOpsi").checked = true;
           document.getElementById("chkGoogleAiOpsi").checked = true;
@@ -3252,7 +3289,7 @@
           document.getElementById("chkChartDataLabels").checked = true;
           document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
           document.getElementById("inpFormatOutput").selectedIndex = 0;
-          document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
+          document.getElementById("inpAturanSimbol").value = DEFAULT_ATURAN_SIMBOL;
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
           document.getElementById("chkAutoJsonLd").checked = true;
           document.getElementById("chkAutoMetaTags").checked = true;
