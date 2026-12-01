@@ -346,6 +346,61 @@
       padding-left: 18px;
     }
 
+    .sop-mitigasi-box {
+      margin-top: 14px;
+      background-color: var(--bg-callout);
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid var(--border-callout);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: calc(14.5px * var(--fs-scale));
+    }
+
+    .sop-mitigasi-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: calc(15px * var(--fs-scale));
+      color: #92400e;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sop-mitigasi-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sop-mitigasi-toggle-hint {
+      font-size: calc(12.5px * var(--fs-scale));
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
+    .sop-mitigasi-lead {
+      margin: 8px 0 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .sop-mitigasi-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sop-mitigasi-list li strong {
+      color: #0f172a;
+    }
+
     /* Blok Bagian / Nomor */
     .section-card {
       background-color: var(--bg-card);
@@ -907,7 +962,11 @@
     body[data-builder-theme="warm-hc"] .option-text-wrap strong,
     body[data-builder-theme="warm-hc"] .block-sub-heading,
     body[data-builder-theme="warm-hc"] .callout-box,
-    body[data-builder-theme="warm-hc"] .summary-3col h3 {
+    body[data-builder-theme="warm-hc"] .summary-3col h3,
+    body[data-builder-theme="warm-hc"] .sop-mitigasi-box,
+    body[data-builder-theme="warm-hc"] .sop-mitigasi-box summary,
+    body[data-builder-theme="warm-hc"] .sop-mitigasi-lead,
+    body[data-builder-theme="warm-hc"] .sop-mitigasi-list li strong {
       color: #090d16;
     }
 
@@ -959,8 +1018,13 @@
       box-shadow: none;
     }
 
-    body[data-builder-theme="hc-light"] .callout-box {
+    body[data-builder-theme="hc-light"] .callout-box,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-box {
       border-left-width: 6px;
+    }
+
+    body[data-builder-theme="hc-light"] .sop-mitigasi-box {
+      border-color: #000000;
     }
 
     body[data-builder-theme="hc-light"] .summary-3col,
@@ -980,12 +1044,22 @@
     body[data-builder-theme="hc-light"] .summary-3col h3,
     body[data-builder-theme="hc-light"] .pill-topic,
     body[data-builder-theme="hc-light"] .callout-box,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-box,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-box summary,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-lead,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-list li strong,
+    body[data-builder-theme="hc-light"] .sop-mitigasi-toggle-hint,
     body[data-builder-theme="hc-light"] .field-group label,
     body[data-builder-theme="hc-light"] .option-text-wrap strong,
     body[data-builder-theme="hc-light"] .option-text-wrap span,
     body[data-builder-theme="hc-light"] .block-sub-heading,
     body[data-builder-theme="hc-light"] .model-range-label {
       color: #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .sop-mitigasi-toggle-hint {
+      background: #fef08a;
+      border-color: #000000;
     }
 
     body[data-builder-theme="hc-light"] .field-group input[type="text"],
@@ -1090,11 +1164,27 @@
       border-color: #facc15;
     }
 
-    body[data-builder-theme="hc-dark"] .callout-box {
+    body[data-builder-theme="hc-dark"] .callout-box,
+    body[data-builder-theme="hc-dark"] .sop-mitigasi-box {
       background-color: #17150a;
       border: 1.5px solid #facc15;
       border-left: 6px solid #facc15;
       color: #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .sop-mitigasi-box summary,
+    body[data-builder-theme="hc-dark"] .sop-mitigasi-list li strong {
+      color: #fde047;
+    }
+
+    body[data-builder-theme="hc-dark"] .sop-mitigasi-lead {
+      color: #f3f4f6;
+    }
+
+    body[data-builder-theme="hc-dark"] .sop-mitigasi-toggle-hint {
+      background: #1f2937;
+      color: #fde047;
+      border-color: #facc15;
     }
 
     body[data-builder-theme="hc-dark"] .doc-top-meta,
@@ -1473,8 +1563,8 @@
         <div>
           <h3>Standar Menu &amp; Tampilan Web</h3>
           <ul>
-            <li>Badge tahun ajaran, judul <code>... — ala Pak @proyek</code>, &amp; subjudul kisi-kisi.</li>
-            <li>Tombol angka progres <code>0/50</code> (tanpa kata <em>Terjawab</em>), tombol toggle <code>Peta (1–50)</code> (sesuai rentang nomor), header auto-hide menyisakan 1 baris tombol <code>Peta</code>, tombol <code>CEK</code> per soal, ikon <code>G</code> Google AI Mode, &amp; tombol hijau <code>Selesai &amp; Koreksi Semua</code>.</li>
+            <li>Judul: <code>[Mapel] Kelas [Kelas] • Soal Standar [Peruntukan] — ala Pak @proyek 08986886061</code>.</li>
+            <li>Tombol angka progres <code>0/50</code> (tanpa kata <em>Terjawab</em>), tombol toggle <code>Peta (1–50)</code> (sesuai rentang nomor), header auto-hide menyisakan 1 baris tombol <code>Peta</code>, tombol <code>CEK</code> per soal, ikon <code>G</code> Google Search, &amp; tombol hijau <code>Selesai &amp; Koreksi Semua</code>.</li>
             <li>Timer di baris atas + kotak <code>TIME LEFT</code> mengambang default di tengah paling bawah layar (compact, transparan, &amp; bisa digeser).</li>
           </ul>
         </div>
@@ -1487,6 +1577,23 @@
           </ul>
         </div>
       </div>
+
+      <details class="sop-mitigasi-box" id="sopMitigasiBox" open>
+        <summary>
+          <span>SOP Mitigasi Jika Kisi-Kisi Sekolah Hanya Global (Mis. Info WA: "Bab 1–3" / "LKS Hal. 1–77")</span>
+          <span class="sop-mitigasi-toggle-hint">Buka / Tutup</span>
+        </summary>
+        <p class="sop-mitigasi-lead">
+          Jika sekolah hanya membagikan daftar bab/topik umum tanpa indikator nomor soal, lakukan 5 langkah berikut sebelum menyalin prompt ke Gemini AI agar soal tidak salah bab, timpang, atau melenceng dari buku/LKS anak:
+        </p>
+        <ol class="sop-mitigasi-list">
+          <li><strong>Unggah Materi Grup Anak / Foto LKS ke Gemini AI:</strong> Lampirkan PDF, PPT, rangkuman grup WA, atau foto <em>Daftar Isi &amp; Ringkasan Materi</em> (khususnya untuk mapel yang hanya menyebut angka bab seperti B. Indonesia/PAI/Pancasila, referensi halaman LKS B. Inggris, dan kosakata Bahasa Jawa) karena AI tidak bisa melihat isi LKS jika tidak diunggah.</li>
+          <li><strong>Ubah Angka Bab Menjadi Judul Topik Nyata di Blok 3:</strong> Di kolom <em>Ringkasan Materi / Indikator Kisi-Kisi</em>, jangan hanya menulis <code>Bab 1–3</code> atau <code>Bab 3–5</code>; tuliskan judul sub-babnya sesuai daftar isi buku anak agar AI tidak menebak dari edisi/penerbit buku lain.</li>
+          <li><strong>Tetapkan Sebaran Nomor &amp; Bentuk Soal Secara Manual:</strong> Bagilah target nomor per bab secara eksplisit di Blok 3 (mis. <em>40 PG: No. 1–10 Bab 1, No. 11–20 Bab 2, dst.</em>) dan hapus bentuk soal yang tidak dipakai sekolah pada kolom <em>Jenis Bentuk Soal</em> agar porsi soal merata.</li>
+          <li><strong>Tambahkan Pakem Daerah &amp; Batas Level Bahasa:</strong> Untuk <strong>Bahasa Jawa</strong>, tulis pakem wilayah/kurikulum sekolah (mis. <em>DIY/Jateng, fokus Ngoko–Krama Alus &amp; kawruh basa dasar</em>). Untuk <strong>Bahasa Inggris</strong>, tegaskan batas kosakata &amp; pola kalimat sesuai kelas anak.</li>
+          <li><strong>Uji 5–10 Soal Pertama Terlebih Dahulu:</strong> Bila materi rujukan sangat minim, pakai <em>Mode Bertahap/Gelombang</em> di Blok 2 untuk menguji kecocokan 10 soal awal terhadap catatan anak sebelum meminta Gemini AI membuat sisa paket soal.</li>
+        </ol>
+      </details>
     </section>
 
     <!-- Blok 1: Identitas Guru, Mapel, Jenjang & Waktu -->
@@ -1520,8 +1627,8 @@
           <input type="text" id="inpMapel" value="Bahasa Indonesia" />
         </div>
         <div class="field-group">
-          <label for="inpKelas">Kelas / Jenjang</label>
-          <input type="text" id="inpKelas" value="Kelas 8 SMP" />
+          <label for="inpKelas">Kelas &amp; Jenjang Sekolah</label>
+          <input type="text" id="inpKelas" value="Kelas 8 SMP" placeholder="Contoh: Kelas 3 SD / Kelas 8 SMP / Kelas 10 SMA" />
         </div>
       </div>
 
@@ -1555,6 +1662,8 @@
         <button type="button" class="chip-btn" data-preset-mapel="IPS / Ilmu Pengetahuan Sosial|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">IPS Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="Matematika|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">Matematika Kelas 8</button>
         <button type="button" class="chip-btn" data-preset-mapel="IPA|Kelas 8 SMP|Kurikulum Merdeka • Bab 1–3">IPA Kelas 8</button>
+        <button type="button" class="chip-btn" data-preset-mapel="IPAS / IPA|Kelas 3 SD|Kurikulum Merdeka • Bab 1–3">IPAS SD Kelas 3</button>
+        <button type="button" class="chip-btn" data-preset-mapel="IPA / Biologi|Kelas 10 SMA|Kurikulum Merdeka • Bab 1–3">IPA/Biologi SMA</button>
         <button type="button" class="chip-btn" id="btnPresetMatematikaFull" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Preset Lengkap: Khusus Kisi-Kisi Matematika</button>
       </div>
 
@@ -1870,7 +1979,7 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpHeadingStandar">Format Heading &amp; Subjudul Standar</label>
-          <textarea id="inpHeadingStandar" rows="2">Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi</textarea>
+          <textarea id="inpHeadingStandar" rows="2">[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061</textarea>
         </div>
         <div class="field-group">
           <label for="inpMenuStandar">Tombol &amp; Panel Menu Standar</label>
@@ -1911,16 +2020,32 @@
         <label class="option-row-card sub-card">
           <input type="checkbox" class="sub-option-cb" id="chkGoogleAiOpsi" checked />
           <div class="option-text-wrap">
-            <strong>Ikon Logo <code>G</code> Google Search Mode AI di Setiap Opsi Jawaban <span class="suboption-tag">Tanya Google Dulu</span></strong>
-            <span>Di baris terakhir setiap opsi jawaban, pada sisi paling kanan dekat tepi kanan halaman/kotak opsi, tampilkan simbol logo <code>G</code> Google berwarna (inline SVG) sebagai link <code>target="_blank" rel="nofollow"</code> menuju Google Search Mode AI (<code>udm=50</code>) membawa query string berisi inti dari opsi jawaban huruf tersebut (klik ikon <code>G</code> tidak ikut memilih opsi).</span>
+            <strong>Ikon Logo <code>G</code> Google Search di Setiap Opsi Jawaban <span class="suboption-tag">Bebas Alert • Tanya Google Dulu</span></strong>
+            <span>Di baris terakhir setiap opsi jawaban, pada sisi paling kanan dekat tepi kanan halaman/kotak opsi, tampilkan simbol logo <code>G</code> Google berwarna (inline SVG) sebagai link <code>target="_blank" rel="nofollow"</code> ke Google Search (<code>?q=...</code> tanpa <code>udm=50</code> agar tidak memunculkan popup peringatan <em>"Continue with this search?"</em>, tetap menampilkan Ringkasan AI/AI Overview) membawa query string inti opsi huruf tersebut (klik ikon <code>G</code> tidak ikut memilih opsi).</span>
           </div>
         </label>
 
         <label class="option-row-card sub-card">
           <input type="checkbox" class="sub-option-cb" id="chkGoogleAiSoal" checked />
           <div class="option-text-wrap">
-            <strong>Ikon Logo <code>G</code> Google Search Mode AI di Setiap Pertanyaan <span class="suboption-tag">Tanya Google Dulu</span></strong>
-            <span>Di baris terakhir setiap teks pertanyaan, pada sisi paling kanan dekat tepi kanan halaman/kotak soal, tampilkan simbol logo <code>G</code> Google berwarna (inline SVG) sebagai link <code>target="_blank" rel="nofollow"</code> menuju Google Search Mode AI (<code>udm=50</code>) membawa query string berisi inti dari pertanyaan nomor tersebut agar siswa bisa mencari penjelasan di Google terlebih dahulu.</span>
+            <strong>Ikon Logo <code>G</code> Google Search di Setiap Pertanyaan <span class="suboption-tag">Bebas Alert • Tanya Google Dulu</span></strong>
+            <span>Di baris terakhir setiap teks pertanyaan, pada sisi paling kanan dekat tepi kanan halaman/kotak soal, tampilkan simbol logo <code>G</code> Google berwarna (inline SVG) sebagai link <code>target="_blank" rel="nofollow"</code> ke Google Search (<code>?q=...</code> tanpa <code>udm=50</code> agar bebas alert konfirmasi Google) membawa query string inti pertanyaan nomor tersebut agar siswa bisa mencari penjelasan di Google terlebih dahulu.</span>
+          </div>
+        </label>
+
+        <label class="option-row-card sub-card">
+          <input type="checkbox" class="sub-option-cb" id="chkCustomQueryAudiens" checked />
+          <div class="option-text-wrap">
+            <strong>Modifikasi Custom Query Tombol <code>G</code> Sesuai Mapel, Kelas &amp; Jenjang (AI Overview + Ask Anything) <span class="suboption-tag">Bahasa Sesuai Usia</span></strong>
+            <span>Sisipkan otomatis profil audiens &amp; gaya bahasa sesuai jenjang (<code>SD</code>: <em>"jelaskan untuk anak..."</em>, <code>SMP</code>: <em>"materi [Mapel] SMP..."</em>, <code>SMA</code>: <em>"analisis ... untuk SMA"</em>) langsung ke query <code>q=</code> tombol <code>G</code> agar penjelasan AI Overview Google dan bilah <em>Ask anything</em> selaras dengan tingkat kognitif siswa.</span>
+          </div>
+        </label>
+
+        <label class="option-row-card sub-card">
+          <input type="checkbox" class="sub-option-cb" id="chkGoogleForceUdm50" />
+          <div class="option-text-wrap">
+            <strong>Paksa Parameter URL Mode AI Langsung (<code>udm=50</code>) <span class="suboption-tag">Opsional • Sering Muncul Alert</span></strong>
+            <span>Biarkan <strong>tidak dicentang</strong> agar tombol <code>G</code> langsung membuka Google Search (<code>?q=...</code> + AI Overview) tanpa popup peringatan <em>"Continue with this search? Malicious queries could result in unsafe or harmful actions"</em>. Centang hanya jika tetap ingin memaksa parameter <code>&amp;udm=50</code>.</span>
           </div>
         </label>
       </div>
@@ -1985,8 +2110,8 @@
           <div class="field-group">
             <label for="selFontSize">Font Size &amp; Jarak Baris</label>
             <select id="selFontSize">
-              <option value="Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px" selected>Nyaman Standar (17px • LH 1.7)</option>
-              <option value="Besar Ramah HP & Mata Lelah: teks wacana 18px (line-height 1.75), pertanyaan 19px tebal, opsi jawaban 17px, pembahasan 15.5px, lebar kolom baca max 820px">Besar Ramah HP (18px • LH 1.75)</option>
+              <option value="Besar Ramah HP & Mata Lelah: teks wacana 18px (line-height 1.75), pertanyaan 19px tebal, opsi jawaban 17px, pembahasan 15.5px, lebar kolom baca max 820px" selected>Besar Ramah HP (18px • LH 1.75 — Default)</option>
+              <option value="Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px">Nyaman Standar (17px • LH 1.7)</option>
               <option value="Kompak Rapi: teks wacana 16px (line-height 1.65), pertanyaan 16.5px tebal, opsi jawaban 15.5px, pembahasan 14.5px">Kompak Rapi (16px • LH 1.65)</option>
             </select>
           </div>
@@ -2416,6 +2541,8 @@
         const pembahasanSemuaOpsi = document.getElementById("chkPembahasanSemuaOpsi").checked;
         const googleAiOpsi = document.getElementById("chkGoogleAiOpsi").checked;
         const googleAiSoal = document.getElementById("chkGoogleAiSoal").checked;
+        const customQueryAudiens = document.getElementById("chkCustomQueryAudiens").checked;
+        const googleForceUdm50 = document.getElementById("chkGoogleForceUdm50").checked;
         const layoutAkses = document.getElementById("inpLayoutAkses").value.trim();
         const formatOutput = document.getElementById("inpFormatOutput").value;
         const aturanSimbol = document.getElementById("inpAturanSimbol").value.trim();
@@ -2612,6 +2739,34 @@
           );
         }
 
+        const kelasLower = kelas.toLowerCase();
+        let jenjangLevel = "UMUM";
+        let cognitiveStyleNote = `gunakan kalimat yang komunikatif, jelas, terstruktur, dan tepat dengan daya tangkap siswa ${kelas} pada mata pelajaran ${mapel}.`;
+        let customQueryPattern = `materi ${mapel} ${kelas} [INTI_TOPIK]`;
+        let customQueryGoal = "menyesuaikan kedalaman konsep, contoh nyata, dan gaya bahasa AI Overview serta bilah Ask anything dengan profil siswa";
+        if (/\b(sd|mi|sekolah dasar)\b/i.test(kelasLower)) {
+          jenjangLevel = "SD";
+          cognitiveStyleNote = `gunakan bahasa konkret, kalimat pendek dan ramah anak, analogi benda/kejadian sehari-hari yang mudah dibayangkan siswa ${kelas}, serta langsung jelaskan jika ada istilah baru.`;
+          customQueryPattern = `jelaskan untuk anak ${kelas} ${mapel} [INTI_TOPIK]`;
+          customQueryGoal = "menghasilkan penjelasan AI Overview & bilah Ask anything berbahasa konkret, analogi sederhana, dan kalimat pendek untuk anak SD";
+        } else if (/\b(smp|mts)\b/i.test(kelasLower)) {
+          jenjangLevel = "SMP";
+          cognitiveStyleNote = `gunakan kalimat jelas dan runtut dengan konsep sebab-akibat, dampak kontekstual, dan istilah dasar ${mapel} yang sesuai pemahaman siswa ${kelas} (hindari kalimat akademik berbelit-belit).`;
+          customQueryPattern = `materi ${mapel} ${kelas} [INTI_TOPIK]`;
+          customQueryGoal = "memunculkan penjelasan AI Overview & bilah Ask anything yang memasukkan konsep sebab-akibat, dampak nyata, dan istilah dasar sesuai siswa SMP";
+        } else if (/\b(sma|ma|smk|slta)\b/i.test(kelasLower)) {
+          jenjangLevel = "SMA";
+          cognitiveStyleNote = `gunakan bahasa analitis yang tetap lugas dan mudah dicerna siswa ${kelas}, memadukan konsep ilmiah, data/perbandingan logis, dan penalaran kritis sesuai ${mapel}.`;
+          customQueryPattern = `analisis [INTI_TOPIK] untuk ${mapel} ${kelas}`;
+          customQueryGoal = "memunculkan penjelasan AI Overview & bilah Ask anything dengan data kuantitatif, perbandingan konsep/dampak, dan istilah ilmiah sesuai siswa SMA";
+        }
+
+        const cognitiveLines = [
+          `PENYESUAIAN BAHASA, KALIMAT & TINGKAT KOGNITIF SISWA (${mapel} — ${kelas}):`,
+          `- WAJIB sesuaikan tingkat kerumitan kalimat pada narasi soal/pertanyaan, seluruh pilihan jawaban (A, B, C, D/E), maupun teks pembahasan agar mudah dipahami oleh siswa ${kelas} pada mata pelajaran ${mapel}: ${cognitiveStyleNote}`,
+          `- Jangan memakai istilah asing, jargon ilmiah tingkat lanjut, atau susunan kalimat ambigu yang melampaui level ${kelas} tanpa disertai konteks/penjelasan singkat yang ramah siswa.`
+        ];
+
         const introCountPhrase =
           batchInfo.mode === "batch"
             ? `untuk paket total ${jumlahSoal} soal (${rentangRingkas}), yang pada SESI INI dikerjakan bertahap pada GELOMBANG ${batchInfo.step} dari ${batchInfo.totalSteps} (KHUSUS Nomor ${batchInfo.start} hingga ${batchInfo.end})`
@@ -2628,6 +2783,8 @@
           "",
           ...(batchLines.length > 0 ? [...batchLines, ""] : []),
           ...(filePriorityLines.length > 0 ? [...filePriorityLines, ""] : []),
+          ...cognitiveLines,
+          "",
           ...(mathLines.length > 0 ? [...mathLines, ""] : []),
           modelSpecificBlock,
           "",
@@ -2636,7 +2793,14 @@
           `- Acuan materi & kisi-kisi: ${kisiKisi}`,
           "",
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
-          `- Heading & subjudul: ${headingStandar}.`,
+          `- Heading (tampilkan baris judul ini saja tanpa badge tahun ajaran atau subjudul terpisah): ${(() => {
+            const kelasDenganPrefix = /^kelas\b/i.test(kelas) ? kelas : `Kelas ${kelas}`;
+            return headingStandar
+              .replace(/\[inpMapel\]|\[Mapel\]/gi, mapel)
+              .replace(/Kelas\s*\[inpKelas\]/gi, kelasDenganPrefix)
+              .replace(/\[inpKelas\]|\[Kelas\]/gi, kelas)
+              .replace(/\[inpPeruntukan\]|\[Peruntukan\]/gi, peruntukan);
+          })()}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
           "  * Penulisan label tombol counter & Peta WAJIB ringkas:",
           "    - Tombol penghitung progres soal HANYA menampilkan angka saja TANPA kata 'Terjawab' (misalnya '0/5' atau '0/50', dan berubah menjadi '3/5' saat 3 soal terisi).",
@@ -2667,22 +2831,40 @@
                 "- Pembahasan Wajib Kunci Benar & Setiap Opsi yang Bukan Jawaban Benar:",
                 "  * Pada pembahasan setiap soal (baik saat klik 'CEK' maupun saat klik 'Selesai & Koreksi Semua'), JANGAN hanya membahas opsi yang benar.",
                 "  * Wajib uraikan alasan mengapa jawaban kunci benar, DAN wajib berikan penjelasan satu per satu untuk setiap opsi lain yang BUKAN jawaban benar (misalnya Opsi A, B, C, D/E yang keliru) mengapa opsi tersebut tidak dapat diterima sebagai jawaban soal tersebut.",
-                "  * Jika pada pertanyaan atau opsi jawaban terdapat istilah teknis/ilmiah/asing yang berpotensi tidak dipahami siswa maupun orang tua, sertakan penjelasan singkat makna istilah tersebut dengan bahasa sederhana di dalam pembahasan."
+                `  * Jika pada pertanyaan atau opsi jawaban terdapat istilah teknis/ilmiah/asing yang berpotensi tidak dipahami siswa maupun orang tua, sertakan penjelasan singkat makna istilah tersebut dengan bahasa sederhana sesuai tingkat ${kelas}.`
               ]
             : []),
           ...(googleAiOpsi || googleAiSoal
             ? [
-                "- Tautan Simbol Logo 'G' Google Search Mode AI (Agar Siswa Bisa Tanya ke Google Terlebih Dahulu):",
+                googleForceUdm50
+                  ? "- Tautan Simbol Logo 'G' Google Search Mode AI (Parameter udm=50):"
+                  : "- Tautan Simbol Logo 'G' Google Search AI Overview (Bebas Alert Konfirmasi Keamanan udm=50 — Agar Siswa Bisa Tanya Google Terlebih Dahulu):",
+                ...(googleForceUdm50
+                  ? []
+                  : [
+                      "  * ATURAN URL ANTI-ALERT WAJIB: Gunakan format URL standar https://www.google.com/search?q=ENCODE_CUSTOM_QUERY (DILARANG KERAS menyertakan parameter udm=50 pada href!). Parameter udm=50 dari link eksternal memicu dialog blokir/alert Google 'Continue with this search? Malicious queries could result in unsafe or harmful actions'; sedangkan URL standar ?q=... langsung terbuka normal di tab baru tanpa popup peringatan dan tetap menampilkan Ringkasan AI (AI Overview) beserta bilah 'Ask anything' di Google."
+                    ]),
+                ...(customQueryAudiens
+                  ? [
+                      `  * ATURAN CUSTOM QUERY AI OVERVIEW SESUAI PROFIL AUDIENS (${mapel} — ${kelas}, Jenjang Terdeteksi: ${jenjangLevel}):`,
+                      "    - JANGAN menaruh topik mentah begitu saja ke parameter q=. Agar penjelasan AI Overview Google maupun bilah 'Ask anything' di bawahnya selaras dengan tingkat kognitif siswa, WAJIB sisipkan frasa penjelas target audiens & gaya bahasa secara eksplisit di dalam teks query pencarian q= pada SETIAP tombol G (baik pertanyaan maupun tiap opsi jawaban).",
+                      `    - Pola wajib untuk konfigurasi aktif (${mapel}, ${kelas}): gunakan format "${customQueryPattern}" (sudah di-encode dengan encodeURIComponent) untuk ${customQueryGoal}.`,
+                      "    - Panduan modifikasi kata kunci berdasarkan jenjang (sesuaikan otomatis jika kisi-kisi meng-override jenjang):",
+                      "      1) Jenjang SD (mis. Kelas 3 SD): gunakan pola 'jelaskan untuk anak [Kelas SD] kenapa/apa [inti topik]' (cth: 'jelaskan untuk anak SD Kelas 3 kenapa kantong belanja kain menurunkan emisi gas rumah kaca') -> memicu bahasa konkret, analogi sederhana, dan kalimat pendek.",
+                      "      2) Jenjang SMP (mis. Kelas 8 SMP): gunakan pola 'materi [Mapel] [Kelas SMP] [inti topik]' (cth: 'materi IPA SMP Kelas 8 kantong belanja kain menurunkan emisi gas rumah kaca') -> memicu konsep sebab-akibat, dampak lingkungan/nyata, dan istilah dasar.",
+                      "      3) Jenjang SMA/MA/SMK: gunakan pola 'analisis [inti topik] untuk [Mapel] [Jenjang SMA]' (cth: 'analisis siklus hidup kantong belanja kain dan emisi gas rumah kaca untuk SMA') -> memunculkan data kuantitatif, perbandingan konsep/dampak, dan istilah ilmiah."
+                    ]
+                  : []),
                 ...(googleAiSoal
                   ? [
-                      "  * PADA SETIAP PERTANYAAN: di baris terakhir teks pertanyaan, tepat di sisi paling kanan dekat tepi kanan kotak/halaman, tampilkan ikon logo huruf 'G' Google Search 4 warna (pakai inline SVG kecil 18x18px–20x20px agar ringan & tidak pernah broken image) sebagai elemen tautan <a href=\"https://www.google.com/search?udm=50&q=ENCODE_INTI_PERTANYAAN\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" title=\"Tanya Google Mode AI tentang pertanyaan ini\">.",
-                      "  * Parameter query string q wajib diisi ringkasan inti/kata kunci utama dari pertanyaan nomor tersebut (sudah di-encode dengan encodeURIComponent, bukan kosong) sehingga saat diklik siswa langsung diarahkan ke Google Search Mode AI (udm=50) di tab baru untuk memahami pertanyaan atau istilah di dalamnya."
+                      `  * PADA SETIAP PERTANYAAN: di baris terakhir teks pertanyaan, tepat di sisi paling kanan dekat tepi kanan kotak/halaman, tampilkan ikon logo huruf 'G' Google Search 4 warna (pakai inline SVG kecil 18x18px–20x20px agar ringan & tidak pernah broken image) sebagai elemen tautan <a href="https://www.google.com/search?${googleForceUdm50 ? "udm=50&" : ""}q=ENCODE_CUSTOM_QUERY_PERTANYAAN" target="_blank" rel="nofollow noopener noreferrer" title="Cari penjelasan AI Overview Google untuk ${kelas}">.`,
+                      `  * Parameter query string q wajib berisi custom query yang sudah dimodifikasi dengan profil ${mapel} ${kelas} + inti pertanyaan nomor tersebut (ringkas, bersih tanpa tanda kutip berlebih, sudah di-encode dengan encodeURIComponent, bukan kosong) agar siswa langsung mendapat penjelasan AI Overview sesuai level ${kelas}.`
                     ]
                   : []),
                 ...(googleAiOpsi
                   ? [
-                      "  * PADA SETIAP OPSI JAWABAN (A, B, C, D/E, termasuk pernyataan PGK/B-S): di baris terakhir tiap opsi jawaban, tepat di sisi paling kanan dekat tepi kanan kotak opsi/halaman, tampilkan ikon logo huruf 'G' Google Search 4 warna (inline SVG kecil 18x18px–20x20px) sebagai elemen tautan <a href=\"https://www.google.com/search?udm=50&q=ENCODE_INTI_OPSI\" target=\"_blank\" rel=\"nofollow noopener noreferrer\" title=\"Tanya Google Mode AI tentang opsi ini\">.",
-                      "  * Parameter query string q wajib diisi inti atau istilah kunci dari teks opsi jawaban huruf tersebut (tanpa huruf label 'A.'/'B.', sudah di-encode dengan encodeURIComponent). WAJIB pasang event.stopPropagation() pada klik tautan 'G' agar ketika siswa mengeklik logo Google di dalam kotak opsi, tab Google Search Mode AI terbuka tanpa ikut memilih/mengubah pilihan jawaban siswa."
+                      `  * PADA SETIAP OPSI JAWABAN (A, B, C, D/E, termasuk pernyataan PGK/B-S): di baris terakhir tiap opsi jawaban, tepat di sisi paling kanan dekat tepi kanan kotak opsi/halaman, tampilkan ikon logo huruf 'G' Google Search 4 warna (inline SVG kecil 18x18px–20x20px) sebagai elemen tautan <a href="https://www.google.com/search?${googleForceUdm50 ? "udm=50&" : ""}q=ENCODE_CUSTOM_QUERY_OPSI" target="_blank" rel="nofollow noopener noreferrer" title="Cari penjelasan AI Overview Google tentang opsi ini untuk ${kelas}">.`,
+                      `  * Parameter query string q wajib berisi custom query yang sudah dimodifikasi dengan profil ${mapel} ${kelas} + inti/istilah kunci dari teks opsi jawaban huruf tersebut (tanpa huruf label 'A.'/'B.', ringkas dan bersih tanpa tanda kutip berlebih, sudah di-encode dengan encodeURIComponent). WAJIB pasang event.stopPropagation() pada klik tautan 'G' agar ketika siswa mengeklik logo Google di dalam kotak opsi, tab Google terbuka tanpa ikut memilih/mengubah pilihan jawaban siswa.`
                     ]
                   : []),
                 "  * Tata letak ikon 'G': posisikan rapi di baris terakhir rata kanan (mis. baris/flex sejajar di ujung kanan bawah atau inline-flex dengan margin-left: auto pada baris terakhir), mudah disentuh di HP (min area sentuh ~28-32px tanpa melebar keluar kartu), tetap kontras di semua tema terang/gelap (boleh beri lingkaran putih tipis berbingkai halus di belakang logo G), dan sembunyikan ikon 'G' saat dicetak A4 (@media print { display: none })."
@@ -2783,9 +2965,15 @@
       const FORM_STORAGE_KEY = "pb_form_state_v1";
       const DEFAULT_ATURAN_SIMBOL = "Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) atau tag HTML standar (sup/sub) sebagai alternatif penulisan sintaks/simbol rumus & sains agar selalu terbaca rapi tanpa error rendering di HP maupun saat disalin; hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.";
       const OLD_DEFAULT_ATURAN_SIMBOL = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
+      const DEFAULT_HEADING_STANDAR = "[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061";
+      const OLD_DEFAULT_HEADING_STANDARS = [
+        "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi",
+        "Hanya Judul [inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061"
+      ];
       const DEFAULT_MENU_STANDAR = "Tombol angka progres 0/50 (tampilkan angkanya saja tanpa kata 'Terjawab', mis. 0/5 atau 0/50), tombol toggle Peta (1–50) menyesuaikan rentang nomor soal aktif (mis. Peta (46-50), tanpa kata 'Nomor') dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
       const OLD_DEFAULT_MENU_STANDAR = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
       const OLD_DEFAULT_UKURAN_HEADER = "Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)";
+      const OLD_DEFAULT_FONT_SIZE = "Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px";
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -2834,6 +3022,8 @@
             const strVal = String(val);
             if (el.id === "selUkuranHeader" && strVal === OLD_DEFAULT_UKURAN_HEADER) {
               el.selectedIndex = 0;
+            } else if (el.id === "selFontSize" && strVal === OLD_DEFAULT_FONT_SIZE) {
+              el.selectedIndex = 0;
             } else if (Array.from(el.options).some((opt) => opt.value === strVal)) {
               el.value = strVal;
             }
@@ -2841,6 +3031,8 @@
             const strVal = String(val);
             if (el.id === "inpAturanSimbol" && strVal.trim() === OLD_DEFAULT_ATURAN_SIMBOL) {
               el.value = DEFAULT_ATURAN_SIMBOL;
+            } else if (el.id === "inpHeadingStandar" && OLD_DEFAULT_HEADING_STANDARS.includes(strVal.trim())) {
+              el.value = DEFAULT_HEADING_STANDAR;
             } else if (el.id === "inpMenuStandar" && strVal.trim() === OLD_DEFAULT_MENU_STANDAR) {
               el.value = DEFAULT_MENU_STANDAR;
             } else {
@@ -3092,6 +3284,8 @@
             const bahasSemuaOpsiOn = document.getElementById("chkPembahasanSemuaOpsi").checked;
             const gAiOpsiOn = document.getElementById("chkGoogleAiOpsi").checked;
             const gAiSoalOn = document.getElementById("chkGoogleAiSoal").checked;
+            const gCustomAudiensOn = document.getElementById("chkCustomQueryAudiens").checked;
+            const gForceUdm50 = document.getElementById("chkGoogleForceUdm50").checked;
             ok =
               document.getElementById("inpHeadingStandar").value.trim() !== "" &&
               document.getElementById("inpMenuStandar").value.trim() !== "";
@@ -3099,7 +3293,12 @@
             if (autoHideOn) extras4.push("header auto-hide 1 baris Peta");
             if (cekPerSoalOn) extras4.push("tombol CEK per soal");
             if (bahasSemuaOpsiOn) extras4.push("penjelasan tiap opsi salah");
-            if (gAiOpsiOn || gAiSoalOn) extras4.push("ikon G Google AI Mode");
+            if (gAiOpsiOn || gAiSoalOn) {
+              extras4.push(
+                (gForceUdm50 ? "ikon G (udm=50)" : "ikon G Google Search bebas alert") +
+                  (gCustomAudiensOn ? " + custom query jenjang" : "")
+              );
+            }
             msg = ok
               ? `Blok 4 valid: Standar heading ala Pak @proyek, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
@@ -3269,7 +3468,7 @@
           document.getElementById("chkRujukanContohSoal").checked = true;
           document.getElementById("chkModeMatematika").checked = false;
           document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
-          document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
+          document.getElementById("inpHeadingStandar").value = DEFAULT_HEADING_STANDAR;
           document.getElementById("inpMenuStandar").value = DEFAULT_MENU_STANDAR;
           document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
           document.getElementById("chkHeaderAutoHidePeta").checked = true;
@@ -3277,6 +3476,8 @@
           document.getElementById("chkPembahasanSemuaOpsi").checked = true;
           document.getElementById("chkGoogleAiOpsi").checked = true;
           document.getElementById("chkGoogleAiSoal").checked = true;
+          document.getElementById("chkCustomQueryAudiens").checked = true;
+          document.getElementById("chkGoogleForceUdm50").checked = false;
           document.getElementById("selPaletWarna").selectedIndex = 0;
           document.getElementById("selFontFamily").selectedIndex = 0;
           document.getElementById("selFontSize").selectedIndex = 0;
