@@ -764,7 +764,7 @@
         <button type="button" class="header-nav-btn is-active" data-jump-block="sec-1" title="Peran guru, peruntukan tes, mapel, kelas, tahun ajaran, kurikulum, durasi, Preset Matematika">1. Identitas</button>
         <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
         <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
-        <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
+        <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Tombol CEK per Soal, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
         <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
         <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
       </nav>
@@ -800,8 +800,8 @@
           <h3>Standar Menu &amp; Tampilan Web</h3>
           <ul>
             <li>Badge tahun ajaran, judul <code>... — ala Pak @proyek</code>, &amp; subjudul kisi-kisi.</li>
-            <li>Tombol counter, toggle Peta Nomor (1–50), &amp; tombol hijau aksi utama.</li>
-            <li>Timer di baris atas + kotak <code>TIME LEFT</code> mengambang yang kecil, compact, background transparan, &amp; bisa digeser.</li>
+            <li>Tombol counter, toggle Peta Nomor (1–50), tombol <code>CEK</code> per soal, &amp; tombol hijau <code>Selesai &amp; Koreksi Semua</code>.</li>
+            <li>Timer di baris atas + kotak <code>TIME LEFT</code> mengambang default di tengah paling bawah layar (compact, transparan, &amp; bisa digeser).</li>
           </ul>
         </div>
         <div>
@@ -1073,6 +1073,14 @@
               <span>Izinkan penyertaan gambar ilustrasi menggunakan format URL <code>IMG HREF</code> yang mendukung hotlinking di GitHub Pages.</span>
             </div>
           </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="subSvgSimbol" checked />
+            <div class="option-text-wrap">
+              <strong>Boleh Gambar Inline <code>SVG</code> &amp; Simbol Unicode / HTML / ASCII <span class="suboption-tag">Irisan 1A, 1B &amp; 1C</span></strong>
+              <span>Izinkan penyertaan ilustrasi/diagram mandiri langsung via inline <code>SVG</code> responsif serta penulisan simbol atau bagan sederhana memakai <strong>Unicode</strong> (° ∠ √ π × ÷ ≈ ≠ ≤ ≥), tag <strong>HTML</strong> (<code>&lt;sup&gt;</code>/<code>&lt;sub&gt;</code>/pecahan), atau diagram <strong>ASCII</strong> tanpa bergantung pada URL gambar luar.</span>
+            </div>
+          </label>
         </div>
       </div>
 
@@ -1198,7 +1206,17 @@
 
       <div class="field-group">
         <label for="inpTimerStandar">Spesifikasi Timer &amp; Kotak TIME LEFT</label>
-        <input type="text" id="inpTimerStandar" value="Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser — dipastikan ukuran timernya kecil saja, background transparan, dan compact agar tidak menutupi teks soal" />
+        <input type="text" id="inpTimerStandar" value="Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer" />
+      </div>
+
+      <div class="vertical-options" style="margin-top: 12px;">
+        <label class="option-row-card sub-card">
+          <input type="checkbox" class="sub-option-cb" id="chkTombolCekPerSoal" checked />
+          <div class="option-text-wrap">
+            <strong>Sediakan Tombol <code>CEK</code> di Akhir Setiap Soal (Koreksi &amp; Pembahasan Langsung per Nomor) <span class="suboption-tag">Ramah Anak Cepat Bosan</span></strong>
+            <span>Selain tombol <strong>Selesai &amp; Koreksi Semua</strong> untuk siswa yang mengerjakan tuntas sampai akhir, sediakan tombol mini <code>CEK</code> di bagian bawah setiap kartu soal. Anak yang ingin tahu hasil cepat dapat langsung melihat benar/salah, kunci jawaban, dan pembahasan soal nomor itu saja tanpa menghentikan timer atau mengoreksi soal lain.</span>
+          </div>
+        </label>
       </div>
 
       <div class="card-footer-bar">
@@ -1290,8 +1308,8 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="chkRespTouch" checked />
             <div class="option-text-wrap">
-              <strong>Responsif HP &amp; Touch Target Aman Jari <span class="suboption-tag">Mobile-First</span></strong>
-              <span>Seluruh kotak opsi jawaban dapat diklik dengan tinggi sentuh minimal 48px, tanpa scroll horizontal (<code>overflow-x: auto</code> pada tabel), dan soal Menjodohkan otomatis menyesuaikan tata letak di layar HP sempit.</span>
+              <strong>Responsif HP, Full-Width hingga Tepi Kanan &amp; Touch Target Aman Jari <span class="suboption-tag">Mobile-First</span></strong>
+              <span>Pada layar HP, kartu header &amp; kotak soal melebar penuh hingga tepi kanan tanpa menyisakan ruang kosong di sisi kanan. Seluruh kotak opsi jawaban dapat diklik dengan tinggi sentuh minimal 48px, bebas scroll horizontal (<code>overflow-x: auto</code> pada tabel), dan soal Menjodohkan otomatis menyesuaikan di layar HP sempit.</span>
             </div>
           </label>
 
@@ -1318,13 +1336,21 @@
               <span>Sertakan dropdown/tombol mini pemilih tema di bar atas kuis HTML agar siswa bebas memilih salah satu dari 10 palet warna (White &amp; Black, Black &amp; White, Dark Green &amp; White, Dark Navy Glow Futuristic, Warm Paper, Sepia, Sky Blue, Sage Mint, Lavender, Charcoal Amber) dan tersimpan otomatis di <code>localStorage</code>.</span>
             </div>
           </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkChartDataLabels" checked />
+            <div class="option-text-wrap">
+              <strong>Wajib Label Angka Eksak pada Grafik &amp; Diagram (Anti-Mengira-ira) <span class="suboption-tag">Grafik Jelas</span></strong>
+              <span>Mewajibkan setiap grafik garis, batang, area, atau lingkaran (Chart.js maupun inline SVG) menampilkan angka nilai eksak langsung di atas tiap titik/batang secara permanen (tanpa perlu hover), mengatur skala sumbu Y yang presisi, serta menjaga kontras warna teks/sumbu grafik terhadap latar tema.</span>
+            </div>
+          </label>
         </div>
       </div>
 
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpLayoutAkses">Catatan Tambahan Tata Letak &amp; Cetak A4</label>
-          <input type="text" id="inpLayoutAkses" value="Susun nomor soal dan opsi jawaban secara vertikal ke bawah, lebar kontainer responsif (96% di HP, max 820px di desktop), kontras warna tinggi, dan siap cetak A4 (@media print)" />
+          <input type="text" id="inpLayoutAkses" value="Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)" />
         </div>
         <div class="field-group">
           <label for="inpFormatOutput">Arsitektur &amp; Format File Keluaran</label>
@@ -1487,7 +1513,8 @@
           subPembahasanLogis: true,
           subLabelHots: false,
           subStimulusData: false,
-          subUrlGambar: false
+          subUrlGambar: false,
+          subSvgSimbol: true
         },
         literasi_sedikit: {
           subWacanaUnik: true,
@@ -1495,7 +1522,8 @@
           subPembahasanLogis: true,
           subLabelHots: false,
           subStimulusData: false,
-          subUrlGambar: true
+          subUrlGambar: true,
+          subSvgSimbol: true
         },
         analitis_hots: {
           subWacanaUnik: true,
@@ -1503,7 +1531,8 @@
           subPembahasanLogis: true,
           subLabelHots: true,
           subStimulusData: true,
-          subUrlGambar: false
+          subUrlGambar: false,
+          subSvgSimbol: true
         }
       };
 
@@ -1515,7 +1544,8 @@
           subPembahasanLogis: false,
           subLabelHots: false,
           subStimulusData: false,
-          subUrlGambar: false
+          subUrlGambar: false,
+          subSvgSimbol: false
         };
         keys.forEach((key) => {
           const preset = SUB_OPTION_PRESETS[key];
@@ -1643,6 +1673,7 @@
         const headingStandar = document.getElementById("inpHeadingStandar").value.trim();
         const menuStandar = document.getElementById("inpMenuStandar").value.trim();
         const timerStandar = document.getElementById("inpTimerStandar").value.trim();
+        const tombolCekPerSoal = document.getElementById("chkTombolCekPerSoal").checked;
         const layoutAkses = document.getElementById("inpLayoutAkses").value.trim();
         const formatOutput = document.getElementById("inpFormatOutput").value;
         const aturanSimbol = document.getElementById("inpAturanSimbol").value.trim();
@@ -1663,6 +1694,7 @@
         const fokusTenang = document.getElementById("chkFokusTenang").checked;
         const fontControl = document.getElementById("chkFontControl").checked;
         const studentThemeSwitcher = document.getElementById("chkStudentThemeSwitcher").checked;
+        const chartDataLabels = document.getElementById("chkChartDataLabels").checked;
 
         const selectedMain = getSelectedMainModels();
         const rentangRingkas =
@@ -1703,6 +1735,9 @@
         }
         if (document.getElementById("subUrlGambar").checked) {
           subOptionLines.push("- Jika menyertakan gambar pada soal, gunakan format URL IMG HREF agar kompatibel untuk diunggah dan di-hosting di GitHub Pages.");
+        }
+        if (document.getElementById("subSvgSimbol").checked) {
+          subOptionLines.push("- Boleh menggunakan gambar/diagram mandiri inline SVG (responsif, ber-viewBox jelas, dan kontras dengan tema) serta simbol Unicode (° ∠ √ π × ÷ ≈ ≠ ≤ ≥), tag HTML (sup/sub/pecahan), maupun bagan/skema teks ASCII (dalam pre/monospace rapi) bila diperlukan oleh soal atau pembahasan.");
         }
 
         const modelSpecificBlock = [
@@ -1776,7 +1811,9 @@
         const designLines = [
           "DESAIN VISUAL, PALET WARNA, TIPOGRAFI, HEADER & FOKUS SISWA:",
           `- Coloring palette default: ${paletWarna}.`,
-          "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
+          tombolCekPerSoal
+            ? "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) tampil hanya pada nomor yang sudah diklik tombol 'CEK' per soal atau setelah klik 'Selesai & Koreksi Semua'."
+            : "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
           `- Jenis font: ${fontFamily}.`,
           `- Ukuran font & hierarki: ${fontSize}.`,
           `- Ukuran header: ${ukuranHeader}.`,
@@ -1798,13 +1835,22 @@
           );
         }
         if (respTouch) {
-          designLines.push("- Responsiveness HP & touch target: seluruh area kartu opsi dapat diklik dengan tinggi sentuh minimal 48px, bebas scroll horizontal (tabel dibungkus overflow-x: auto, gambar max-width: 100%), dan soal menjodohkan otomatis menyesuaikan di layar HP sempit.");
+          designLines.push("- Responsiveness HP & touch target (Full-Width Mobile): pada layar HP (<= 640px), kontainer utama, kartu header, dan kotak soal wajib memenuhi lebar layar penuh hingga tepi kanan (width: 100% dengan padding tipis simetris kiri-kanan, DILARANG memberi margin-right atau padding-right berlebih yang menyisakan ruang kosong di sisi kanan); seluruh area kartu opsi dapat diklik dengan tinggi sentuh minimal 48px, bebas scroll horizontal (tabel dibungkus overflow-x: auto, gambar max-width: 100%), dan soal menjodohkan otomatis menyesuaikan di layar HP sempit.");
         }
         if (fokusTenang) {
           designLines.push("- Desain tenang minim distraksi: hindari animasi/badge mencolok saat mengerjakan; tandai pilihan siswa dengan sorotan lembut sesuai warna tersier tema aktif agar anak tetap tenang dan fokus.");
         }
         if (fontControl) {
           designLines.push("- Kontrol kenyamanan mata siswa: sertakan tombol kecil A- / A / A+ di bar atas agar siswa dapat memperbesar atau memperkecil ukuran teks soal secara langsung.");
+        }
+        if (chartDataLabels) {
+          designLines.push(
+            "- KEJELASAN GRAFIK & DIAGRAM DATA (WAJIB LABEL ANGKA EKSAK — ANTI-MENGIRA-IRA):",
+            "  * DILARANG membuat grafik garis, batang, area, atau lingkaran yang memaksa siswa mengira-ira nilai di antara garis skala sumbu Y atau harus mengarahkan kursor (hover tooltip) untuk tahu angkanya.",
+            "  * Setiap titik data, puncak batang, atau irisan diagram WAJIB menampilkan label angka eksak langsung di atas/sampingnya secara permanen (terbaca di HP dan saat dicetak A4). Jika memakai Chart.js, wajib tambahkan plugin custom afterDatasetsDraw pada konfigurasi chart (atau chartjs-plugin-datalabels) untuk menggambar nilai tiap data secara permanen + beri layout.padding.top cukup agar angka puncak tidak terpotong; jika memakai inline SVG, tulis langsung elemen <text> berisi angka eksak pada setiap titik/batang.",
+            "  * Atur skala sumbu Y (ticks / stepSize) agar selaras dengan angka soal sehingga jarak grid mudah dibaca; bila nilai antar-tahun/kategori bukan kelipatan grid atau cukup banyak, sertakan pula ringkasan tabel data kecil di bawah grafik.",
+            "  * Kontras Grafik Multi-Tema: pastikan wadah grafik/kanvas memiliki background solid yang jelas serta warna teks sumbu X/Y, legenda, label angka, dan garis grid selalu kontras terhadap latar (tidak boleh teks hitam/gelap di atas latar hitam saat mode gelap aktif)."
+          );
         }
 
         const mathLines = [];
@@ -1842,6 +1888,14 @@
           `- Heading & subjudul: ${headingStandar}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
           `- Timer (${durasi} menit): ${timerStandar}.`,
+          ...(tombolCekPerSoal
+            ? [
+                "- Tombol CEK di Akhir Tiap Soal (Mode Ganda: Per-Nomor & Akhir Paket):",
+                "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai.",
+                "  * Saat tombol 'CEK' pada Soal Nomor X diklik: jika nomor X belum dijawab, tampilkan pesan singkat agar memilih/mengisi jawaban terlebih dahulu (jangan langsung membocorkan kunci). Jika sudah dijawab, langsung koreksi Soal Nomor X itu saja (tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkapnya tepat di bawah soal nomor X), perbarui warna status nomor X di Peta Nomor dan hitungan skor berjalan, tanpa mengoreksi soal lain dan tanpa menghentikan timer.",
+                "  * Tetap pertahankan tombol global 'Selesai & Koreksi Semua' di bar atas agar siswa yang sabar menyelesaikan seluruh paket tetap bisa melihat rekap nilai total dan seluruh pembahasan sekaligus di akhir."
+              ]
+            : []),
           "",
           ...designLines,
           "",
@@ -2002,6 +2056,7 @@
         document.getElementById("subLabelHots").checked = true;
         document.getElementById("subStimulusData").checked = true;
         document.getElementById("subUrlGambar").checked = false;
+        document.getElementById("subSvgSimbol").checked = true;
 
         document.getElementById("chkOverrideKisiKisi").checked = true;
         document.getElementById("chkStrictWordingIndikator").checked = true;
@@ -2081,11 +2136,12 @@
               ? `Blok 3 valid: Bentuk soal dan acuan kisi-kisi siap${modeNotes.length ? ` (${modeNotes.join(" • ")})` : ""}.`
               : "Blok 3 belum lengkap: Lengkapi bentuk soal dan ringkasan kisi-kisi.";
           } else if (blockNum === 4) {
+            const cekPerSoalOn = document.getElementById("chkTombolCekPerSoal").checked;
             ok =
               document.getElementById("inpHeadingStandar").value.trim() !== "" &&
               document.getElementById("inpMenuStandar").value.trim() !== "";
             msg = ok
-              ? "Blok 4 valid: Standar heading ala Pak @proyek, peta nomor, dan timer sudah diatur."
+              ? `Blok 4 valid: Standar heading ala Pak @proyek, peta nomor, timer${cekPerSoalOn ? ", dan tombol CEK per soal" : ""} sudah diatur.`
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
           } else if (blockNum === 5) {
             ok =
@@ -2233,7 +2289,8 @@
         document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
         document.getElementById("inpHeadingStandar").value = "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi";
         document.getElementById("inpMenuStandar").value = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang, dan tombol hijau Selesai & Koreksi Semua";
-        document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di sisi kanan yang bisa digeser — dipastikan ukuran timernya kecil saja, background transparan, dan compact agar tidak menutupi teks soal";
+        document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
+        document.getElementById("chkTombolCekPerSoal").checked = true;
         document.getElementById("selPaletWarna").selectedIndex = 0;
         document.getElementById("selFontFamily").selectedIndex = 0;
         document.getElementById("selFontSize").selectedIndex = 0;
@@ -2243,7 +2300,8 @@
         document.getElementById("chkFokusTenang").checked = true;
         document.getElementById("chkFontControl").checked = true;
         document.getElementById("chkStudentThemeSwitcher").checked = true;
-        document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah, lebar kontainer responsif (96% di HP, max 820px di desktop), kontras warna tinggi, dan siap cetak A4 (@media print)";
+        document.getElementById("chkChartDataLabels").checked = true;
+        document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
         document.getElementById("inpFormatOutput").selectedIndex = 0;
         document.getElementById("inpAturanSimbol").value = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
         document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";

@@ -363,7 +363,7 @@
       <ul>
         <li><strong>Checkbox Opsi Utama (1, 2, atau 3 sekaligus):</strong> <code>#chkModelA</code> (1A Literasi Panjang 3–8 paragraf), <code>#chkModelB</code> (1B Literasi Singkat 1–2 paragraf), <code>#chkModelC</code> (1C Analitis HOTS C3–C5).</li>
         <li><strong>Rentang / Target Nomor Soal per Opsi:</strong> Input <code>inpRangeAStart/End</code>, <code>inpRangeBStart/End</code>, dan <code>inpRangeCStart/End</code>. Fungsi <code>syncMainModelRangeUI()</code> otomatis mengaktifkan/menonaktifkan input rentang sesuai status centang, dan tombol <code>#btnAutoSplitRange</code> memanggil <code>autoSplitSelectedRanges()</code> untuk membagi rata total <code>#inpJumlahSoal</code> ke opsi yang dicentang.</li>
-        <li><strong>Sub-Opsi Fitur &amp; Irisan:</strong> 6 checkbox (<code>subWacanaUnik</code>, <code>subVariasiKunci</code>, <code>subPembahasanLogis</code>, <code>subLabelHots</code>, <code>subStimulusData</code>, <code>subUrlGambar</code>). Peta preset <code>SUB_OPTION_PRESETS</code> dipakai oleh <code>enableSignatureSubOptions()</code> (saat opsi baru dicentang) dan <code>applySubOptionPresetForSelected()</code> (tombol <code>#btnApplyDefaultSub</code>).</li>
+        <li><strong>Sub-Opsi Fitur &amp; Irisan:</strong> 7 checkbox (<code>subWacanaUnik</code>, <code>subVariasiKunci</code>, <code>subPembahasanLogis</code>, <code>subLabelHots</code>, <code>subStimulusData</code>, <code>subUrlGambar</code>, <code>subSvgSimbol</code> untuk izin gambar inline SVG serta simbol Unicode/HTML/ASCII). Peta preset <code>SUB_OPTION_PRESETS</code> dipakai oleh <code>enableSignatureSubOptions()</code> (saat opsi baru dicentang) dan <code>applySubOptionPresetForSelected()</code> (tombol <code>#btnApplyDefaultSub</code>).</li>
         <li><strong>Mode Generate Bertahap / Gelombang (Anti-Halusinasi 51–100+ Soal):</strong> Menggunakan <code>#selBatchMode</code>, <code>#inpBatchSize</code>, <code>#selBatchStep</code>, serta preset cepat (<code>50 Sekali Jadi</code>, <code>100 • 2 Gelombang 50+50</code>, <code>100 • 3 Gelombang 35+35+30</code>, <code>100 • 4 Gelombang 25/batch</code>). Fungsi <code>getBatchWaves()</code> dan <code>syncBatchOptionsUI()</code> menghitung gelombang otomatis. Gelombang 1 menghasilkan 1 file HTML lengkap beserta kerangka array <code>QUESTIONS_DATA</code> berisi nomor awal saja; Gelombang 2+ menggabungkan nomor selanjutnya ke file HTML Gelombang sebelumnya sehingga <code>TIME LEFT</code> dan <code>Peta Nomor (1–100)</code> tetap terpadu tanpa paginasi.</li>
       </ul>
 
@@ -383,8 +383,9 @@
 
       <h3 class="sub-title"><span class="pill">Blok 4</span> Standar Heading, Menu &amp; Timer Output (<code>#sec-4</code>)</h3>
       <ul>
-        <li>Mempertahankan pola branding <code>... — ala Pak @proyek</code>, tombol status <code>Terjawab</code>, toggle <code>Peta Nomor</code>, dan tombol koreksi.</li>
-        <li><code>#inpTimerStandar</code> menekankan bahwa kotak <code>TIME LEFT</code> mengambang di sisi kanan harus berukuran <strong>kecil, background transparan, dan compact</strong> agar tidak menutupi teks wacana maupun soal di layar HP/desktop.</li>
+        <li>Mempertahankan pola branding <code>... — ala Pak @proyek</code>, tombol status <code>Terjawab</code>, toggle <code>Peta Nomor</code>, dan tombol koreksi global <code>Selesai &amp; Koreksi Semua</code>.</li>
+        <li><code>#inpTimerStandar</code> menetapkan posisi default kotak <code>TIME LEFT</code> mengambang di <strong>tengah paling bawah layar (bottom-center)</strong>, berukuran kecil/horizontal compact, semi-transparan, tetap bisa digeser, dengan <code>padding-bottom</code> memadai dan tanpa menyisakan ruang kosong di sisi kanan layar HP/desktop.</li>
+        <li><code>#chkTombolCekPerSoal</code> (aktif default): menambahkan spesifikasi tombol mini <code>CEK</code> di akhir setiap kartu soal untuk anak yang ingin langsung mengecek kebenaran jawaban serta membaca pembahasan per nomor tanpa harus menunggu tombol <code>Selesai &amp; Koreksi Semua</code>.</li>
       </ul>
 
       <h3 class="sub-title"><span class="pill">Blok 5</span> Kustomisasi Desain Fokus Siswa, Gambar Hotlink &amp; Arsitektur File (<code>#sec-5</code>)</h3>
@@ -396,7 +397,7 @@
             <li><code>#selFontSize</code>: Hierarki nyaman standar (wacana 17px, line-height 1.7, max-width <code>75ch–800px</code>).</li>
             <li><code>#selUkuranHeader</code>: Default <em>Ramping &amp; Compact</em> (64–90px, tidak sticky penuh agar 85%+ layar langsung menampilkan soal).</li>
             <li><code>#selModeFokus</code>: Pilihan daftar vertikal, toggle Semua/1 Soal per Layar, atau Step-by-Step.</li>
-            <li>3 Checkbox Aksesibilitas (aktif default): <code>#chkRespTouch</code> (touch target min 48px &amp; anti-scroll horizontal), <code>#chkFokusTenang</code> (tanpa animasi/warna mencolok), dan <code>#chkFontControl</code> (tombol <code>A- / A / A+</code> untuk siswa).</li>
+            <li>4 Checkbox Aksesibilitas &amp; Kejelasan Grafik (aktif default): <code>#chkRespTouch</code> (full-width hingga tepi kanan di layar HP tanpa celah kosong kanan, touch target min 48px &amp; anti-scroll horizontal), <code>#chkFokusTenang</code> (tanpa animasi/warna mencolok), <code>#chkFontControl</code> (tombol <code>A- / A / A+</code> untuk siswa), dan <code>#chkChartDataLabels</code> (mewajibkan label angka eksak permanen di atas tiap titik/batang grafik Chart.js/SVG, skala sumbu Y presisi, serta kontras warna sumbu/legenda aman di mode terang maupun gelap).</li>
           </ul>
         </li>
         <li><strong>Arsitektur File (<code>#inpFormatOutput</code>):</strong> Default tetap <strong>1 File Mandiri (HTML + CSS + JS)</strong> siap GitHub Pages. Disediakan pula opsi <em>Portal Multi-Pelajaran (HTML terhubung ke CSS terpusat)</em> jika ke depan dibangun website bank soal berisi banyak mapel.</li>
