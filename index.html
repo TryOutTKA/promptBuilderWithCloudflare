@@ -23,6 +23,8 @@
       --accent-red: #dc2626;
       --radius-card: 12px;
       --radius-btn: 8px;
+      --fs-scale: 1;
+      --fs-nav-scale: 1;
     }
 
     * {
@@ -37,7 +39,7 @@
       margin: 0;
       padding: 0;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 17px;
+      font-size: calc(17px * var(--fs-scale));
       line-height: 1.65;
       color: var(--text-main);
       background-color: var(--bg-page);
@@ -84,7 +86,7 @@
 
     .brand-title-wrap h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: calc(20px * var(--fs-nav-scale));
       line-height: 1.25;
       font-weight: 700;
       color: #ffffff;
@@ -96,7 +98,16 @@
       color: #cbd5e1;
     }
 
-    /* Bar Shortcut Blok 1-6 di Sticky Header */
+    /* Bar Shortcut Blok 1-6 + Kontrol Mata di Sticky Header */
+    .header-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
     .header-block-nav {
       display: flex;
       flex-wrap: wrap;
@@ -111,7 +122,7 @@
       border-radius: 7px;
       padding: 5px 10px;
       font-family: inherit;
-      font-size: 12.8px;
+      font-size: calc(12.8px * var(--fs-nav-scale));
       font-weight: 700;
       line-height: 1.3;
       cursor: pointer;
@@ -147,6 +158,84 @@
       border-color: #6ee7b7;
     }
 
+    .header-a11y-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-subbar);
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 4px 9px;
+    }
+
+    .a11y-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .a11y-label {
+      font-size: calc(12px * var(--fs-nav-scale));
+      font-weight: 700;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .a11y-select {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: calc(12.5px * var(--fs-nav-scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .a11y-select:focus {
+      outline: 2px solid var(--accent-yellow);
+      outline-offset: 1px;
+    }
+
+    .a11y-font-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .a11y-btn {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: calc(12.5px * var(--fs-nav-scale));
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .a11y-btn:hover:not(:disabled) {
+      background-color: #334155;
+      border-color: var(--accent-yellow);
+    }
+
+    .a11y-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .a11y-btn.is-scale-readout {
+      background-color: #0f172a;
+      color: var(--accent-yellow);
+      min-width: 50px;
+      text-align: center;
+    }
+
     /* Kontainer Utama 96% */
     .main-container {
       width: 96%;
@@ -177,7 +266,7 @@
     }
 
     .doc-kicker {
-      font-size: 13px;
+      font-size: calc(13px * var(--fs-scale));
       font-weight: 800;
       letter-spacing: 0.6px;
       color: var(--accent-blue);
@@ -187,14 +276,14 @@
 
     .doc-main-title {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: calc(24px * var(--fs-scale));
       line-height: 1.2;
       font-weight: 800;
       color: #0f172a;
     }
 
     .doc-meta-line {
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       color: #334155;
       font-weight: 600;
     }
@@ -211,7 +300,7 @@
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -226,7 +315,7 @@
       border: 1px solid #fda4af;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -243,12 +332,12 @@
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 14px 16px;
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
     }
 
     .summary-3col h3 {
       margin: 0 0 6px;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--fs-scale));
       color: #0f172a;
     }
 
@@ -287,7 +376,7 @@
       background-color: #0f172a;
       color: #ffffff;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       padding: 4px 12px;
       border-radius: 6px;
     }
@@ -296,13 +385,13 @@
       background-color: #dbeafe;
       color: #1e40af;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--fs-scale));
       padding: 4px 11px;
       border-radius: 999px;
     }
 
     .pill-topic {
-      font-size: 14px;
+      font-size: calc(14px * var(--fs-scale));
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -337,7 +426,7 @@
     }
 
     .field-group label {
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       font-weight: 700;
       color: #0f172a;
     }
@@ -349,7 +438,7 @@
       width: 100%;
       padding: 10px 13px;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--fs-scale));
       line-height: 1.5;
       color: #0f172a;
       background-color: #ffffff;
@@ -404,18 +493,18 @@
 
     .option-text-wrap strong {
       display: block;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--fs-scale));
       color: #0f172a;
     }
 
     .option-text-wrap span {
       display: block;
-      font-size: 14px;
+      font-size: calc(14px * var(--fs-scale));
       color: var(--text-muted);
     }
 
     .block-sub-heading {
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       font-weight: 800;
       color: #0f172a;
       margin: 14px 0 8px;
@@ -447,7 +536,7 @@
       margin-left: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--fs-scale));
       font-weight: 700;
       background: #e2e8f0;
       color: #334155;
@@ -485,7 +574,7 @@
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: calc(14px * var(--fs-scale));
     }
 
     .model-range-row.is-disabled {
@@ -508,7 +597,7 @@
       width: 82px;
       padding: 5px 9px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 700;
       color: #0f172a;
       background: #ffffff;
@@ -541,7 +630,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 999px;
       padding: 5px 13px;
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--fs-scale));
       font-weight: 600;
       cursor: pointer;
     }
@@ -574,7 +663,7 @@
       border: none;
       border-radius: 8px;
       padding: 9px 15px;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -589,7 +678,7 @@
       border: none;
       border-radius: 8px;
       padding: 9px 15px;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -599,7 +688,7 @@
     }
 
     .feedback-inline {
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       font-weight: 600;
       padding: 8px 12px;
       border-radius: 8px;
@@ -631,7 +720,7 @@
       border-radius: 10px;
       padding: 18px;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs-scale));
       line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
@@ -651,7 +740,7 @@
       border: none;
       border-radius: 8px;
       padding: 11px 18px;
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -666,7 +755,7 @@
       border: 1.5px solid #64748b;
       border-radius: 8px;
       padding: 11px 18px;
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
     }
@@ -681,7 +770,7 @@
       border: none;
       border-radius: 8px;
       padding: 11px 18px;
-      font-size: 15px;
+      font-size: calc(15px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
       margin-left: auto;
@@ -689,6 +778,384 @@
 
     .btn-back-top:hover {
       background-color: #1e293b;
+    }
+
+    /* =========================================================
+       TEMA AKSESIBILITAS MATA UNTUK PROMPT BUILDER
+       1) warm-hc  : Hampir High Contrast (Kertas Hangat Nyaman)
+       2) hc-light : High Contrast Terang (Putih-Hitam Tegas)
+       3) hc-dark  : High Contrast Gelap (Hitam-Putih-Kuning)
+       ========================================================= */
+    body[data-builder-theme="warm-hc"] {
+      --bg-page: #f3ede0;
+      --bg-card: #fffdf7;
+      --bg-topbar: #0b1220;
+      --bg-subbar: #162238;
+      --bg-callout: #fef9e7;
+      --border-callout: #92400e;
+      --border-card: #475569;
+      --text-main: #090d16;
+      --text-muted: #1e293b;
+      --accent-blue: #1e3a8a;
+    }
+
+    body[data-builder-theme="warm-hc"] .card-box,
+    body[data-builder-theme="warm-hc"] .section-card,
+    body[data-builder-theme="warm-hc"] .option-row-card,
+    body[data-builder-theme="warm-hc"] .suboptions-panel,
+    body[data-builder-theme="warm-hc"] .model-range-row {
+      border-width: 2px;
+      border-color: #475569;
+    }
+
+    body[data-builder-theme="warm-hc"] .summary-3col,
+    body[data-builder-theme="warm-hc"] .suboptions-panel {
+      background: #f8f2e4;
+    }
+
+    body[data-builder-theme="warm-hc"] .model-range-row {
+      background: #efe7d6;
+    }
+
+    body[data-builder-theme="warm-hc"] .field-group input[type="text"],
+    body[data-builder-theme="warm-hc"] .field-group input[type="number"],
+    body[data-builder-theme="warm-hc"] .field-group select,
+    body[data-builder-theme="warm-hc"] .field-group textarea,
+    body[data-builder-theme="warm-hc"] .model-range-inputs input[type="number"] {
+      background-color: #ffffff;
+      color: #090d16;
+      border: 2px solid #334155;
+      font-weight: 600;
+    }
+
+    body[data-builder-theme="warm-hc"] .doc-main-title,
+    body[data-builder-theme="warm-hc"] .doc-meta-line,
+    body[data-builder-theme="warm-hc"] .field-group label,
+    body[data-builder-theme="warm-hc"] .option-text-wrap strong,
+    body[data-builder-theme="warm-hc"] .block-sub-heading,
+    body[data-builder-theme="warm-hc"] .callout-box,
+    body[data-builder-theme="warm-hc"] .summary-3col h3 {
+      color: #090d16;
+    }
+
+    body[data-builder-theme="warm-hc"] .option-text-wrap span,
+    body[data-builder-theme="warm-hc"] .pill-topic {
+      color: #1e293b;
+    }
+
+    body[data-builder-theme="warm-hc"] .chip-btn {
+      background: #e7decb;
+      color: #090d16;
+      border: 1.5px solid #475569;
+    }
+
+    body[data-builder-theme="warm-hc"] .suboption-tag {
+      background: #e2d8c3;
+      color: #090d16;
+      border: 1px solid #64748b;
+    }
+
+    /* High Contrast Terang (Putih Bersih - Hitam Pekat) */
+    body[data-builder-theme="hc-light"] {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-topbar: #000000;
+      --bg-subbar: #111111;
+      --bg-callout: #fffbeb;
+      --border-callout: #000000;
+      --border-card: #000000;
+      --text-main: #000000;
+      --text-muted: #000000;
+      --accent-blue: #000000;
+      --accent-green: #005a32;
+      --accent-green-hover: #004224;
+    }
+
+    body[data-builder-theme="hc-light"] .sticky-header {
+      border-bottom: 3px solid #facc15;
+    }
+
+    body[data-builder-theme="hc-light"] .card-box,
+    body[data-builder-theme="hc-light"] .section-card,
+    body[data-builder-theme="hc-light"] .option-row-card,
+    body[data-builder-theme="hc-light"] .summary-3col,
+    body[data-builder-theme="hc-light"] .suboptions-panel,
+    body[data-builder-theme="hc-light"] .model-range-row,
+    body[data-builder-theme="hc-light"] .callout-box {
+      border: 2px solid #000000;
+      box-shadow: none;
+    }
+
+    body[data-builder-theme="hc-light"] .callout-box {
+      border-left-width: 6px;
+    }
+
+    body[data-builder-theme="hc-light"] .summary-3col,
+    body[data-builder-theme="hc-light"] .suboptions-panel,
+    body[data-builder-theme="hc-light"] .model-range-row {
+      background: #f5f5f5;
+    }
+
+    body[data-builder-theme="hc-light"] .doc-top-meta,
+    body[data-builder-theme="hc-light"] .card-footer-bar {
+      border-color: #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .doc-kicker,
+    body[data-builder-theme="hc-light"] .doc-main-title,
+    body[data-builder-theme="hc-light"] .doc-meta-line,
+    body[data-builder-theme="hc-light"] .summary-3col h3,
+    body[data-builder-theme="hc-light"] .pill-topic,
+    body[data-builder-theme="hc-light"] .callout-box,
+    body[data-builder-theme="hc-light"] .field-group label,
+    body[data-builder-theme="hc-light"] .option-text-wrap strong,
+    body[data-builder-theme="hc-light"] .option-text-wrap span,
+    body[data-builder-theme="hc-light"] .block-sub-heading,
+    body[data-builder-theme="hc-light"] .model-range-label {
+      color: #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .field-group input[type="text"],
+    body[data-builder-theme="hc-light"] .field-group input[type="number"],
+    body[data-builder-theme="hc-light"] .field-group select,
+    body[data-builder-theme="hc-light"] .field-group textarea,
+    body[data-builder-theme="hc-light"] .model-range-inputs input[type="number"] {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      font-weight: 600;
+    }
+
+    body[data-builder-theme="hc-light"] .field-group input:focus,
+    body[data-builder-theme="hc-light"] .field-group select:focus,
+    body[data-builder-theme="hc-light"] .field-group textarea:focus {
+      border-color: #000000;
+      box-shadow: 0 0 0 4px #facc15;
+    }
+
+    body[data-builder-theme="hc-light"] .pill-num {
+      background: #000000;
+      color: #facc15;
+      border: 2px solid #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .pill-type,
+    body[data-builder-theme="hc-light"] .suboption-tag,
+    body[data-builder-theme="hc-light"] .chip-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    body[data-builder-theme="hc-light"] #btnPresetMatematikaFull {
+      background: #fef08a !important;
+      color: #000000 !important;
+      border: 2px solid #000000 !important;
+    }
+
+    body[data-builder-theme="hc-light"] .btn-cek-soal {
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .btn-prompt-shortcut,
+    body[data-builder-theme="hc-light"] .btn-copy-primary {
+      background: #005a32;
+      color: #ffffff;
+      border: 2px solid #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .btn-secondary-outline,
+    body[data-builder-theme="hc-light"] .btn-reset-soft {
+      border: 2px solid #000000;
+    }
+
+    body[data-builder-theme="hc-light"] .option-row-card input,
+    body[data-builder-theme="hc-light"] .main-option-toggle input[type="checkbox"] {
+      transform: scale(1.35);
+      accent-color: #000000;
+    }
+
+    /* High Contrast Gelap (Hitam Pekat - Putih - Kuning Emas) */
+    body[data-builder-theme="hc-dark"] {
+      --bg-page: #000000;
+      --bg-card: #0c0c0c;
+      --bg-topbar: #000000;
+      --bg-subbar: #121212;
+      --bg-callout: #161616;
+      --border-callout: #facc15;
+      --border-card: #ffffff;
+      --text-main: #ffffff;
+      --text-muted: #f3f4f6;
+      --accent-blue: #fde047;
+      --accent-green: #15803d;
+      --accent-green-hover: #166534;
+    }
+
+    body[data-builder-theme="hc-dark"] .sticky-header {
+      border-bottom: 3px solid #facc15;
+    }
+
+    body[data-builder-theme="hc-dark"] .card-box,
+    body[data-builder-theme="hc-dark"] .section-card {
+      background-color: #0c0c0c;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+    }
+
+    body[data-builder-theme="hc-dark"] .summary-3col,
+    body[data-builder-theme="hc-dark"] .suboptions-panel,
+    body[data-builder-theme="hc-dark"] .model-range-row,
+    body[data-builder-theme="hc-dark"] .option-row-card {
+      background-color: #141414;
+      border: 2px solid #d1d5db;
+    }
+
+    body[data-builder-theme="hc-dark"] .option-row-card:hover {
+      background-color: #1f1f1f;
+      border-color: #facc15;
+    }
+
+    body[data-builder-theme="hc-dark"] .callout-box {
+      background-color: #17150a;
+      border: 1.5px solid #facc15;
+      border-left: 6px solid #facc15;
+      color: #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .doc-top-meta,
+    body[data-builder-theme="hc-dark"] .card-footer-bar {
+      border-color: #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .doc-kicker,
+    body[data-builder-theme="hc-dark"] .summary-3col h3,
+    body[data-builder-theme="hc-dark"] .field-group label,
+    body[data-builder-theme="hc-dark"] .block-sub-heading,
+    body[data-builder-theme="hc-dark"] .model-range-label {
+      color: #fde047;
+    }
+
+    body[data-builder-theme="hc-dark"] .doc-main-title,
+    body[data-builder-theme="hc-dark"] .doc-meta-line,
+    body[data-builder-theme="hc-dark"] .pill-topic,
+    body[data-builder-theme="hc-dark"] .option-text-wrap strong,
+    body[data-builder-theme="hc-dark"] .option-text-wrap span {
+      color: #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] code {
+      background: #27272a;
+      color: #fde047;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    body[data-builder-theme="hc-dark"] .field-group input[type="text"],
+    body[data-builder-theme="hc-dark"] .field-group input[type="number"],
+    body[data-builder-theme="hc-dark"] .field-group select,
+    body[data-builder-theme="hc-dark"] .field-group textarea,
+    body[data-builder-theme="hc-dark"] .model-range-inputs input[type="number"] {
+      background-color: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-weight: 600;
+    }
+
+    body[data-builder-theme="hc-dark"] .field-group input:focus,
+    body[data-builder-theme="hc-dark"] .field-group select:focus,
+    body[data-builder-theme="hc-dark"] .field-group textarea:focus,
+    body[data-builder-theme="hc-dark"] .model-range-inputs input[type="number"]:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+    }
+
+    body[data-builder-theme="hc-dark"] .model-range-inputs input[type="number"]:disabled {
+      background-color: #1f2937;
+      color: #9ca3af;
+      border-color: #6b7280;
+    }
+
+    body[data-builder-theme="hc-dark"] .pill-num {
+      background-color: #facc15;
+      color: #000000;
+    }
+
+    body[data-builder-theme="hc-dark"] .pill-type,
+    body[data-builder-theme="hc-dark"] .suboption-tag {
+      background-color: #1f2937;
+      color: #fde047;
+      border: 1.5px solid #facc15;
+    }
+
+    body[data-builder-theme="hc-dark"] .chip-btn {
+      background-color: #18181b;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .chip-btn:hover {
+      background-color: #27272a;
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    body[data-builder-theme="hc-dark"] #btnPresetMatematikaFull {
+      background: #facc15 !important;
+      color: #000000 !important;
+      border: 2px solid #ffffff !important;
+    }
+
+    body[data-builder-theme="hc-dark"] .btn-dark-a4,
+    body[data-builder-theme="hc-dark"] .btn-secondary-outline,
+    body[data-builder-theme="hc-dark"] .btn-back-top {
+      background-color: #18181b;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .btn-reset-soft {
+      background-color: #450a0a;
+      color: #ffffff;
+      border: 2px solid #fca5a5;
+    }
+
+    body[data-builder-theme="hc-dark"] .btn-cek-soal {
+      background-color: #facc15;
+      color: #000000;
+      border: 2px solid #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .btn-prompt-shortcut,
+    body[data-builder-theme="hc-dark"] .btn-copy-primary {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+
+    body[data-builder-theme="hc-dark"] .prompt-output-pre {
+      background-color: #050505;
+      color: #ffffff;
+      border: 2px solid #facc15;
+    }
+
+    body[data-builder-theme="hc-dark"] .feedback-inline.ok {
+      background: #052e16;
+      color: #bbf7d0;
+      border: 2px solid #4ade80;
+    }
+
+    body[data-builder-theme="hc-dark"] .feedback-inline.warn {
+      background: #450a0a;
+      color: #fecaca;
+      border: 2px solid #f87171;
+    }
+
+    body[data-builder-theme="hc-dark"] .option-row-card input,
+    body[data-builder-theme="hc-dark"] .main-option-toggle input[type="checkbox"] {
+      transform: scale(1.35);
+      accent-color: #facc15;
     }
 
     /* Responsif & Cetak A4 */
@@ -760,14 +1227,34 @@
         </div>
       </div>
 
-      <nav class="header-block-nav" aria-label="Shortcut Navigasi Blok">
-        <button type="button" class="header-nav-btn is-active" data-jump-block="sec-1" title="Peran guru, peruntukan tes, mapel, kelas, tahun ajaran, kurikulum, durasi, Preset Matematika">1. Identitas</button>
-        <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
-        <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
-        <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Tombol CEK per Soal, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
-        <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
-        <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
-      </nav>
+      <div class="header-controls-row">
+        <nav class="header-block-nav" aria-label="Shortcut Navigasi Blok">
+          <button type="button" class="header-nav-btn is-active" data-jump-block="sec-1" title="Peran guru, peruntukan tes, mapel, kelas, tahun ajaran, kurikulum, durasi, Preset Matematika">1. Identitas</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-2" title="Total soal, Mode Gelombang/Batch, Opsi Utama 1A/1B/1C, rentang nomor, sub-opsi">2. Model &amp; Batch</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-3" title="Bentuk soal, kisi-kisi, Override otomatis, Wording ketat, Audit 1–N, Mode Matematika">3. Kisi-Kisi</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-4" title="Format heading ala Pak @proyek, menu Terjawab/Peta Nomor, Tombol CEK per Soal, Timer &amp; TIME LEFT">4. Menu &amp; Timer</button>
+          <button type="button" class="header-nav-btn" data-jump-block="sec-5" title="10 Palet Warna, Theme Switcher, Font, Ukuran Header, Simbol, Gambar/SVG, Format HTML">5. Desain &amp; Output</button>
+          <button type="button" class="header-nav-btn is-prompt-btn" data-jump-block="sec-6" title="Preview hasil prompt gabungan, salin ke clipboard, cetak A4">6. Hasil Prompt</button>
+        </nav>
+
+        <div class="header-a11y-bar" aria-label="Pengaturan Tema Kontras dan Ukuran Huruf Builder">
+          <div class="a11y-group">
+            <label class="a11y-label" for="selBuilderTheme">Tema:</label>
+            <select class="a11y-select" id="selBuilderTheme" title="Pilih tema kontras layar untuk kenyamanan mata guru">
+              <option value="standard">Standar</option>
+              <option value="warm-hc">Hampir High Contrast (Kertas Hangat)</option>
+              <option value="hc-light">High Contrast Terang (Putih-Hitam)</option>
+              <option value="hc-dark">High Contrast Gelap (Hitam-Kuning)</option>
+            </select>
+          </div>
+          <div class="a11y-group a11y-font-group" role="group" aria-label="Ukuran Huruf Prompt Builder">
+            <span class="a11y-label">Huruf:</span>
+            <button type="button" class="a11y-btn" id="btnBuilderFontDown" title="Perkecil ukuran huruf tampilan">A-</button>
+            <button type="button" class="a11y-btn is-scale-readout" id="btnBuilderFontReset" title="Kembalikan ukuran huruf normal (100%)">100%</button>
+            <button type="button" class="a11y-btn" id="btnBuilderFontUp" title="Perbesar ukuran huruf tampilan agar lebih jelas">A+</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -2308,6 +2795,92 @@
 
         updatePromptOutput();
       });
+
+      // Pengaturan Tema Kontras & Pembesar Huruf untuk Kenyamanan Mata Guru
+      const BUILDER_FONT_STEPS = [0.9, 1, 1.15, 1.3, 1.45, 1.6];
+      const BUILDER_THEMES = ["standard", "warm-hc", "hc-light", "hc-dark"];
+      const selBuilderTheme = document.getElementById("selBuilderTheme");
+      const btnBuilderFontDown = document.getElementById("btnBuilderFontDown");
+      const btnBuilderFontReset = document.getElementById("btnBuilderFontReset");
+      const btnBuilderFontUp = document.getElementById("btnBuilderFontUp");
+      let currentBuilderScale = 1;
+
+      function applyBuilderTheme(themeKey, persist = true) {
+        const safeTheme = BUILDER_THEMES.includes(themeKey) ? themeKey : "standard";
+        if (safeTheme === "standard") {
+          document.body.removeAttribute("data-builder-theme");
+        } else {
+          document.body.setAttribute("data-builder-theme", safeTheme);
+        }
+        if (selBuilderTheme) {
+          selBuilderTheme.value = safeTheme;
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("pb_builder_theme", safeTheme);
+          } catch (e) {}
+        }
+      }
+
+      function applyBuilderFontScale(scaleVal, persist = true) {
+        const num = parseFloat(scaleVal);
+        const closest = BUILDER_FONT_STEPS.reduce((prev, curr) =>
+          Math.abs(curr - num) < Math.abs(prev - num) ? curr : prev
+        , 1);
+        currentBuilderScale = closest;
+        const navScale = Math.min(closest, 1.15);
+        document.documentElement.style.setProperty("--fs-scale", String(closest));
+        document.documentElement.style.setProperty("--fs-nav-scale", String(navScale));
+
+        if (btnBuilderFontReset) {
+          btnBuilderFontReset.textContent = `${Math.round(closest * 100)}%`;
+        }
+        const idx = BUILDER_FONT_STEPS.indexOf(closest);
+        if (btnBuilderFontDown) btnBuilderFontDown.disabled = idx <= 0;
+        if (btnBuilderFontUp) btnBuilderFontUp.disabled = idx >= BUILDER_FONT_STEPS.length - 1;
+
+        if (persist) {
+          try {
+            localStorage.setItem("pb_builder_font_scale", String(closest));
+          } catch (e) {}
+        }
+      }
+
+      if (selBuilderTheme) {
+        selBuilderTheme.addEventListener("change", () => {
+          applyBuilderTheme(selBuilderTheme.value, true);
+        });
+      }
+
+      if (btnBuilderFontDown) {
+        btnBuilderFontDown.addEventListener("click", () => {
+          const idx = BUILDER_FONT_STEPS.indexOf(currentBuilderScale);
+          if (idx > 0) applyBuilderFontScale(BUILDER_FONT_STEPS[idx - 1], true);
+        });
+      }
+
+      if (btnBuilderFontUp) {
+        btnBuilderFontUp.addEventListener("click", () => {
+          const idx = BUILDER_FONT_STEPS.indexOf(currentBuilderScale);
+          if (idx < BUILDER_FONT_STEPS.length - 1) applyBuilderFontScale(BUILDER_FONT_STEPS[idx + 1], true);
+        });
+      }
+
+      if (btnBuilderFontReset) {
+        btnBuilderFontReset.addEventListener("click", () => {
+          applyBuilderFontScale(1, true);
+        });
+      }
+
+      try {
+        const savedTheme = localStorage.getItem("pb_builder_theme");
+        const savedScale = localStorage.getItem("pb_builder_font_scale");
+        if (savedTheme) applyBuilderTheme(savedTheme, false);
+        if (savedScale) applyBuilderFontScale(savedScale, false);
+        else applyBuilderFontScale(1, false);
+      } catch (e) {
+        applyBuilderFontScale(1, false);
+      }
 
       // Inisialisasi awal
       syncMainModelRangeUI();
