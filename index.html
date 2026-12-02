@@ -2050,6 +2050,37 @@
         </label>
       </div>
 
+      <div class="suboptions-panel" id="disclaimerPanel">
+        <div class="block-sub-heading">
+          <span>Disclaimer Kecil Soal Buatan AI &amp; Kontak Koreksi Pak @proyek</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="selDisclaimerMode">Posisi &amp; Gaya Tampilan Disclaimer AI</label>
+            <select id="selDisclaimerMode">
+              <option value="top" selected>1. Ringkas di Bawah Header / Atas Daftar Soal (Default)</option>
+              <option value="bottom">2. Catatan Kaki Halus di Bawah Soal Terakhir (Footer)</option>
+              <option value="both">3. Ganda: Pengingat Singkat di Atas &amp; Lengkap di Bawah</option>
+              <option value="compact_bar">4. Strip Tipis Menyatu di Kartu Pertama (Sangat Hemat Ruang)</option>
+              <option value="none">5. Tanpa Disclaimer AI</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inpDisclaimerTeks">Isi Teks Disclaimer Kecil (Dapat Diedit atau Pilih Preset)</label>
+            <textarea id="inpDisclaimerTeks" rows="2">Catatan: Soal latihan ini dibuat dengan bantuan AI dan mungkin mengandung kesalahan. Jika menemukan kekeliruan, boleh hubungi Pak @proyek (08986886061).</textarea>
+          </div>
+        </div>
+
+        <div class="preset-chips" style="margin-top: 6px; margin-bottom: 0;">
+          <span style="font-size: 13px; font-weight: 700; align-self: center;">Preset Kalimat Disclaimer:</span>
+          <button type="button" class="chip-btn" data-preset-disclaimer="Catatan: Soal latihan ini dibuat dengan bantuan AI dan mungkin mengandung kesalahan. Jika menemukan kekeliruan, boleh hubungi Pak @proyek (08986886061).">Netral + Kontak WA (Default)</button>
+          <button type="button" class="chip-btn" data-preset-disclaimer="Dibuat oleh AI • Mungkin mengandung kesalahan • Ada keliru? Hubungi Pak @proyek (08986886061).">Super Ringkas 1 Baris</button>
+          <button type="button" class="chip-btn" data-preset-disclaimer="Info: Soal ini disusun berbantuan AI sehingga masih bisa terdapat kekeliruan. Bila ada soal atau kunci yang dirasa keliru, silakan hubungi Pak @proyek (08986886061) untuk koreksi.">Ramah Anak &amp; Orang Tua</button>
+          <button type="button" class="chip-btn" data-preset-disclaimer="Catatan: Soal ini dibuat oleh AI dan mungkin mengandung kesalahan. Bila menemukan kekeliruan, silakan hubungi Pak @proyek.">Tanpa Nomor HP (Hanya Pak @proyek)</button>
+        </div>
+      </div>
+
       <div class="card-footer-bar">
         <div class="footer-btn-group">
           <button type="button" class="btn-cek-soal" data-check-block="4">Cek Kelengkapan Blok 4</button>
@@ -2543,6 +2574,8 @@
         const googleAiSoal = document.getElementById("chkGoogleAiSoal").checked;
         const customQueryAudiens = document.getElementById("chkCustomQueryAudiens").checked;
         const googleForceUdm50 = document.getElementById("chkGoogleForceUdm50").checked;
+        const disclaimerMode = document.getElementById("selDisclaimerMode").value;
+        const disclaimerTeks = document.getElementById("inpDisclaimerTeks").value.trim();
         const layoutAkses = document.getElementById("inpLayoutAkses").value.trim();
         const formatOutput = document.getElementById("inpFormatOutput").value;
         const aturanSimbol = document.getElementById("inpAturanSimbol").value.trim();
@@ -2870,6 +2903,27 @@
                 "  * Tata letak ikon 'G': posisikan rapi di baris terakhir rata kanan (mis. baris/flex sejajar di ujung kanan bawah atau inline-flex dengan margin-left: auto pada baris terakhir), mudah disentuh di HP (min area sentuh ~28-32px tanpa melebar keluar kartu), tetap kontras di semua tema terang/gelap (boleh beri lingkaran putih tipis berbingkai halus di belakang logo G), dan sembunyikan ikon 'G' saat dicetak A4 (@media print { display: none })."
               ]
             : []),
+          ...(disclaimerMode !== "none" && disclaimerTeks
+            ? [
+                "- Disclaimer Kecil Soal Buatan AI & Kontak Koreksi:",
+                ...(disclaimerMode === "top"
+                  ? [
+                      `  * Tampilkan catatan disclaimer berukuran kecil dan halus (font-size 12px–13px, opacity/kontras lembut sesuai tema aktif, tidak mencolok/tidak mengganggu fokus baca) tepat di bawah header / di atas kartu soal pertama dengan isi: "${disclaimerTeks}".`
+                    ]
+                  : disclaimerMode === "bottom"
+                  ? [
+                      `  * Tampilkan catatan disclaimer berukuran kecil dan halus (font-size 12px–13px, rata tengah/kiri rapi, kontras aman di semua tema) di bagian footer paling bawah halaman setelah kartu soal terakhir (di atas ruang padding timer) dengan isi: "${disclaimerTeks}".`
+                    ]
+                  : disclaimerMode === "both"
+                  ? [
+                      `  * Tampilkan catatan disclaimer kecil (12px–13px) di bawah header / atas soal pertama DAN ulangi secara rapi sebagai catatan kaki di bagian bawah setelah soal terakhir dengan isi: "${disclaimerTeks}".`
+                    ]
+                  : [
+                      `  * Tampilkan strip/baris disclaimer sangat tipis dan hemat ruang (12px, menyatu rapi di bagian atas kartu soal pertama) agar tidak menambah tinggi header, dengan isi: "${disclaimerTeks}".`
+                    ]),
+                "  * Pastikan teks disclaimer tetap jelas terbaca pada mode terang maupun mode gelap serta boleh menampilkan nomor/kontak Pak @proyek sebagai tautan rapi atau teks biasa."
+              ]
+            : []),
           "",
           ...designLines,
           "",
@@ -2974,6 +3028,7 @@
       const OLD_DEFAULT_MENU_STANDAR = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
       const OLD_DEFAULT_UKURAN_HEADER = "Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)";
       const OLD_DEFAULT_FONT_SIZE = "Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px";
+      const DEFAULT_DISCLAIMER_TEKS = "Catatan: Soal latihan ini dibuat dengan bantuan AI dan mungkin mengandung kesalahan. Jika menemukan kekeliruan, boleh hubungi Pak @proyek (08986886061).";
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -3165,6 +3220,17 @@
         });
       });
 
+      // Preset cepat kalimat disclaimer AI
+      document.querySelectorAll(".chip-btn[data-preset-disclaimer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("inpDisclaimerTeks").value = btn.getAttribute("data-preset-disclaimer");
+          if (document.getElementById("selDisclaimerMode").value === "none") {
+            document.getElementById("selDisclaimerMode").selectedIndex = 0;
+          }
+          updatePromptOutput();
+        });
+      });
+
       // Preset cepat mata pelajaran
       document.querySelectorAll(".chip-btn[data-preset-mapel]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -3286,6 +3352,8 @@
             const gAiSoalOn = document.getElementById("chkGoogleAiSoal").checked;
             const gCustomAudiensOn = document.getElementById("chkCustomQueryAudiens").checked;
             const gForceUdm50 = document.getElementById("chkGoogleForceUdm50").checked;
+            const discModeVal = document.getElementById("selDisclaimerMode").value;
+            const discTextVal = document.getElementById("inpDisclaimerTeks").value.trim();
             ok =
               document.getElementById("inpHeadingStandar").value.trim() !== "" &&
               document.getElementById("inpMenuStandar").value.trim() !== "";
@@ -3299,6 +3367,7 @@
                   (gCustomAudiensOn ? " + custom query jenjang" : "")
               );
             }
+            if (discModeVal !== "none" && discTextVal) extras4.push("disclaimer AI");
             msg = ok
               ? `Blok 4 valid: Standar heading ala Pak @proyek, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
@@ -3478,6 +3547,8 @@
           document.getElementById("chkGoogleAiSoal").checked = true;
           document.getElementById("chkCustomQueryAudiens").checked = true;
           document.getElementById("chkGoogleForceUdm50").checked = false;
+          document.getElementById("selDisclaimerMode").selectedIndex = 0;
+          document.getElementById("inpDisclaimerTeks").value = DEFAULT_DISCLAIMER_TEKS;
           document.getElementById("selPaletWarna").selectedIndex = 0;
           document.getElementById("selFontFamily").selectedIndex = 0;
           document.getElementById("selFontSize").selectedIndex = 0;
