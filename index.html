@@ -2017,7 +2017,7 @@
           <input type="checkbox" class="sub-option-cb" id="chkTombolCekPerSoal" checked />
           <div class="option-text-wrap">
             <strong>Sediakan Tombol <code>CEK</code> di Akhir Setiap Soal (Koreksi &amp; Pembahasan Langsung per Nomor) <span class="suboption-tag">Ramah Anak Cepat Bosan</span></strong>
-            <span>Selain tombol <strong>Selesai &amp; Koreksi Semua</strong> untuk siswa yang mengerjakan tuntas sampai akhir, sediakan tombol mini <code>CEK</code> di bagian bawah setiap kartu soal. Anak yang ingin tahu hasil cepat dapat langsung melihat benar/salah, kunci jawaban, dan pembahasan soal nomor itu saja tanpa menghentikan timer atau mengoreksi soal lain.</span>
+            <span>Selain tombol <strong>Selesai &amp; Koreksi Semua</strong>, sediakan tombol mini <code>CEK</code> di bagian bawah setiap kartu soal. Pada klik pertama (saat soal sudah dijawab), pembahasan langsung terbuka (<code>isChecked = true</code>) dan—jika URL Affiliate Shopee di bawah terisi—tombol <code>CEK</code> berubah menjadi tautan eksternal Shopee (<code>target="_blank" rel="noopener noreferrer"</code>) sampai user mengekliknya (disimpan per halaman sebagai <code>afclick=1</code> di <code>localStorage</code>, setelah itu tombol <code>CEK</code> tidak lagi menjadi tautan dan tidak merespon).</span>
           </div>
         </label>
 
@@ -2060,6 +2060,24 @@
             <span>Biarkan <strong>tidak dicentang</strong> agar tombol <code>G</code> langsung membuka Google Search (<code>?q=...</code> + AI Overview) tanpa popup peringatan <em>"Continue with this search? Malicious queries could result in unsafe or harmful actions"</em>. Centang hanya jika tetap ingin memaksa parameter <code>&amp;udm=50</code>.</span>
           </div>
         </label>
+      </div>
+
+      <div class="suboptions-panel" id="shopeeAffiliatePanel">
+        <div class="block-sub-heading">
+          <span>Tautan Affiliate Shopee pada Tombol <code>CEK</code> Per Soal</span>
+        </div>
+        <div class="field-group" style="margin-bottom: 6px;">
+          <label for="inpShopeeAffiliateUrl">URL Affiliate Shopee (Dipakai Tombol <code>CEK</code> Setelah Klik Pertama / <code>isChecked = true</code>)</label>
+          <input
+            type="text"
+            id="inpShopeeAffiliateUrl"
+            value="https://s.shopee.co.id/9V3UsVX00O"
+            placeholder="https://s.shopee.co.id/..."
+          />
+        </div>
+        <p class="small-note" style="margin: 0;">
+          Klik 1 tombol <code>CEK</code> menampilkan pembahasan (<code>isChecked = true</code>) lalu mengubah tombol menjadi tautan <code>target="_blank" rel="noopener noreferrer"</code> ke URL Shopee di atas agar halaman pembahasan tetap terbuka. Setelah user mengeklik tautan Shopee tersebut, sistem menyimpan <code>afclick=1</code> di <code>localStorage</code> khusus untuk halaman soal itu saja (terpisah dari paket soal lain), dan selanjutnya tombol <code>CEK</code> tidak lagi menjadi tautan Shopee (diklik tidak merespon). Kosongkan kolom ini jika ingin tombol <code>CEK</code> standar tanpa tautan eksternal.
+        </p>
       </div>
 
       <div class="suboptions-panel" id="disclaimerPanel">
@@ -2581,6 +2599,7 @@
         const timerStandar = document.getElementById("inpTimerStandar").value.trim();
         const headerAutoHidePeta = document.getElementById("chkHeaderAutoHidePeta").checked;
         const tombolCekPerSoal = document.getElementById("chkTombolCekPerSoal").checked;
+        const shopeeAffiliateUrl = document.getElementById("inpShopeeAffiliateUrl").value.trim();
         const pembahasanSemuaOpsi = document.getElementById("chkPembahasanSemuaOpsi").checked;
         const googleAiOpsi = document.getElementById("chkGoogleAiOpsi").checked;
         const googleAiSoal = document.getElementById("chkGoogleAiSoal").checked;
@@ -2867,7 +2886,21 @@
             ? [
                 "- Tombol CEK di Akhir Tiap Soal (Mode Ganda: Per-Nomor & Akhir Paket):",
                 "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai.",
-                "  * Saat tombol 'CEK' pada Soal Nomor X diklik: jika nomor X belum dijawab, tampilkan pesan singkat agar memilih/mengisi jawaban terlebih dahulu (jangan langsung membocorkan kunci). Jika sudah dijawab, langsung koreksi Soal Nomor X itu saja (tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkapnya tepat di bawah soal nomor X), perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan, tanpa mengoreksi soal lain dan tanpa menghentikan timer.",
+                "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan nomor X BELUM dijawab: tampilkan pesan singkat agar memilih/mengisi jawaban terlebih dahulu (jangan membocorkan kunci, isChecked tetap false, dan jangan ubah tombol menjadi tautan eksternal).",
+                ...(shopeeAffiliateUrl
+                  ? [
+                      `  * ALUR KLIK TOMBOL CEK + VARIABEL URL AFFILIATE SHOPEE (${shopeeAffiliateUrl}) & LOCALSTORAGE PER HALAMAN:`,
+                      `    - Simpan URL affiliate pada satu konstanta/variabel JS: const SHOPEE_AFFILIATE_URL = "${shopeeAffiliateUrl}";`,
+                      "    - Buat key localStorage khusus halaman paket soal itu agar variabel afclick TIDAK PERNAH bercampur dengan halaman paket soal lainnya di domain yang sama, misalnya: const AF_PAGE_KEY = 'afclick_' + encodeURIComponent(location.pathname + location.search); (cek status awal: let afclick = localStorage.getItem(AF_PAGE_KEY) === '1' ? 1 : 0;).",
+                      "    - Klik PERTAMA tombol 'CEK' saat Soal Nomor X sudah dijawab (isChecked === false): langsung set isChecked = true untuk soal nomor X, tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkap tepat di bawah soal nomor X, lalu perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan (tanpa mengoreksi soal lain dan tanpa menghentikan timer).",
+                      "    - Perubahan tombol 'CEK' setelah isChecked = true:",
+                      `      a) Jika afclick != 1 (user belum pernah mengeklik tautan ke Shopee di halaman soal ini): ubah tombol 'CEK' pada soal nomor X tersebut menjadi tombol/tautan eksternal <a href="${shopeeAffiliateUrl}" target="_blank" rel="noopener noreferrer"> (WAJIB gunakan target="_blank" rel="noopener noreferrer" agar halaman soal & pembahasannya tetap terbuka di tab asal saat user mengklik tautan).`,
+                      "      b) Saat user mengeklik tombol/tautan eksternal tersebut yang membawanya ke Shopee: simpan di localStorage variabel afclick = 1 khusus untuk halaman soal ini (localStorage.setItem(AF_PAGE_KEY, '1'); afclick = 1;), dan SEKETIKA ITU JUGA ubah kembali / nonaktifkan seluruh tombol 'CEK' yang berstatus isChecked = true menjadi tombol biasa yang tidak aktif (hapus tautan eksternal Shopee, beri disabled / aria-disabled='true' / pointer-events: none).",
+                      "      c) Selanjutnya, jika afclick == 1 (baik langsung setelah klik Shopee maupun setelah halaman dimuat ulang): tombol 'CEK' TIDAK LAGI menjadi tombol tautan eksternal ke Shopee — pada soal yang sudah isChecked = true tombol tidak merespon sama sekali jika diklik, sedangkan pada soal baru yang belum dicek klik pertama hanya membuka pembahasan (isChecked = true) lalu tombolnya langsung nonaktif tanpa mengarah ke Shopee."
+                    ]
+                  : [
+                      "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan sudah dijawab: set isChecked = true lalu langsung koreksi Soal Nomor X itu saja (tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkapnya tepat di bawah soal nomor X), perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan, tanpa mengoreksi soal lain dan tanpa menghentikan timer; setelah dicek, nonaktifkan tombol 'CEK' pada nomor tersebut."
+                    ]),
                 "  * Tetap pertahankan tombol global 'Selesai & Koreksi Semua' di bar atas agar siswa yang sabar menyelesaikan seluruh paket tetap bisa melihat rekap nilai total dan seluruh pembahasan sekaligus di akhir."
               ]
             : []),
@@ -3041,6 +3074,7 @@
       const OLD_DEFAULT_UKURAN_HEADER = "Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)";
       const OLD_DEFAULT_FONT_SIZE = "Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px";
       const DEFAULT_DISCLAIMER_TEKS = "Catatan: Soal latihan ini dibuat dengan bantuan AI dan mungkin mengandung kesalahan. Jika menemukan kekeliruan, boleh hubungi Pak @proyek (08986886061).";
+      const DEFAULT_SHOPEE_AFFILIATE_URL = "https://s.shopee.co.id/9V3UsVX00O";
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -3359,6 +3393,7 @@
           } else if (blockNum === 4) {
             const autoHideOn = document.getElementById("chkHeaderAutoHidePeta").checked;
             const cekPerSoalOn = document.getElementById("chkTombolCekPerSoal").checked;
+            const shopeeAfUrl = document.getElementById("inpShopeeAffiliateUrl").value.trim();
             const bahasSemuaOpsiOn = document.getElementById("chkPembahasanSemuaOpsi").checked;
             const gAiOpsiOn = document.getElementById("chkGoogleAiOpsi").checked;
             const gAiSoalOn = document.getElementById("chkGoogleAiSoal").checked;
@@ -3371,7 +3406,13 @@
               document.getElementById("inpMenuStandar").value.trim() !== "";
             const extras4 = [];
             if (autoHideOn) extras4.push("header auto-hide 1 baris Peta");
-            if (cekPerSoalOn) extras4.push("tombol CEK per soal");
+            if (cekPerSoalOn) {
+              extras4.push(
+                shopeeAfUrl
+                  ? "tombol CEK per soal (tautan affiliate Shopee + afclick=1 per halaman)"
+                  : "tombol CEK per soal"
+              );
+            }
             if (bahasSemuaOpsiOn) extras4.push("penjelasan tiap opsi salah");
             if (gAiOpsiOn || gAiSoalOn) {
               extras4.push(
@@ -3554,6 +3595,7 @@
           document.getElementById("inpTimerStandar").value = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
           document.getElementById("chkHeaderAutoHidePeta").checked = true;
           document.getElementById("chkTombolCekPerSoal").checked = true;
+          document.getElementById("inpShopeeAffiliateUrl").value = DEFAULT_SHOPEE_AFFILIATE_URL;
           document.getElementById("chkPembahasanSemuaOpsi").checked = true;
           document.getElementById("chkGoogleAiOpsi").checked = true;
           document.getElementById("chkGoogleAiSoal").checked = true;
