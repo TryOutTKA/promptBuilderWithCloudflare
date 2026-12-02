@@ -2274,7 +2274,34 @@
         <span style="font-size: 13.5px; font-weight: 700; align-self: center;">Preset Gambar:</span>
         <button type="button" class="chip-btn" data-preset-gambar="AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.">Izinkan Cari &amp; Hotlink IMG HREF (GitHub Pages)</button>
         <button type="button" class="chip-btn" data-preset-gambar="KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.">Diagram Inline SVG Matematika (Kartesius, Sudut, Geometri)</button>
+        <button type="button" class="chip-btn" data-preset-gambar="Gunakan inline SVG berbasis perhitungan koordinat JS Helper untuk diagram/bangun matematis sederhana, dan untuk gambar kompleks siapkan daftar URL sumber aset eksternal agar diunduh ke path repositori/domain sendiri (/assets/) tanpa hotlink eksternal liar di produksi akhir.">SVG Presisi (JS Helper) + Aset Lokal</button>
         <button type="button" class="chip-btn" data-preset-gambar="Tidak perlu menyertakan gambar eksternal; ubah stimulus visual menjadi deskripsi teks atau tabel HTML standar.">Teks / Tabel Saja (Tanpa Gambar)</button>
+      </div>
+
+      <div class="suboptions-panel" id="svgMitigationPanel">
+        <div class="block-sub-heading">
+          <span>Mitigasi Kelemahan <code>&lt;svg&gt;</code> AI &amp; Aturan Aset Eksternal Gambar Kompleks</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkSvgMitigasiStrict" checked />
+            <div class="option-text-wrap">
+              <strong>Peringatan &amp; Aturan Mitigasi Kelemahan <code>&lt;svg&gt;</code> + Aset Lokal Kompleks <span class="suboption-tag">JS Coordinate Helper • Anti-Meleset</span></strong>
+              <span>Wajibkan Gemini AI menghitung koordinat via fungsi JS kecil (bukan mengarang koordinat manual agar sudut, kurva parabola, 3D putus-putus, dan proporsi tidak meleset), memakai <code>viewBox="0 0 400 260"</code> dengan teks min <code>14px–16px</code>, serta mengarahkan gambar terlalu kompleks ke aset unduhan lokal di path domain/repo sendiri (tanpa hotlink eksternal liar di produksi akhir).</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <label for="inpAssetDomainPath">Path Direktori Aset Domain / Repo GitHub Sendiri (untuk Gambar Kompleks)</label>
+          <input
+            type="text"
+            id="inpAssetDomainPath"
+            value="/assets/"
+            placeholder="Misal: /assets/ atau https://domain-kamu.id/assets/ (kosongkan untuk placeholder umum)"
+          />
+        </div>
       </div>
 
       <div class="suboptions-panel" id="seoTrackingPanel">
@@ -2311,6 +2338,30 @@
         <div class="field-group">
           <label for="inpSeoSnippets">Snippet Kode Google Analytics (GA4), Google AdSense, Verifikasi GSC, dll. (Opsional)</label>
           <textarea id="inpSeoSnippets" rows="4" placeholder="Tempelkan kode Google Analytics (gtag.js), Google AdSense, meta tag google-site-verification (GSC), atau kode pelacakan lain di sini agar otomatis dibawa ke file HTML hasil generate (kosongkan jika belum ada)..."></textarea>
+        </div>
+      </div>
+
+      <div class="suboptions-panel" id="questionsObfuscationPanel">
+        <div class="block-sub-heading">
+          <span>Proteksi / Obfuscation Data Array <code>QUESTIONS</code> (Anti-Copas Mentah • Tetap Ramah SEO &amp; UI)</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkObfuscateQuestions" checked />
+            <div class="option-text-wrap">
+              <strong>Aktifkan Penyandian Khusus Data <code>QUESTIONS</code> (Hanya Data Soal/Kunci/Pembahasan) <span class="suboption-tag">Minim Risiko SEO &amp; UX</span></strong>
+              <span>Memerintahkan Gemini AI menyandikan data sensitif di dalam array <code>QUESTIONS</code> dengan fungsi dekoder UTF-8 yang bersih di blok script utama, <strong>tanpa menyentuh</strong> <code>&lt;head&gt;</code>, JSON-LD, CSS, struktur HTML, tema, SVG <code>.q-visual</code>, GTM/<code>gtag</code>, maupun nama fungsi inti kuis (<code>renderQuestions</code>, <code>checkSingleQuestion</code>, <code>gradeAllQuestions</code>, <code>resetAllAnswers</code>, <code>updateProgressAndMap</code>).</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <label for="selObfuscateScope">Cakupan Field di Dalam Array <code>QUESTIONS</code> yang Disandikan</label>
+          <select id="selObfuscateScope">
+            <option value="answers_only" selected>1. Kunci Jawaban &amp; Pembahasan Saja (answer, explanation, wrongReasons) — Paling Aman untuk SEO &amp; Rendering HTML/SVG (Rekomendasi)</option>
+            <option value="with_stem_stimulus">2. Kunci, Pembahasan + Stimulus &amp; Pertanyaan (answer, explanation, wrongReasons, stimulus, stem) — Proteksi Penuh (Dekode Aman HTML/SVG &amp; Render Awal DOM)</option>
+          </select>
         </div>
       </div>
 
@@ -2611,6 +2662,8 @@
         const formatOutput = document.getElementById("inpFormatOutput").value;
         const aturanSimbol = document.getElementById("inpAturanSimbol").value.trim();
         const gambarIlustrasi = document.getElementById("inpGambarIlustrasi").value.trim();
+        const svgMitigasiStrict = document.getElementById("chkSvgMitigasiStrict").checked;
+        const assetDomainPathRaw = document.getElementById("inpAssetDomainPath").value.trim();
         const overrideKisiKisi = document.getElementById("chkOverrideKisiKisi").checked;
         const strictWordingIndikator = document.getElementById("chkStrictWordingIndikator").checked;
         const auditInternalKisiKisi = document.getElementById("chkAuditInternalKisiKisi").checked;
@@ -2632,6 +2685,8 @@
         const autoMetaTags = document.getElementById("chkAutoMetaTags").checked;
         const googlebotCrawlable = document.getElementById("chkGooglebotCrawlable").checked;
         const seoSnippets = document.getElementById("inpSeoSnippets").value.trim();
+        const obfuscateQuestions = document.getElementById("chkObfuscateQuestions").checked;
+        const obfuscateScope = document.getElementById("selObfuscateScope").value;
 
         const selectedMain = getSelectedMainModels();
         const rentangRingkas =
@@ -2976,6 +3031,35 @@
           `- Tata letak & cetak A4: ${layoutAkses}.`,
           `- Aturan penulisan sintaks/simbol (Prioritas Alternatif Unicode): ${aturanSimbol || "Prioritaskan karakter Unicode bersih (° ∠ √ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ₁ ₂ → ⇒) sebagai alternatif utama penulisan sintaks/simbol rumus agar terbaca universal tanpa sintaks LaTeX mentah."}.`,
           `- Gambar ilustrasi & hotlinking (GitHub Pages): ${gambarIlustrasi}`,
+          ...(svgMitigasiStrict
+            ? (() => {
+                const assetDirDisplay = assetDomainPathRaw
+                  ? assetDomainPathRaw
+                  : "[ISI PATH DOMAIN/REPO MILIKMU, MISAL: /assets/ atau https://domain-kamu.id/assets/]";
+                const assetImgSrcExample = assetDomainPathRaw
+                  ? `${assetDomainPathRaw.endsWith("/") ? assetDomainPathRaw : assetDomainPathRaw + "/"}nama-file.png`
+                  : "[PATH_DOMAIN_MILIKMU/nama-file.png]";
+                return [
+                  "",
+                  "PERINGATAN & ATURAN MITIGASI KELEMAHAN SVG (WAJIB DIPATUHI JIKA MENGHASILKAN <svg>):",
+                  "- Dalam menghasilkan gambar matematika menggunakan <svg>, hindari 5 kesalahan fatal berikut:",
+                  "  1. Sudut & kemiringan garis tidak sesuai derajat soal (misalnya tertulis 30° atau 60°, tetapi sudut visualnya meleset atau label bertabrakan dengan garis).",
+                  "  2. Proyeksi bangun ruang 3D (kubus, balok, prisma, limas, tabung, kerucut) meleset di titik sudut atau garis putus-putus bagian dalam tidak presisi.",
+                  "  3. Kurva fungsi/parabola tidak memotong sumbu X/Y sesuai persamaan soal jika koordinatnya dikarang manual.",
+                  "  4. Label huruf titik sudut atau angka ukuran saling tumpang tindih (overlapping), terpotong batas viewBox, atau ukuran font terlalu kecil sehingga sulit dibaca di layar HP.",
+                  "  5. Skala proporsi antar sisi tidak masuk akal (misalnya panjang 12 cm dan lebar 2 cm digambar hampir sama panjang).",
+                  "- Untuk memitigasi seluruh kelemahan tersebut, terapkan standar teknis berikut di dalam kode HTML:",
+                  `  * Hitung Koordinat via JavaScript Helper: untuk diagram Kartesius, grafik fungsi, bangun datar berskala, pola titik (dot pattern), atau bangun ruang 3D sederhana, tulis fungsi JS kecil di dalam <${"script"}> yang menghitung titik koordinat secara matematis dan merendernya ke elemen <svg>, bukan mengarang angka koordinat mentah satu per satu.`,
+                  '  * Standar viewBox & Tipografi: setiap <svg> wajib memakai viewBox="0 0 400 260" (atau rasio serupa yang proporsional), memberi padding aman di sekeliling gambar agar label tidak terpotong, serta memakai ukuran teks minimal 14px–16px dengan kontras jelas agar nyaman dibaca di HP maupun desktop.',
+                  "  * Sinkronisasi Angka & Sudut: pastikan seluruh angka, satuan (cm, m, °, dll.), dan label pada teks soal, pilihan ganda, pembahasan, serta elemen visual benar-benar sinkron.",
+                  "- ATURAN ASET EKSTERNAL (UNTUK GAMBAR KOMPLEKS):",
+                  "  * Jika ada soal yang membutuhkan gambar sangat kompleks (seperti irisan bangun ruang rumit, denah berskala detail, atau ilustrasi konteks soal cerita yang rawan meleset jika digambar lewat SVG), JANGAN mengandalkan hotlink eksternal liar secara langsung di produksi akhir. Sebagai gantinya:",
+                  "    - Sertakan URL sumber aset eksternal yang relevan untuk diunduh secara manual.",
+                  `    - Arahkan penempatan aset tersebut agar diunduh dan disimpan ke dalam repositori GitHub / path domain milik sendiri di bawah direktori: ${assetDirDisplay}`,
+                  `    - Pada kode HTML soal tersebut, pasang tag <img src="${assetImgSrcExample}" alt="[deskripsi gambar ringkas]" style="max-width:100%;height:auto;border-radius:8px;"> dan sertakan catatan daftar URL asal yang perlu diunduh serta nama file tujuan di path domain/repositori tersebut.`
+                ];
+              })()
+            : []),
           "- Bentuklah menjadi aplikasi web kuis interaktif latihan online yang sudah memiliki pencocokan jawaban dan penjelasan/pembahasan.",
           "- Cek ulang semua kunci jawaban sebelum menampilkan hasil agar tidak ada kunci yang keliru atau dikritik siswa sebagai jawaban ngawur.",
           ...(autoJsonLd || autoMetaTags || googlebotCrawlable || seoSnippets
@@ -3006,6 +3090,27 @@
                       "--- AKHIR SNIPPET KODE USER ---"
                     ]
                   : [])
+              ]
+            : []),
+          ...(obfuscateQuestions
+            ? [
+                "",
+                "PROTEKSI / OBFUSCATION KHUSUS DATA ARRAY QUESTIONS (RISIKO PALING MINIM TERHADAP SEO, UX & UI):",
+                "- Terapkan penyandian/obfuscation ringan yang bersih HANYA pada data di dalam array QUESTIONS beserta 1 fungsi pembantu dekoder yang jelas, agar kunci jawaban, pembahasan, dan data soal tidak mudah disalin mentah-mentah oleh pengguna biasa dari View Source tanpa merusak in-page SEO, UX, maupun tampilan UI.",
+                "- ATURAN KETAT 1 — DILARANG MENGUBAH ATAU MENG-OBFUSCATE BAGIAN DI LUAR ARRAY QUESTIONS & FUNGSI DEKODERNYA:",
+                `  * Pertahankan <!DOCTYPE html>, <head>, <title>, <meta ...>, dan <${"script"} type="application/ld+json"> secara utuh dan terbaca normal agar in-page SEO dan structured data tidak rusak.`,
+                "  * Pertahankan seluruh CSS (<style>), struktur HTML (<header>, <main>, .q-card, .q-visual SVG), tema (light, sepia, dark), kontrol ukuran font (A-/A/A+), peta soal, timer, tombol logo G, dan kode Google Tag Manager / gtag secara utuh.",
+                "  * Pertahankan nama fungsi utama dan alur logika kuis (renderQuestions, checkSingleQuestion, gradeAllQuestions, resetAllAnswers, updateProgressAndMap, dll.) secara bersih dan tidak di-obfuscate agar kode tetap mudah dirawat dan di-debug.",
+                "- ATURAN KETAT 2 — FOKUS OBFUSCATION / ENCODING HANYA PADA ISI DATA DI DALAM QUESTIONS:",
+                obfuscateScope === "with_stem_stimulus"
+                  ? "  * Sandikan field sensitif: answer, explanation, dan wrongReasons, SERTA sandikan pula stimulus dan stem di dalam array QUESTIONS. Pastikan dekoder mengembalikan string HTML/SVG secara utuh sebelum dirender ke DOM pada saat halaman dimuat (DOMContentLoaded) sehingga tag HTML (sup/sub/tabel), inline SVG (.q-visual), dan simbol Unicode tetap tampil sempurna dan halaman tidak kosong bagi crawler/pengguna."
+                  : "  * Fokuskan penyandian HANYA pada field kunci & pembahasan: answer, explanation, dan wrongReasons (sementara stimulus dan stem dapat tetap terbaca normal di DOM/atau hanya disandikan bila benar-benar aman tanpa merusak tag HTML/SVG yang dirender serta keterbacaan awal halaman untuk SEO).",
+                "  * Gunakan fungsi dekoder UTF-8 yang bersih, ringan, dan bebas mojibake di dalam blok script utama (mis. kombinasi pengacakan karakter/XOR sederhana + Base64 berbasis TextEncoder/TextDecoder atau decodeURIComponent(escape(...)), JANGAN gunakan eval() dan JANGAN gunakan atob() mentah tanpa penanganan UTF-8 agar simbol Matematika/IPA Unicode tetap utuh).",
+                "- ATURAN KETAT 3 — HASIL DEKODE WAJIB 100% IDENTIK UNTUK SEMUA TIPE SOAL:",
+                "  * PG (Pilihan Ganda): hasil dekode answer wajib tepat sama dengan huruf/nilai kunci tunggal aslinya (mis. 'A'..'D'/'E'), serta explanation dan wrongReasons terdekode utuh.",
+                "  * PGK (Pilihan Ganda Kompleks): hasil dekode answer wajib tetap berbentuk array jawaban yang 100% identik (mis. ['A', 'C']), bukan string mentah yang gagal dicocokkan saat koreksi.",
+                "  * BS (Benar - Salah): hasil dekode answer wajib tetap mempertahankan struktur objek pernyataan S1, S2, S3, dst. (mis. { S1: 'B', S2: 'S', S3: 'B' }) secara 100% identik.",
+                "  * Menjodohkan: hasil dekode pasangan premis-jawaban (array/objek pasangan) wajib 100% identik saat dicocokkan oleh checkSingleQuestion dan gradeAllQuestions."
               ]
             : []),
           "",
@@ -3075,6 +3180,7 @@
       const OLD_DEFAULT_FONT_SIZE = "Nyaman Standar: teks wacana 17px (line-height 1.7), pertanyaan 17.5px tebal, opsi jawaban 16px, pembahasan 15px, lebar kolom baca ideal max 75ch–800px";
       const DEFAULT_DISCLAIMER_TEKS = "Catatan: Soal latihan ini dibuat dengan bantuan AI dan mungkin mengandung kesalahan. Jika menemukan kekeliruan, boleh hubungi Pak @proyek (08986886061).";
       const DEFAULT_SHOPEE_AFFILIATE_URL = "https://s.shopee.co.id/9V3UsVX00O";
+      const DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
       let isRestoringFormState = true;
 
       function getPersistableFormFields() {
@@ -3317,6 +3423,7 @@
         document.getElementById("chkStrictWordingIndikator").checked = true;
         document.getElementById("chkAuditInternalKisiKisi").checked = true;
         document.getElementById("chkModeMatematika").checked = true;
+        document.getElementById("chkSvgMitigasiStrict").checked = true;
 
         document.getElementById("inpAturanSimbol").value =
           "Wajib utamakan simbol Unicode matematika/sains (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ∈ ⊂ ∪ ∩ ² ³ ₁ ₂ ½ → ⇒ Δ α β θ) dan tag HTML standar (sup/sub serta pecahan CSS rapi) sebagai pengganti sintaks LaTeX mentah ($...$ atau \\\\frac) agar rumus tampil jernih dan ringan di semua browser.";
@@ -3434,6 +3541,14 @@
             if (document.getElementById("chkAutoMetaTags").checked) seoNotes.push("Auto Meta Tags");
             if (document.getElementById("chkGooglebotCrawlable").checked) seoNotes.push("Googlebot Crawlable");
             if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GA/AdSense/GSC");
+            if (document.getElementById("chkSvgMitigasiStrict").checked) seoNotes.push("Mitigasi SVG + Aset Lokal");
+            if (document.getElementById("chkObfuscateQuestions").checked) {
+              const scopeTxt =
+                document.getElementById("selObfuscateScope").value === "with_stem_stimulus"
+                  ? "Obfuscation QUESTIONS (Kunci+Pembahasan+Stimulus/Stem)"
+                  : "Obfuscation QUESTIONS (Kunci+Pembahasan)";
+              seoNotes.push(scopeTxt);
+            }
             msg = ok
               ? `Blok 5 valid: Palet warna, font, ukuran header, responsivitas, arsitektur ${isCentralCss ? "CSS terpusat" : "Single File HTML+CSS+JS"}${seoNotes.length ? ", serta " + seoNotes.join(", ") : ""} sudah ditetapkan.`
               : "Blok 5 belum lengkap: Isi catatan tata letak dan aturan gambar ilustrasi.";
@@ -3617,10 +3732,14 @@
           document.getElementById("inpFormatOutput").selectedIndex = 0;
           document.getElementById("inpAturanSimbol").value = DEFAULT_ATURAN_SIMBOL;
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
+          document.getElementById("chkSvgMitigasiStrict").checked = true;
+          document.getElementById("inpAssetDomainPath").value = DEFAULT_ASSET_DOMAIN_PATH;
           document.getElementById("chkAutoJsonLd").checked = true;
           document.getElementById("chkAutoMetaTags").checked = true;
           document.getElementById("chkGooglebotCrawlable").checked = true;
           document.getElementById("inpSeoSnippets").value = "";
+          document.getElementById("chkObfuscateQuestions").checked = true;
+          document.getElementById("selObfuscateScope").selectedIndex = 0;
 
           ["fb-1", "fb-2", "fb-3", "fb-4", "fb-5"].forEach((fbId) => {
             const fbEl = document.getElementById(fbId);
