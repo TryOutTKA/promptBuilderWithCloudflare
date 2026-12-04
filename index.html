@@ -1679,6 +1679,34 @@
         <button type="button" class="chip-btn" id="btnPresetMatematikaFull" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Preset Lengkap: Khusus Kisi-Kisi Matematika</button>
       </div>
 
+      <div class="suboptions-panel" id="modePengerjaanPanel" style="margin-top: 14px; margin-bottom: 14px;">
+        <div class="block-sub-heading">
+          <span>Jenis Peruntukan / Mode Pengerjaan Soal (Real Ujian vs Latihan Sebelum Ujian)</span>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <label for="selModePeruntukanSoal">Pilih Mode Mekanisme Pengerjaan Soal</label>
+          <select id="selModePeruntukanSoal">
+            <option value="real_exam">1. Soal untuk Simulasi Real Ujian (1 Layar 1 Soal • Acak Soal &amp; Opsi • Timer Ketat Tanpa Jeda/Off • Alert Sisa Waktu • Konfirmasi Submit)</option>
+            <option value="latihan" selected>2. Soal untuk Latihan Sebelum Ujian (Default 1 Layar Penuh Tidak Diacak + Toggle 1 Soal/Layar Panah Kiri-Kanan • Timer Normal)</option>
+          </select>
+        </div>
+
+        <div id="realExamConfigBox" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);">
+          <div class="field-group" style="margin-bottom: 10px;">
+            <label for="selHasilRealExam">Tampilan Setelah Siswa Submit / Waktu Ujian Habis (Mode Simulasi Real Ujian)</label>
+            <select id="selHasilRealExam">
+              <option value="score_and_explanation" selected>2. Default: Muncul Skor Akhir &amp; Pembahasan Terbuka</option>
+              <option value="announcement_only">1. Jangan Munculkan Skor — Tampilkan Pengumuman Resmi (Tanggal Pengumuman &amp; Cara Melihat Hasil)</option>
+            </select>
+          </div>
+          <div class="field-group" id="realExamAnnouncementGroup" style="display: none; margin-bottom: 0;">
+            <label for="inpPengumumanRealExam">Isi Pengumuman Resmi Setelah Submit (Tanggal Pengumuman &amp; Mekanisme Melihat Hasil)</label>
+            <textarea id="inpPengumumanRealExam" rows="2">Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.</textarea>
+          </div>
+        </div>
+      </div>
+
       <div class="card-footer-bar">
         <div class="footer-btn-group">
           <button type="button" class="btn-cek-soal" data-check-block="1">Cek Kelengkapan Blok 1</button>
@@ -1909,7 +1937,7 @@
 
       <div class="field-group" style="margin-bottom: 16px;">
         <label for="inpKisiKisi">Ringkasan Materi / Indikator Kisi-Kisi</label>
-        <textarea id="inpKisiKisi" placeholder="Tempelkan poin bab, indikator kompetensi, atau pemetaan nomor soal sesuai kisi-kisi...">Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.</textarea>
+        <textarea id="inpKisiKisi" placeholder="Tempelkan poin bab, indikator kompetensi, atau pemetaan nomor soal sesuai kisi-kisi...">Sesuai kisi-kisi soal yang diunggah. Boleh mengutip atau meniru wacana dari bank soal manapun atau pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi jika ditentukan jenis dan format soal untuk setiap nomor.</textarea>
       </div>
 
       <div class="suboptions-panel" id="overridePanel">
@@ -2000,7 +2028,7 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpHeadingStandar">Format Heading &amp; Subjudul Standar</label>
-          <textarea id="inpHeadingStandar" rows="2">[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061</textarea>
+          <textarea id="inpHeadingStandar" rows="2">[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] dari  [inpPublishBaseUrl]</textarea>
         </div>
         <div class="field-group">
           <label for="inpMenuStandar">Tombol &amp; Panel Menu Standar</label>
@@ -2011,6 +2039,11 @@
       <div class="field-group">
         <label for="inpTimerStandar">Spesifikasi Timer &amp; Kotak WAKTU</label>
         <textarea id="inpTimerStandar" rows="3">Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak WAKTU (bukan 'TIME LEFT') mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer</textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="inpFooterHalamanSoal">Teks Baris Terbawah Setiap Halaman Soal (Footer Layar — Semua Mode &amp; Tampilan)</label>
+        <textarea id="inpFooterHalamanSoal" rows="2">Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Pesan ke WA 08986886061 •  [inpPublishBaseUrl]</textarea>
       </div>
 
       <div class="vertical-options" style="margin-top: 12px;">
@@ -2075,6 +2108,9 @@
         <div class="block-sub-heading">
           <span>Tautan Affiliate Shopee &amp; Pemicu Konversi (<code>afclick=1</code> Terisolasi per Halaman)</span>
         </div>
+        <p id="shopeeRealExamNotice" class="small-note" style="display: none; margin: 0 0 8px 0; padding: 8px 10px; border-radius: 6px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-weight: 600;">
+          Mode Simulasi Real Ujian sedang aktif: seluruh mekanisme link &amp; klik ke Shopee otomatis dinonaktifkan (dianggap <code>afclick == 1</code>) agar tidak mengganggu peserta ujian. URL di bawah tetap tersimpan untuk Mode Latihan.
+        </p>
         <div class="field-group" style="margin-bottom: 6px;">
           <label for="inpShopeeAffiliateUrl">URL Affiliate Shopee (Aktif Saat <code>afclick != 1</code>)</label>
           <input
@@ -2085,7 +2121,7 @@
           />
         </div>
         <p class="small-note" style="margin: 0;">
-          Jika kolom ini terisi dan <code>afclick != 1</code> di halaman soal tersebut, URL Shopee terbuka di tab baru saat: (1) klik tombol <code>CEK</code> (baik saat belum memilih jawaban—disertai teks peringatan berkedip/blinking—maupun tautan setelah <code>isChecked = true</code>), (2) klik kotak <strong>Pembahasan / Analisis Opsi</strong>, (3) klik tombol angka progres (mis. <code>4/50</code>), (4) klik kata <code>WAKTU</code> pada timer mengambang, (5) klik kotak <strong>Rekapitulasi Hasil Latihan</strong>, dan (6) klik <strong>Reset Semua Jawaban</strong> saat timer masih utuh belum berkurang. Begitu salah satu klik membawa user ke Shopee, <code>afclick=1</code> disimpan di <code>localStorage</code> khusus halaman itu saja sehingga semua pemicu Shopee langsung berhenti merespon. Kosongkan kolom ini jika tidak ingin menyertakan tautan Shopee.
+          Jika kolom ini terisi dan <code>afclick != 1</code> di halaman soal tersebut (khusus Mode Latihan), URL Shopee terbuka di tab baru saat: (1) klik tombol <code>CEK</code> (baik saat belum memilih jawaban—disertai teks peringatan berkedip/blinking—maupun tautan setelah <code>isChecked = true</code>), (2) klik kotak <strong>Pembahasan / Analisis Opsi</strong>, (3) klik tombol angka progres (mis. <code>4/50</code>), (4) klik kata <code>WAKTU</code> pada timer mengambang, (5) klik kotak <strong>Rekapitulasi Hasil Latihan</strong>, dan (6) klik <strong>Reset Semua Jawaban</strong> saat timer masih utuh belum berkurang. Begitu salah satu klik membawa user ke Shopee, <code>afclick=1</code> disimpan di <code>localStorage</code> khusus halaman itu saja sehingga semua pemicu Shopee langsung berhenti merespon. Pada <strong>Mode Simulasi Real Ujian</strong>, seluruh pemicu ini dinonaktifkan otomatis (dianggap <code>afclick == 1</code>). Kosongkan kolom ini jika tidak ingin menyertakan tautan Shopee.
         </p>
       </div>
 
@@ -2251,7 +2287,7 @@
       <div class="form-grid-2">
         <div class="field-group">
           <label for="inpLayoutAkses">Catatan Tambahan Tata Letak &amp; Cetak A4</label>
-          <textarea id="inpLayoutAkses" rows="3">Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)</textarea>
+          <textarea id="inpLayoutAkses" rows="3">Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print). Saya juga SUDAH  mengupload panduan design html-nya di file: DESIGN-HTML-CSS-BOILER-PLATE-FOR-CONSISTENCY-gemini-code-output.html</textarea>
         </div>
         <div class="field-group">
           <label for="inpFormatOutput">Arsitektur &amp; Format File Keluaran</label>
@@ -2354,8 +2390,8 @@
             <input
               type="text"
               id="inpPrintWatermarkHeader"
-              value="Latihan Soal Interaktif • ala Pak @proyek (08986886061)"
-              placeholder="Misal: Latihan Soal Interaktif • Pak @proyek (08986886061)"
+              value="[inpMapel] Kelas [inpKelas] • [inpPeruntukan] — diambil dari [inpPublishBaseUrl]"
+              placeholder="Misal: [inpMapel] Kelas [inpKelas] • [inpPeruntukan] — diambil dari [inpPublishBaseUrl]"
             />
           </div>
           <div class="field-group" style="margin-bottom: 0;">
@@ -2374,8 +2410,8 @@
             <input
               type="text"
               id="inpPrintWatermarkFooter"
-              value="Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4"
-              placeholder="Misal: Sumber Belajar Online • https://latihanonline.github.io/"
+              value="Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Order ke WA 08986886061 •  [inpPublishBaseUrl]"
+              placeholder="Misal: Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Order ke WA 08986886061 • [inpPublishBaseUrl]"
             />
           </div>
           <div class="field-group" style="margin-bottom: 0;">
@@ -2866,6 +2902,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const tahun = document.getElementById("inpTahun").value.trim();
         const kurikulum = document.getElementById("inpKurikulum").value.trim();
         const durasi = parseInt(document.getElementById("inpDurasi").value, 10) || 100;
+        const modePeruntukanSoal = document.getElementById("selModePeruntukanSoal").value;
+        const hasilRealExam = document.getElementById("selHasilRealExam").value;
+        const pengumumanRealExam = document.getElementById("inpPengumumanRealExam").value.trim();
         const jumlahSoal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50;
         const batchInfo = getActiveBatchInfo();
         const bentukSoal = document.getElementById("inpBentukSoal").value.trim();
@@ -2873,6 +2912,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const headingStandar = document.getElementById("inpHeadingStandar").value.trim();
         const menuStandar = document.getElementById("inpMenuStandar").value.trim();
         const timerStandar = document.getElementById("inpTimerStandar").value.trim();
+        const footerHalamanSoal = document.getElementById("inpFooterHalamanSoal").value.trim();
         const headerAutoHidePeta = document.getElementById("chkHeaderAutoHidePeta").checked;
         const tombolCekPerSoal = document.getElementById("chkTombolCekPerSoal").checked;
         const shopeeAffiliateUrl = document.getElementById("inpShopeeAffiliateUrl").value.trim();
@@ -3062,13 +3102,17 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const designLines = [
           "DESAIN VISUAL, PALET WARNA, TIPOGRAFI, HEADER & FOKUS SISWA:",
           `- Coloring palette default: ${paletWarna}.`,
-          tombolCekPerSoal
+          modePeruntukanSoal === "real_exam"
+            ? "- Aturan warna koreksi (Mode Simulasi Real Ujian): gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; jangan tampilkan koreksi benar/salah atau pembahasan sebelum siswa benar-benar selesai dan mengonfirmasi submit ujian."
+            : tombolCekPerSoal
             ? "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) tampil hanya pada nomor yang sudah diklik tombol 'CEK' per soal atau setelah klik 'Selesai & Koreksi Semua'."
             : "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
           `- Jenis font: ${fontFamily}.`,
           `- Ukuran font & hierarki: ${fontSize}.`,
           `- Ukuran header: ${ukuranHeader}.`,
-          `- Mode fokus & alur tampilan: ${modeFokus}.`
+          modePeruntukanSoal === "real_exam"
+            ? "- Mode fokus & alur tampilan (SIMULASI REAL UJIAN): WAJIB tampilkan default 1 layar hanya 1 soal dilengkapi navigasi panah kiri (◀ Sebelumnya) / kanan (Selanjutnya ▶) dan tombol Peta cepat."
+            : `- Mode fokus & alur tampilan (LATIHAN SEBELUM UJIAN): default tampilkan 1 layar full semua soal vertikal hingga akhir tanpa mengacak urutan soal/opsi, serta WAJIB sediakan tombol toggle agar siswa bisa berganti ke mode 1 layar 1 soal dengan navigasi panah kiri-kanan (◀ / ▶) dan dukungan shortcut keyboard panah (preferensi dasar: ${modeFokus}).`
         ];
         if (studentThemeSwitcher) {
           designLines.push(
@@ -3156,6 +3200,41 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const metaWaktuPhrase = metaWaktuKurikulum ? ` (${metaWaktuKurikulum})` : "";
         const tahunDashPhrase = tahun ? ` — ${tahun}` : "";
 
+        const kelasDenganPrefix = /^kelas\b/i.test(kelas) ? kelas : `Kelas ${kelas}`;
+        const effectivePublishUrl = publishBaseUrl || DEFAULT_PUBLISH_BASE_URL;
+        const interpolateTokens = (txt) =>
+          String(txt || "")
+            .replace(/\[inpMapel\]|\[Mapel\]/gi, mapel)
+            .replace(/Kelas\s*\[inpKelas\]/gi, kelasDenganPrefix)
+            .replace(/\[inpKelas\]|\[Kelas\]/gi, kelas)
+            .replace(/\[inpPeruntukan\]|\[Peruntukan\]/gi, peruntukan)
+            .replace(/\[inpPublishBaseUrl\]|\[PublishBaseUrl\]/gi, effectivePublishUrl);
+
+        const modePengerjaanLines =
+          modePeruntukanSoal === "real_exam"
+            ? [
+                "MEKANISME PENGERJAAN SOAL — MODE 1: SIMULASI REAL UJIAN (KETAT & ANTI-CONTEK):",
+                "- [OVERRIDE KETAT SIMULASI UJIAN]: Karena paket ini diperuntukkan untuk SIMULASI REAL UJIAN, terapkan seluruh aturan mekanisme ujian berikut secara mutlak:",
+                "  1) Tampilan Default 1 Layar 1 Soal: saat halaman dibuka, tampilkan hanya 1 soal per layar dilengkapi tombol navigasi panah kiri (◀ Sebelumnya) dan panah kanan (Selanjutnya ▶) serta tombol Peta soal untuk berpindah nomor.",
+                "  2) Pengacakan Soal & Opsi Anti-Contek Setiap Kali Dibuka: setiap kali halaman dibuka/dimuat ulang, acak urutan butir soal (Fisher-Yates shuffle pada salinan kerja array QUESTIONS, tetap beri nomor tampilan urut 1..N dan sesuaikan Peta + 0/N) DAN acak juga urutan opsi jawaban untuk semua tipe soal (PG, PGK, B-S dengan mengacak urutan pernyataan S1..Sn, dan Menjodohkan) sambil tetap menjaga akurasi kunci jawaban dan pembahasan 100% cocok dengan opsi hasil acakan agar antar-siswa tidak bisa saling mencontek nomor maupun huruf opsi.",
+                "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: di kotak timer atas maupun kotak mengambang WAKTU, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan otomatis dan terus-menerus.",
+                "  4) Alert Peringatan Sisa Waktu (15, 10, 5, 2 Menit) & Waktu Habis: pasang pemantau sisa waktu yang memunculkan peringatan in-page yang jelas (pakai modal/banner notifikasi di dalam halaman — JANGAN memakai window.alert bawaan browser agar timer tidak terhenti/diblokir) tepat saat sisa waktu mencapai 15 menit, 10 menit, 5 menit, dan 2 menit (masing-masing tampil 1 kali). Ketika waktu mencapai 00:00, tampilkan pemberitahuan 'Waktu pengerjaan habis', langsung KUNCI semua input/opsi jawaban agar tidak bisa lagi memilih atau mengubah jawaban apa pun, dan jalankan finalisasi hasil sesuai aturan pasca-submit di bawah.",
+                "  5) Larangan Bantuan & Bebas Gangguan Shopee Selama Ujian: sembunyikan/nonaktifkan tombol CEK per soal maupun ikon G Google Search selama ujian belum disubmit, DAN NONAKTIFKAN seluruh mekanisme tautan/klik ke Shopee (anggap afclick = 1 secara permanen atau jangan pasang pemicu tab baru Shopee sama sekali pada tombol progres 0/N, kata WAKTU, kotak rekapitulasi, tombol reset, tombol CEK, maupun kotak pembahasan) agar peserta ujian tidak terganggu atau berpindah tab.",
+                "  6) Dialog Konfirmasi Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Ujian, WAJIB munculkan kotak konfirmasi in-page yang menanyakan: 'Apakah Anda yakin akan submit jawaban sekarang? Karena setelah submit, Anda tidak dapat lagi mengerjakan atau mengubah soal.' (tampilkan ringkasan jumlah soal terjawab vs belum terjawab, dengan tombol Kembali Mengerjakan dan Ya, Submit Sekarang).",
+                hasilRealExam === "announcement_only"
+                  ? `  7) Hasil Pasca-Submit (SISTEM PENGUMUMAN — SKOR DISEMBUNYIKAN): Setelah siswa mengonfirmasi submit (atau waktu habis), JANGAN tampilkan skor nilai, kunci jawaban, maupun pembahasan soal. Sebagai gantinya, tampilkan kartu pengumuman resmi berisi tanggal pengumuman dan mekanisme melihat hasil dengan teks: "${pengumumanRealExam || "Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai ujian akan diumumkan pada tanggal yang telah ditentukan melalui pengumuman resmi."}".`
+                  : "  7) Hasil Pasca-Submit (DEFAULT — SKOR & PEMBAHASAN TERBUKA): Setelah siswa mengonfirmasi submit (atau waktu habis), langsung tampilkan skor akhir, rekapitulasi Benar/Salah/Kosong, dan buka pembahasan lengkap untuk seluruh soal."
+              ]
+            : [
+                "MEKANISME PENGERJAAN SOAL — MODE 2: LATIHAN SEBELUM UJIAN (FLEKSIBEL & INTERAKTIF):",
+                "- Karena paket ini diperuntukkan untuk LATIHAN SEBELUM UJIAN, terapkan mekanisme belajar berikut:",
+                "  1) Tampilan Default 1 Layar Penuh & Urutan Tetap (Tidak Diacak): secara default tampilkan semua soal sekaligus secara vertikal dari nomor 1 hingga akhir dalam 1 layar penuh, TANPA mengacak urutan soal dan TANPA mengacak urutan opsi jawaban agar siswa/guru mudah mencocokkan dengan kisi-kisi.",
+                "  2) Wajib Sediakan Toggle Ganti Mode ke 1 Layar 1 Soal (Panah Kiri-Kanan): sediakan tombol/switch toggle di bar atas (mis. 'Tampilan: Semua Soal | 1 Soal/Layar') sehingga siswa dapat beralih kapan saja ke mode 1 layar 1 soal yang dilengkapi tombol navigasi panah kiri (◀ Sebelumnya) dan panah kanan (Selanjutnya ▶) serta dukungan tombol panah keyboard (ArrowLeft/ArrowRight).",
+                "  3) Timer Normal: timer tetap berjalan seperti standar latihan (mulai saat klik opsi jawaban pertama, tetap memiliki tombol Jeda/Lanjut serta Off/Reset)."
+              ];
+
+        const effectiveShopeeUrl = modePeruntukanSoal === "real_exam" ? "" : shopeeAffiliateUrl;
+
         return [
           `Kamu adalah ${role}. Saya sudah mengunggah materi pelajaran, file kisi-kisi soal${rujukanContohSoal ? ", dan/atau file contoh soal rujukan" : ""} ${peruntukan}${metaWaktuPhrase} untuk ${kelas}. Buatkan Paket Soal Latihan ${peruntukan} mata pelajaran ${mapel} (${kelas})${tahunDashPhrase} ${introCountPhrase} yang disusun berdasarkan indikator dan bentuk soal pada kisi-kisi tersebut.`,
           "",
@@ -3170,15 +3249,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           `- Bentuk soal: ${bentukSoal}`,
           `- Acuan materi & kisi-kisi: ${kisiKisi}`,
           "",
+          ...modePengerjaanLines,
+          "",
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
-          `- Heading (tampilkan baris judul ini saja tanpa badge tahun ajaran atau subjudul terpisah): ${(() => {
-            const kelasDenganPrefix = /^kelas\b/i.test(kelas) ? kelas : `Kelas ${kelas}`;
-            return headingStandar
-              .replace(/\[inpMapel\]|\[Mapel\]/gi, mapel)
-              .replace(/Kelas\s*\[inpKelas\]/gi, kelasDenganPrefix)
-              .replace(/\[inpKelas\]|\[Kelas\]/gi, kelas)
-              .replace(/\[inpPeruntukan\]|\[Peruntukan\]/gi, peruntukan);
-          })()}.`,
+          `- Heading (tampilkan baris judul ini saja tanpa badge tahun ajaran atau subjudul terpisah): ${interpolateTokens(headingStandar)}.`,
           `- Menu & navigasi interaktif: ${menuStandar}.`,
           "  * Penulisan label tombol counter & Peta WAJIB ringkas:",
           "    - Tombol penghitung progres soal HANYA menampilkan angka saja TANPA kata 'Terjawab' (misalnya '0/5' atau '0/50', dan berubah menjadi '3/5' saat 3 soal terisi).",
@@ -3195,11 +3269,17 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "  * Ketika siswa menekan tombol 'Peta ([Awal]–[Akhir])' saat header dalam keadaan tersembunyi/menyusut, panel header penuh LANGSUNG MUNCUL KEMBALI (bersamaan dengan membuka/toggle kotak Peta soal), dan tetap muncul rapi sampai siswa menutup/menggulir halaman lebih lanjut; saat scroll kembali ke posisi paling atas (<= 30px), header penuh juga tampil normal."
               ]
             : []),
-          `- Timer (${durasi} menit): ${timerStandar}. Pastikan tulisan label pada kotak timer mengambang WAJIB memakai kata 'WAKTU' (bukan 'TIME LEFT').`,
-          ...(shopeeAffiliateUrl
+          modePeruntukanSoal === "real_exam"
+            ? `- Timer (${durasi} menit — MODE SIMULASI REAL UJIAN): kotak WAKTU (bukan 'TIME LEFT') mengambang di posisi default bottom-center (bisa digeser, padding-bottom cukup agar tidak menutupi soal terbawah, tanpa margin kosong kanan) berjalan terus-menerus TANPA tombol Jeda dan TANPA tombol Off, dilengkapi notifikasi sisa waktu 15, 10, 5, 2 menit serta penguncian otomatis seluruh opsi saat waktu habis.`
+            : `- Timer (${durasi} menit): ${timerStandar}. Pastikan tulisan label pada kotak timer mengambang WAJIB memakai kata 'WAKTU' (bukan 'TIME LEFT').`,
+          ...(modePeruntukanSoal === "real_exam"
             ? [
-                `- ATURAN TERPADU AFFILIATE SHOPEE & VARIABEL afclick PER HALAMAN (${shopeeAffiliateUrl}):`,
-                `  * Simpan URL affiliate pada satu konstanta JS: const SHOPEE_AFFILIATE_URL = "${shopeeAffiliateUrl}";`,
+                "- ATURAN AFFILIATE SHOPEE DINONAKTIFKAN (MODE SIMULASI REAL UJIAN): Karena mode adalah Simulasi Real Ujian, SELURUH mekanisme tautan dan pemicu klik tab baru ke Shopee WAJIB DINONAKTIFKAN (anggap const afclick = 1 secara permanen dan JANGAN membuka tab baru ke Shopee dari tombol progres, kata 'WAKTU', kotak rekapitulasi, tombol reset, tombol CEK, maupun kotak pembahasan) agar peserta ujian tidak terganggu."
+              ]
+            : effectiveShopeeUrl
+            ? [
+                `- ATURAN TERPADU AFFILIATE SHOPEE & VARIABEL afclick PER HALAMAN (${effectiveShopeeUrl}):`,
+                `  * Simpan URL affiliate pada satu konstanta JS: const SHOPEE_AFFILIATE_URL = "${effectiveShopeeUrl}";`,
                 "  * Buat key localStorage unik khusus untuk halaman paket soal itu agar variabel afclick TIDAK PERNAH bercampur dengan halaman paket soal lainnya di domain yang sama: const AF_PAGE_KEY = 'afclick_' + encodeURIComponent(location.pathname + location.search); (baca saat muat: let afclick = localStorage.getItem(AF_PAGE_KEY) === '1' ? 1 : 0;).",
                 "  * Buat satu fungsi pembantu terpusat, misalnya triggerShopeeAffiliateOnce(triggerSource, skipWindowOpen = false): jika afclick !== 1, kirim event pelacakan ke Google Tag Manager terlebih dahulu lewat window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'shopee_affiliate_click', trigger_source: triggerSource, affiliate_url: SHOPEE_AFFILIATE_URL, page_host: location.hostname, page_path: location.pathname, page_url: location.origin + location.pathname }); lalu buka SHOPEE_AFFILIATE_URL di tab baru jika !skipWindowOpen (window.open(SHOPEE_AFFILIATE_URL, '_blank', 'noopener,noreferrer')) agar halaman kuis & pembahasan tetap terbuka, kemudian SEGERA simpan localStorage.setItem(AF_PAGE_KEY, '1'); afclick = 1; dan nonaktifkan/bersihkan seluruh pemicu tautan Shopee di halaman ini supaya klik berikutnya TIDAK lagi membuka Shopee (penggunaan location.hostname & location.pathname menjaga pelacakan tetap portabel di https://latihanonline.github.io/ maupun URL/domain lain di masa depan).",
                 "  * DAFTAR PEMICU TAB BARU SHOPEE (HANYA JIKA afclick != 1):",
@@ -3212,15 +3292,15 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           ...(tombolCekPerSoal
             ? [
                 "- Tombol CEK di Akhir Tiap Soal (Mode Ganda: Per-Nomor & Akhir Paket):",
-                "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai.",
-                ...(shopeeAffiliateUrl
+                "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai (catatan: pada Mode Simulasi Real Ujian, tombol CEK disembunyikan/dinonaktifkan selama ujian belum disubmit).",
+                ...(effectiveShopeeUrl
                   ? [
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan nomor X BELUM dijawab:",
                       "    - Tampilkan pesan 'Silakan pilih atau lengkapi jawaban Soal X terlebih dahulu.' dengan efek BERKEDIP (CSS @keyframes blinkAlert / animasi kedip yang jelas namun tetap terbaca) agar user paham mekanismenya harus berusaha menjawab dahulu (isChecked tetap false dan jangan membocorkan kunci).",
                       "    - JIKA afclick != 1: panggil triggerShopeeAffiliateOnce('cek_belum_jawab') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, klik CEK saat belum menjawab hanya menampilkan teks berkedip tanpa membuka Shopee).",
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan sudah dijawab (isChecked === false):",
                       "    - Langsung set isChecked = true untuk soal nomor X, tampilkan status Benar hijau / Salah atau Kurang Tepat merah, kunci jawaban, serta pembahasan lengkap + analisis opsi lainnya tepat di bawah soal nomor X, lalu perbarui warna status nomor X di kotak Peta dan hitungan skor berjalan (tanpa mengoreksi soal lain dan tanpa menghentikan timer).",
-                      `    - Jika afclick != 1: ubah tombol 'CEK' pada soal nomor X tersebut menjadi tombol/tautan eksternal <a href="${shopeeAffiliateUrl}" target="_blank" rel="noopener noreferrer"> agar halaman pembahasan tetap terbuka di tab asal saat diklik; ketika user mengeklik tautan tersebut, panggil triggerShopeeAffiliateOnce('cek_tautan_setelah_bahas', true) untuk mengirim event dataLayer dan menyimpan afclick = 1 di localStorage halaman ini lalu seketika nonaktifkan seluruh tombol 'CEK' yang berstatus isChecked = true (hapus tautan eksternal Shopee, beri disabled / aria-disabled='true' / pointer-events: none) sehingga diklik lagi tidak merespon.`,
+                      `    - Jika afclick != 1: ubah tombol 'CEK' pada soal nomor X tersebut menjadi tombol/tautan eksternal <a href="${effectiveShopeeUrl}" target="_blank" rel="noopener noreferrer"> agar halaman pembahasan tetap terbuka di tab asal saat diklik; ketika user mengeklik tautan tersebut, panggil triggerShopeeAffiliateOnce('cek_tautan_setelah_bahas', true) untuk mengirim event dataLayer dan menyimpan afclick = 1 di localStorage halaman ini lalu seketika nonaktifkan seluruh tombol 'CEK' yang berstatus isChecked = true (hapus tautan eksternal Shopee, beri disabled / aria-disabled='true' / pointer-events: none) sehingga diklik lagi tidak merespon.`,
                       "    - Jika afclick == 1: tombol 'CEK' TIDAK LAGI menjadi tautan eksternal Shopee — pada soal yang sudah isChecked = true tombol tidak merespon sama sekali jika diklik, sedangkan pada soal baru yang belum dicek klik pertama hanya membuka pembahasan (isChecked = true) lalu tombolnya langsung nonaktif.",
                       "  * Klik pada Kotak Pembahasan / Analisis Opsi setelah klik 'CEK':",
                       "    - Apabila user mengeklik bagian mana saja di dalam kotak Pembahasan / Analisis Opsi/Pernyataan Lainnya pada soal yang sudah di-'CEK' dan afclick != 1: panggil triggerShopeeAffiliateOnce('kotak_pembahasan') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 di localStorage halaman ini (setelah afclick == 1, kotak pembahasan tidak lagi membuka Shopee saat diklik agar nyaman dibaca/disalin)."
@@ -3297,6 +3377,13 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "  * Pastikan teks disclaimer tetap jelas terbaca pada mode terang maupun mode gelap serta boleh menampilkan nomor/kontak Pak @proyek sebagai tautan rapi atau teks biasa."
               ]
             : []),
+          ...(footerHalamanSoal
+            ? [
+                "- Baris Terbawah Setiap Halaman Soal (Footer Layar Wajib — Semua Mode & Semua Tampilan):",
+                `  * Di baris paling bawah setiap halaman soal — BAIK pada Mode Simulasi Real Ujian MAUPUN Mode Latihan Sebelum Ujian, serta BAIK dalam format tampilan 1 layar 1 soal MAUPUN 1 layar full soal — WAJIB tampilkan footer halaman (<footer class="page-bottom-footer">) dengan teks persis: "${interpolateTokens(footerHalamanSoal)}"`,
+                "  * Posisikan footer ini rapi di baris paling bawah konten (setelah soal/navigasi panah/rekapitulasi/pengumuman, tetap berada di atas ruang padding bawah agar tidak tertutup kotak WAKTU bottom-center), ukuran font 12px–13px, rata tengah, dengan kontras warna yang jelas di semua tema."
+              ]
+            : []),
           "",
           ...designLines,
           "",
@@ -3304,9 +3391,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           `- Tata letak & cetak A4: ${layoutAkses}.`,
           ...(printWatermarkOn
             ? (() => {
-                const useFallbackBoth = !printWatermarkHeader && !printWatermarkFooter;
-                const hdrTxt = printWatermarkHeader || (useFallbackBoth ? "[ISI TEKS WATERMARK HEADER KAMU DI SINI]" : "");
-                const ftrTxt = printWatermarkFooter || (useFallbackBoth ? "[ISI TEKS WATERMARK FOOTER KAMU DI SINI]" : "");
+                const resolvedHeaderRaw = interpolateTokens(printWatermarkHeader);
+                const resolvedFooterRaw = interpolateTokens(printWatermarkFooter);
+                const useFallbackBoth = !resolvedHeaderRaw && !resolvedFooterRaw;
+                const hdrTxt = resolvedHeaderRaw || (useFallbackBoth ? "[ISI TEKS WATERMARK HEADER KAMU DI SINI]" : "");
+                const ftrTxt = resolvedFooterRaw || (useFallbackBoth ? "[ISI TEKS WATERMARK FOOTER KAMU DI SINI]" : "");
                 return [
                   "- KONFIGURASI CSS KHUSUS PRINT (@media print & @page) — CUSTOM PRINTING WATERMARK HEADER & FOOTER (CTRL+P / SAVE AS PDF):",
                   "  * Manipulasi Header & Footer Bawaan Browser + Anti-Tumpang-Tindih:",
@@ -3670,11 +3759,13 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const FORM_STORAGE_KEY = "pb_form_state_v1";
       const DEFAULT_ATURAN_SIMBOL = "Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) atau tag HTML standar (sup/sub) sebagai alternatif penulisan sintaks/simbol rumus & sains agar selalu terbaca rapi tanpa error rendering di HP maupun saat disalin; hindari sintaks LaTeX mentah ($...$ atau \\frac) yang tampil sebagai teks mentah.";
       const OLD_DEFAULT_ATURAN_SIMBOL = "Hindari sintaks LaTeX mentah bila menyulitkan penyalinan HTML/teks; gunakan teks biasa atau tag HTML standar";
-      const DEFAULT_HEADING_STANDAR = "[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061";
+      const DEFAULT_HEADING_STANDAR = "[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] dari  [inpPublishBaseUrl]";
       const OLD_DEFAULT_HEADING_STANDARS = [
         "Badge tahun ajaran, judul [Mapel] Kelas 8 SMP — ala Pak @proyek, dan subjudul Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi",
-        "Hanya Judul [inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061"
+        "Hanya Judul [inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061",
+        "[inpMapel] Kelas [inpKelas] • Soal Standar [inpPeruntukan] — ala Pak @proyek 08986886061"
       ];
+      const DEFAULT_FOOTER_HALAMAN_SOAL = "Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Pesan ke WA 08986886061 •  [inpPublishBaseUrl]";
       const DEFAULT_MENU_STANDAR = "Tombol angka progres 0/50 (tampilkan angkanya saja tanpa kata 'Terjawab', mis. 0/5 atau 0/50), tombol toggle Peta (1–50) menyesuaikan rentang nomor soal aktif (mis. Peta (46-50), tanpa kata 'Nomor') dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
       const OLD_DEFAULT_MENU_STANDAR = "Tombol Terjawab: X / 50, tombol toggle Peta Nomor (1–50) dengan legenda Belum/Terisi/Benar/Salah/Kurang (kotak Peta Nomor wajib dilengkapi tombol tanda X untuk menutupnya kembali serta auto-close otomatis setelah 6 detik), dan tombol hijau Selesai & Koreksi Semua";
       const OLD_DEFAULT_UKURAN_HEADER = "Header Ramping & Compact (tinggi hemat sekitar 64–90px, judul 1–2 baris, tidak sticky penuh agar 85%+ area layar langsung menampilkan soal)";
@@ -3691,8 +3782,15 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const DEFAULT_GH_FOLDER_SLUG = "SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203";
       const DEFAULT_GH_IMG_EXT = "png";
       const DEFAULT_PUBLISH_BASE_URL = "https://latihanonline.github.io/";
-      const DEFAULT_PRINT_WATERMARK_HEADER = "Latihan Soal Interaktif • ala Pak @proyek (08986886061)";
-      const DEFAULT_PRINT_WATERMARK_FOOTER = "Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4";
+      const DEFAULT_KISI_KISI = "Sesuai kisi-kisi soal yang diunggah. Boleh mengutip atau meniru wacana dari bank soal manapun atau pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi jika ditentukan jenis dan format soal untuk setiap nomor.";
+      const OLD_DEFAULT_KISI_KISI = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
+      const DEFAULT_LAYOUT_AKSES = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print). Saya juga SUDAH  mengupload panduan design html-nya di file: DESIGN-HTML-CSS-BOILER-PLATE-FOR-CONSISTENCY-gemini-code-output.html";
+      const OLD_DEFAULT_LAYOUT_AKSES = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
+      const DEFAULT_PRINT_WATERMARK_HEADER = "[inpMapel] Kelas [inpKelas] • [inpPeruntukan] — diambil dari [inpPublishBaseUrl]";
+      const OLD_DEFAULT_PRINT_WATERMARK_HEADER = "Latihan Soal Interaktif • ala Pak @proyek (08986886061)";
+      const DEFAULT_PRINT_WATERMARK_FOOTER = "Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Order ke WA 08986886061 •  [inpPublishBaseUrl]";
+      const OLD_DEFAULT_PRINT_WATERMARK_FOOTER = "Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4";
+      const DEFAULT_PENGUMUMAN_REAL_EXAM = "Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.";
       const DEFAULT_SEO_SNIPPETS = [
         "<!-- Google Tag Manager -->",
         `<${"script"}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':`,
@@ -3770,6 +3868,14 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               el.value = DEFAULT_MENU_STANDAR;
             } else if (el.id === "inpTimerStandar" && strVal.trim() === OLD_DEFAULT_TIMER_STANDAR) {
               el.value = DEFAULT_TIMER_STANDAR;
+            } else if (el.id === "inpKisiKisi" && strVal.trim() === OLD_DEFAULT_KISI_KISI) {
+              el.value = DEFAULT_KISI_KISI;
+            } else if (el.id === "inpLayoutAkses" && strVal.trim() === OLD_DEFAULT_LAYOUT_AKSES) {
+              el.value = DEFAULT_LAYOUT_AKSES;
+            } else if (el.id === "inpPrintWatermarkHeader" && strVal.trim() === OLD_DEFAULT_PRINT_WATERMARK_HEADER) {
+              el.value = DEFAULT_PRINT_WATERMARK_HEADER;
+            } else if (el.id === "inpPrintWatermarkFooter" && strVal.trim() === OLD_DEFAULT_PRINT_WATERMARK_FOOTER) {
+              el.value = DEFAULT_PRINT_WATERMARK_FOOTER;
             } else if (
               el.id === "inpSeoSnippets" &&
               ((strVal.trim() === "" && !savedState._seoGtmOfficialV1) ||
@@ -3782,11 +3888,29 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           }
         });
 
+        syncModePeruntukanUI();
         syncMainModelRangeUI();
         const savedBatchStep = Object.prototype.hasOwnProperty.call(savedState, "selBatchStep")
           ? parseInt(savedState.selBatchStep, 10) || 1
           : 1;
         syncBatchOptionsUI(savedBatchStep);
+      }
+
+      function syncModePeruntukanUI() {
+        const modeSel = document.getElementById("selModePeruntukanSoal");
+        const examBox = document.getElementById("realExamConfigBox");
+        const hasilSel = document.getElementById("selHasilRealExam");
+        const annGroup = document.getElementById("realExamAnnouncementGroup");
+        if (!modeSel || !examBox) return;
+        const isRealExam = modeSel.value === "real_exam";
+        examBox.style.display = isRealExam ? "block" : "none";
+        if (hasilSel && annGroup) {
+          annGroup.style.display = isRealExam && hasilSel.value === "announcement_only" ? "block" : "none";
+        }
+        const shopeeNotice = document.getElementById("shopeeRealExamNotice");
+        if (shopeeNotice) {
+          shopeeNotice.style.display = isRealExam ? "block" : "none";
+        }
       }
 
       function getGhRawParts(custom) {
@@ -3925,9 +4049,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           return;
         }
         el.addEventListener("input", () => {
+          syncModePeruntukanUI();
           updatePromptOutput();
         });
         el.addEventListener("change", () => {
+          syncModePeruntukanUI();
           updatePromptOutput();
         });
       });
@@ -4032,12 +4158,18 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           let msg = "";
 
           if (blockNum === 1) {
+            const modePengerjaanVal = document.getElementById("selModePeruntukanSoal").value;
+            const hasilExamVal = document.getElementById("selHasilRealExam").value;
             ok =
               document.getElementById("inpPeruntukan").value.trim() !== "" &&
               document.getElementById("inpMapel").value.trim() !== "" &&
               document.getElementById("inpKelas").value.trim() !== "";
+            const modeLabel =
+              modePengerjaanVal === "real_exam"
+                ? `Mode Simulasi Real Ujian (${hasilExamVal === "announcement_only" ? "Pengumuman Resmi Tanpa Skor" : "Skor & Pembahasan Terbuka"})`
+                : "Mode Latihan Sebelum Ujian (1 Layar Full + Toggle Panah)";
             msg = ok
-              ? "Blok 1 valid: Peruntukan tes, identitas mata pelajaran, kelas, dan durasi waktu sudah terisi."
+              ? `Blok 1 valid: Peruntukan tes, identitas mata pelajaran, kelas, durasi waktu, serta ${modeLabel} sudah terisi.`
               : "Blok 1 belum lengkap: Isi peruntukan tes, nama mata pelajaran, dan jenjang kelas terlebih dahulu.";
           } else if (blockNum === 2) {
             const selectedMain = getSelectedMainModels();
@@ -4099,13 +4231,17 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               document.getElementById("inpMenuStandar").value.trim() !== "";
             const extras4 = [];
             if (autoHideOn) extras4.push("header auto-hide 1 baris Peta");
+            const isRealExamMode = document.getElementById("selModePeruntukanSoal").value === "real_exam";
             if (cekPerSoalOn) {
               extras4.push(
-                shopeeAfUrl
+                shopeeAfUrl && !isRealExamMode
                   ? "tombol CEK per soal (pemicu affiliate Shopee + blinking alert + afclick=1 per halaman)"
                   : "tombol CEK per soal"
               );
-            } else if (shopeeAfUrl) {
+            }
+            if (isRealExamMode) {
+              extras4.push("affiliate Shopee dinonaktifkan (mode Real Ujian / afclick=1)");
+            } else if (!cekPerSoalOn && shopeeAfUrl) {
               extras4.push("pemicu affiliate Shopee (progress/WAKTU/rekapitulasi/reset + afclick=1 per halaman)");
             }
             if (bahasSemuaOpsiOn) extras4.push("penjelasan tiap opsi salah");
@@ -4116,8 +4252,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               );
             }
             if (discModeVal !== "none" && discTextVal) extras4.push("disclaimer AI");
+            if (document.getElementById("inpFooterHalamanSoal").value.trim()) extras4.push("footer baris terbawah");
             msg = ok
-              ? `Blok 4 valid: Standar heading ala Pak @proyek, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
+              ? `Blok 4 valid: Standar heading, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
               : "Blok 4 belum lengkap: Pastikan standar heading dan menu interaktif terisi.";
           } else if (blockNum === 5) {
             ok =
@@ -4279,6 +4416,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpTahun").value = "";
           document.getElementById("inpKurikulum").value = "";
           document.getElementById("inpDurasi").value = "100";
+          document.getElementById("selModePeruntukanSoal").value = "latihan";
+          document.getElementById("selHasilRealExam").value = "score_and_explanation";
+          document.getElementById("inpPengumumanRealExam").value = DEFAULT_PENGUMUMAN_REAL_EXAM;
+          syncModePeruntukanUI();
           document.getElementById("inpJumlahSoal").value = "50";
           document.getElementById("selBatchMode").value = "single";
           document.getElementById("inpBatchSize").value = "50";
@@ -4296,7 +4437,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           applySubOptionPresetForSelected(["literasi_banyak"]);
 
           document.getElementById("inpBentukSoal").value = "PG (Pilihan Ganda), PGK (Pilihan Ganda Kompleks), Menjodohkan, Isian atau B-S (Benar-Salah) sesuai indikator kisi-kisi.";
-          document.getElementById("inpKisiKisi").value = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
+          document.getElementById("inpKisiKisi").value = DEFAULT_KISI_KISI;
           document.getElementById("chkOverrideKisiKisi").checked = true;
           document.getElementById("chkStrictWordingIndikator").checked = true;
           document.getElementById("chkAuditInternalKisiKisi").checked = true;
@@ -4307,6 +4448,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpHeadingStandar").value = DEFAULT_HEADING_STANDAR;
           document.getElementById("inpMenuStandar").value = DEFAULT_MENU_STANDAR;
           document.getElementById("inpTimerStandar").value = DEFAULT_TIMER_STANDAR;
+          document.getElementById("inpFooterHalamanSoal").value = DEFAULT_FOOTER_HALAMAN_SOAL;
           document.getElementById("chkHeaderAutoHidePeta").checked = true;
           document.getElementById("chkTombolCekPerSoal").checked = true;
           document.getElementById("inpShopeeAffiliateUrl").value = DEFAULT_SHOPEE_AFFILIATE_URL;
@@ -4327,7 +4469,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("chkFontControl").checked = true;
           document.getElementById("chkStudentThemeSwitcher").checked = true;
           document.getElementById("chkChartDataLabels").checked = true;
-          document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
+          document.getElementById("inpLayoutAkses").value = DEFAULT_LAYOUT_AKSES;
           document.getElementById("inpFormatOutput").selectedIndex = 0;
           document.getElementById("chkUploadedBoilerplate").checked = false;
           document.getElementById("inpBoilerplateFileName").value = "";
