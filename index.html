@@ -1959,6 +1959,15 @@
           </label>
         </div>
 
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="selTampilkanSumberReferensi">Tampilkan Informasi Sumber Referensi Soal di Halaman Web</label>
+          <select id="selTampilkanSumberReferensi">
+            <option value="hide" selected>Jangan beri informasi tentang sumber referensi soalnya (Sembunyikan asal file, buku, sekolah, atau bank soal dari halaman HTML)</option>
+            <option value="show">Tampilkan sumber referensi soalnya secara jelas di pengantar/header atau kartu info paket soal</option>
+            <option value="show_footer">Tampilkan informasi sumber referensi soalnya secara ringkas di bagian catatan kaki (footer) saja</option>
+          </select>
+        </div>
+
         <div class="field-group">
           <label for="inpCatatanRujukan">Instruksi Tambahan Override Kisi-Kisi &amp; Pertimbangan Contoh Soal</label>
           <textarea id="inpCatatanRujukan" rows="3" placeholder="Tambahkan aturan prioritas file kisi-kisi atau cara membaca file contoh soal...">Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.</textarea>
@@ -2252,6 +2261,131 @@
             <option value="Arsitektur Website Portal Multi-Pelajaran: file HTML soal ini memakai link stylesheet CSS terpusat (mis. assets/kuis-theme.css) dengan JS mandiri atau terstruktur agar konsisten untuk banyak mapel di GitHub Pages (sertakan pula isi CSS terpusatnya jika diminta)">Portal Multi-Pelajaran: HTML Terhubung ke CSS Terpusat</option>
             <option value="Format Google Docs terstruktur rapi lengkap dengan kunci jawaban dan pembahasan">Format Google Docs (Kunci &amp; Pembahasan)</option>
           </select>
+        </div>
+      </div>
+
+      <div class="suboptions-panel" id="boilerplateExternalPanel">
+        <div class="block-sub-heading">
+          <span>Template Boilerplate &amp; External Static CSS / JS / Images (Cangkang Code HTML-CSS-JS)</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkUploadedBoilerplate" />
+            <div class="option-text-wrap">
+              <strong>Sudah Mengunggah File Template Boilerplate (HTML / CSS / JS Shell) <span class="suboption-tag">Cangkang Siap Pakai</span></strong>
+              <span>Centang jika Anda melampirkan file template boilerplate ke chat Gemini AI agar AI memakai cangkang HTML, CSS tema, dan fungsi mesin kuis dari file template tersebut tanpa menulis ulang struktur dari nol.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="inpBoilerplateFileName">Nama File Template Boilerplate yang Diunggah (Opsional)</label>
+          <input
+            type="text"
+            id="inpBoilerplateFileName"
+            value=""
+            placeholder="Misal: template-kuis-boilerplate.html (kosongkan jika merujuk langsung ke file terlampir)"
+          />
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkExternalStaticAssets" />
+            <div class="option-text-wrap">
+              <strong>Sudah Mengunggah Static CSS &amp; Static JS ke Server / Server Umum (External Script &amp; Stylesheet) <span class="suboption-tag">HTML Ringan &amp; Modular</span></strong>
+              <span>Centang jika file static CSS dan static JS mesin kuis sudah diunggah ke server sendiri atau server publik (GitHub Pages / CDN), sehingga Gemini AI cukup menautkan URL eksternal lewat <code>&lt;link rel="stylesheet"&gt;</code> dan <code>&lt;script src="..."&gt;</code> tanpa menuliskan ulang kode CSS/JS boilerplate panjang di dalam HTML.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom: 6px;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpExtCssUrl">Alamat URL Static CSS</label>
+            <input
+              type="text"
+              id="inpExtCssUrl"
+              value=""
+              placeholder="https://domain.com/assets/kuis.css"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpExtJsUrl">Alamat URL Static JS</label>
+            <input
+              type="text"
+              id="inpExtJsUrl"
+              value=""
+              placeholder="https://domain.com/assets/kuis.js"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpExtImgBaseUrl">Alamat URL Folder Images</label>
+            <input
+              type="text"
+              id="inpExtImgBaseUrl"
+              value=""
+              placeholder="https://domain.com/assets/images/"
+            />
+          </div>
+        </div>
+        <p class="small-note" style="margin: 0;">
+          Isikan URL server/CDN yang aktif (boleh isi salah satu atau ketiganya). Saat opsi External Static CSS/JS dicentang, Gemini AI akan menjadikan URL tersebut sebagai referensi cangkang <code>HTML</code> tanpa menduplikasi boilerplate CSS/JS secara inline.
+        </p>
+      </div>
+
+      <div class="suboptions-panel" id="printWatermarkPanel">
+        <div class="block-sub-heading">
+          <span>Custom Printing Watermark Header &amp; Footer (<code>@media print</code> &amp; <code>@page</code> untuk Ctrl+P / Save as PDF)</span>
+        </div>
+
+        <div class="vertical-options" style="margin-bottom: 12px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkPrintWatermark" checked />
+            <div class="option-text-wrap">
+              <strong>Aktifkan Custom Printing Watermark Header &amp; Footer <span class="suboption-tag">Running Header/Footer • Anti-Terpotong</span></strong>
+              <span>Wajibkan Gemini AI menyertakan konfigurasi CSS <code>@page</code> dan <code>@media print</code> (fixed running header/footer yang hanya muncul saat mencetak <code>Ctrl+P</code> / Save as PDF tanpa menumpuk isi soal) serta menjaga setiap kartu soal memakai <code>break-inside: avoid; page-break-inside: avoid;</code>.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom: 10px;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpPrintWatermarkHeader">Teks Custom Watermark Header (Awal Setiap Halaman Cetak)</label>
+            <input
+              type="text"
+              id="inpPrintWatermarkHeader"
+              value="Latihan Soal Interaktif • ala Pak @proyek (08986886061)"
+              placeholder="Misal: Latihan Soal Interaktif • Pak @proyek (08986886061)"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="selPrintWatermarkHeaderAlign">Posisi Watermark Header</label>
+            <select id="selPrintWatermarkHeaderAlign">
+              <option value="center" selected>Rata Tengah (Center)</option>
+              <option value="left">Rata Kiri (Left)</option>
+              <option value="right">Rata Kanan (Right)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom: 0;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpPrintWatermarkFooter">Teks Custom Watermark Footer (Akhir Setiap Halaman Cetak)</label>
+            <input
+              type="text"
+              id="inpPrintWatermarkFooter"
+              value="Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4"
+              placeholder="Misal: Sumber Belajar Online • https://latihanonline.github.io/"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="selPrintWatermarkFooterAlign">Posisi Watermark Footer</label>
+            <select id="selPrintWatermarkFooterAlign">
+              <option value="center" selected>Rata Tengah (Center)</option>
+              <option value="left">Rata Kiri (Left)</option>
+              <option value="right">Rata Kanan (Right)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -2768,7 +2902,19 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const auditInternalKisiKisi = document.getElementById("chkAuditInternalKisiKisi").checked;
         const rujukanContohSoal = document.getElementById("chkRujukanContohSoal").checked;
         const modeMatematika = document.getElementById("chkModeMatematika").checked;
+        const tampilkanSumberReferensi = document.getElementById("selTampilkanSumberReferensi").value;
         const catatanRujukan = document.getElementById("inpCatatanRujukan").value.trim();
+        const uploadedBoilerplate = document.getElementById("chkUploadedBoilerplate").checked;
+        const boilerplateFileName = document.getElementById("inpBoilerplateFileName").value.trim();
+        const externalStaticAssets = document.getElementById("chkExternalStaticAssets").checked;
+        const extCssUrl = document.getElementById("inpExtCssUrl").value.trim();
+        const extJsUrl = document.getElementById("inpExtJsUrl").value.trim();
+        const extImgBaseUrl = document.getElementById("inpExtImgBaseUrl").value.trim();
+        const printWatermarkOn = document.getElementById("chkPrintWatermark").checked;
+        const printWatermarkHeader = document.getElementById("inpPrintWatermarkHeader").value.trim();
+        const printWatermarkHeaderAlign = document.getElementById("selPrintWatermarkHeaderAlign").value;
+        const printWatermarkFooter = document.getElementById("inpPrintWatermarkFooter").value.trim();
+        const printWatermarkFooterAlign = document.getElementById("selPrintWatermarkFooterAlign").value;
 
         const paletWarna = document.getElementById("selPaletWarna").value;
         const fontFamily = document.getElementById("selFontFamily").value;
@@ -2860,7 +3006,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         }
 
         const filePriorityLines = [];
-        if (overrideKisiKisi || strictWordingIndikator || auditInternalKisiKisi || rujukanContohSoal || catatanRujukan) {
+        if (overrideKisiKisi || strictWordingIndikator || auditInternalKisiKisi || rujukanContohSoal || catatanRujukan || tampilkanSumberReferensi) {
           filePriorityLines.push("ATURAN PRIORITAS FILE UNGGAHAN (OVERRIDE KISI-KISI, KEPATUHAN WORDING & AUDIT INTERNAL):");
           if (overrideKisiKisi) {
             filePriorityLines.push(
@@ -2893,6 +3039,19 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           if (rujukanContohSoal) {
             filePriorityLines.push(
               "- [RUJUKAN FILE CONTOH SOAL]: Apabila turut diunggah file contoh soal / bank soal rujukan, baca dan pelajari terlebih dahulu sebagai bahan pertimbangan dalam menyusun soal (gaya bahasa, level kedalaman materi, bobot kesukaran/HOTS, struktur stimulus/wacana, dan kualitas opsi pengecoh), sambil tetap memproduksi butir soal baru yang orisinal (tidak menyalin mentah kecuali diminta khusus)."
+            );
+          }
+          if (tampilkanSumberReferensi === "hide") {
+            filePriorityLines.push(
+              "- [KERAHASIAAN SUMBER REFERENSI SOAL — JANGAN TAMPILKAN]: DILARANG menampilkan, menyebutkan, atau membocorkan informasi apa pun mengenai sumber referensi soal (termasuk nama file PDF/DOCX yang diunggah, nama buku/penerbit, asal lembaga/tryout/sekolah sumber, tahun sumber asli, atau keterangan 'diadaptasi dari...') di dalam tampilan halaman HTML, header, footer, isi soal/pembahasan, komentar HTML/JS, maupun metadata SEO/JSON-LD."
+            );
+          } else if (tampilkanSumberReferensi === "show") {
+            filePriorityLines.push(
+              "- [TAMPILKAN SUMBER REFERENSI SOAL]: Cantumkan keterangan sumber referensi materi/soal secara jelas dan rapi (pada bagian pengantar di atas daftar soal atau sub-info kartu header) berdasarkan dokumen referensi yang dilampirkan."
+            );
+          } else if (tampilkanSumberReferensi === "show_footer") {
+            filePriorityLines.push(
+              "- [TAMPILKAN SUMBER REFERENSI DI FOOTER SAJA]: Cantumkan informasi sumber referensi materi/soal secara ringkas, sopan, dan tidak mencolok hanya di bagian catatan kaki (footer) paling bawah halaman."
             );
           }
           if (catatanRujukan) {
@@ -3143,6 +3302,34 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           "",
           "TATA LETAK, AKSESIBILITAS & KONTROL KUALITAS:",
           `- Tata letak & cetak A4: ${layoutAkses}.`,
+          ...(printWatermarkOn
+            ? (() => {
+                const useFallbackBoth = !printWatermarkHeader && !printWatermarkFooter;
+                const hdrTxt = printWatermarkHeader || (useFallbackBoth ? "[ISI TEKS WATERMARK HEADER KAMU DI SINI]" : "");
+                const ftrTxt = printWatermarkFooter || (useFallbackBoth ? "[ISI TEKS WATERMARK FOOTER KAMU DI SINI]" : "");
+                return [
+                  "- KONFIGURASI CSS KHUSUS PRINT (@media print & @page) — CUSTOM PRINTING WATERMARK HEADER & FOOTER (CTRL+P / SAVE AS PDF):",
+                  "  * Manipulasi Header & Footer Bawaan Browser + Anti-Tumpang-Tindih:",
+                  "    - Atur @page { size: A4; margin: 20mm 14mm 20mm 14mm; } agar halaman cetak bersih dan memiliki ruang aman di sisi atas dan bawah tiap halaman.",
+                  "    - Gunakan teknik running header & running footer yang HANYA muncul saat @media print (di layar biasa WAJIB display: none;): pasang elemen .print-watermark-header (position: fixed; top: 0; left: 0; right: 0;) dan .print-watermark-footer (position: fixed; bottom: 0; left: 0; right: 0;), SERTA bungkus area soal di dalam struktur spacer cetak (misalnya wrapper tabel cetak dengan <thead>/<tfoot> ber-height aman ~12mm–14mm di @media print, atau margin/padding aman yang sinkron dengan @page) sehingga header & footer kustom muncul rapi di awal & akhir SETIAP halaman tanpa pernah menimpa teks soal di halaman 1, 2, dst.",
+                  ...(hdrTxt
+                    ? [
+                        `  * Custom Watermark Header (Awal Setiap Halaman):`,
+                        `    - Tampilkan teks persis: "${hdrTxt}"`,
+                        `    - Posisi: text-align: ${printWatermarkHeaderAlign}; di bagian paling atas setiap halaman cetak, ukuran font kecil rapi 10px–11px, warna abu-abu gelap/redup (#475569 / #64748b) agar tidak mengganggu keterbacaan soal, dengan garis pembatas tipis di bawahnya (border-bottom: 1px solid #cbd5e1; padding-bottom: 4px;).`
+                      ]
+                    : []),
+                  ...(ftrTxt
+                    ? [
+                        `  * Custom Watermark Footer (Akhir Setiap Halaman):`,
+                        `    - Tampilkan teks persis: "${ftrTxt}"`,
+                        `    - Posisi: text-align: ${printWatermarkFooterAlign}; di bagian paling bawah setiap halaman cetak, ukuran font kecil senada 10px–11px, warna abu-abu gelap/redup (#475569 / #64748b), dengan garis pembatas tipis di atasnya (border-top: 1px solid #cbd5e1; padding-top: 4px;).`
+                      ]
+                    : []),
+                  "  * Jaga Tata Letak Soal Saat Cetak: WAJIB terapkan break-inside: avoid; page-break-inside: avoid; pada setiap kotak soal (.q-card) serta elemen tabel/gambar/pembahasan agar tidak ada satu pun soal yang terpotong di tengah-tengah saat berpindah halaman. Sembunyikan pula floating timer, tombol CEK, ikon G, tombol navigasi peta/tema/font di @media print dan paksa latar putih & teks hitam kontras agar hasil PDF bersih."
+                ];
+              })()
+            : []),
           `- Aturan penulisan sintaks/simbol (Prioritas Alternatif Unicode): ${aturanSimbol || "Prioritaskan karakter Unicode bersih (° ∠ √ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ₁ ₂ → ⇒) sebagai alternatif utama penulisan sintaks/simbol rumus agar terbaca universal tanpa sintaks LaTeX mentah."}.`,
           `- Gambar ilustrasi & hotlinking (GitHub Pages): ${gambarIlustrasi}`,
           ...(svgMitigasiStrict
@@ -3385,6 +3572,33 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "  * Menjodohkan: hasil dekode pasangan premis-jawaban (array/objek pasangan) wajib 100% identik saat dicocokkan oleh checkSingleQuestion dan gradeAllQuestions."
               ]
             : []),
+          ...(uploadedBoilerplate || externalStaticAssets
+            ? [
+                "",
+                "TEMPLATE BOILERPLATE & EXTERNAL STATIC CSS/JS/IMAGES (CANGKANG CODE HTML-CSS-JS):",
+                ...(uploadedBoilerplate
+                  ? [
+                      `- [FILE TEMPLATE BOILERPLATE SUDAH DIUNGGAH]: Pengguna sudah mengunggah file template boilerplate HTML/CSS/JS${boilerplateFileName ? ` (bernama "${boilerplateFileName}")` : ""} ke dalam sesi chat ini.`,
+                      "  * WAJIB gunakan struktur cangkang HTML, kelas CSS, variabel tema, header/peta/timer, dan fungsi mesin kuis yang ada di dalam file template boilerplate tersebut secara langsung (JANGAN merombak ulang cangkang dari nol). Cukup sesuaikan metadata judul/<head>, isi array QUESTIONS, serta fitur tambahan terbaru yang diminta pada prompt ini."
+                    ]
+                  : []),
+                ...(externalStaticAssets
+                  ? [
+                      "- [EXTERNAL STATIC CSS / JS SUDAH DIUNGGAH DI SERVER]: File static CSS dan static JS cangkang kuis SUDAH tersedia di server / server umum sebagai aset eksternal.",
+                      "  * Buatlah file HTML yang RINGAN & MODULAR dengan memanggil stylesheet/script eksternal berikut (JANGAN menulis ulang kode CSS/JS boilerplate mesin kuis secara inline apabila sudah ditangani file eksternal tersebut):",
+                      extCssUrl
+                        ? `  * URL Static CSS: wajib tautkan di dalam <head> dengan <link rel="stylesheet" href="${extCssUrl}">`
+                        : "  * URL Static CSS: belum diisi spesifik (jika memang dipisah, sisipkan komentar penanda atau tautkan placeholder <link rel=\"stylesheet\" href=\"[URL_CSS_EKSTERNAL]\">).",
+                      extJsUrl
+                        ? `  * URL Static JS: wajib tautkan di bagian bawah sebelum </body> dengan <${"script"} src="${extJsUrl}" defer></${"script"}>, dan letakkan definisi data konstanta soal (array QUESTIONS + konfigurasi paket halaman) di dalam HTML sebelum inisialisasi script eksternal tersebut agar langsung terbaca.`
+                        : `  * URL Static JS: belum diisi spesifik (sisipkan definisi array QUESTIONS lalu tautkan <${"script"} src="[URL_JS_EKSTERNAL]" defer></${"script"}> jika memakai script mesin kuis eksternal).`,
+                      extImgBaseUrl
+                        ? `  * URL Folder / Base Images: gunakan basis URL "${extImgBaseUrl}" untuk seluruh aset gambar/ikon statis umum yang dirujuk cangkang (kecuali gambar soal bernomor yang memakai path khusus GitHub Raw di atas jika ikut diaktifkan).`
+                        : "  * URL Folder / Base Images: ikuti aturan path gambar pada bagian gambar/aset di atas."
+                    ]
+                  : [])
+              ]
+            : []),
           "",
           `FORMAT & ARSITEKTUR KELUARAN: ${formatOutput}.`,
           ...(ghRawImages || imgZoomModal
@@ -3477,6 +3691,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const DEFAULT_GH_FOLDER_SLUG = "SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203";
       const DEFAULT_GH_IMG_EXT = "png";
       const DEFAULT_PUBLISH_BASE_URL = "https://latihanonline.github.io/";
+      const DEFAULT_PRINT_WATERMARK_HEADER = "Latihan Soal Interaktif • ala Pak @proyek (08986886061)";
+      const DEFAULT_PRINT_WATERMARK_FOOTER = "Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4";
       const DEFAULT_SEO_SNIPPETS = [
         "<!-- Google Tag Manager -->",
         `<${"script"}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':`,
@@ -3853,6 +4069,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             const auditOn = document.getElementById("chkAuditInternalKisiKisi").checked;
             const refOn = document.getElementById("chkRujukanContohSoal").checked;
             const mathOn = document.getElementById("chkModeMatematika").checked;
+            const srcMode = document.getElementById("selTampilkanSumberReferensi").value;
             ok =
               document.getElementById("inpBentukSoal").value.trim() !== "" &&
               document.getElementById("inpKisiKisi").value.trim() !== "";
@@ -3862,6 +4079,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             if (auditOn) modeNotes.push("Audit Internal 1–N");
             if (refOn) modeNotes.push("Rujukan Contoh Soal");
             if (mathOn) modeNotes.push("Mode Matematika SVG");
+            modeNotes.push(srcMode === "hide" ? "Sembunyikan Sumber Referensi" : "Tampilkan Sumber Referensi");
             msg = ok
               ? `Blok 3 valid: Bentuk soal dan acuan kisi-kisi siap${modeNotes.length ? ` (${modeNotes.join(" • ")})` : ""}.`
               : "Blok 3 belum lengkap: Lengkapi bentuk soal dan ringkasan kisi-kisi.";
@@ -3919,6 +4137,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             if (document.getElementById("chkGhRawImages").checked || document.getElementById("chkImgZoomModal").checked) {
               seoNotes.push(`Nama File Wajib: ${getGhRawParts().forcedHtmlFilename}`);
             }
+            if (document.getElementById("chkUploadedBoilerplate").checked) seoNotes.push("Template Boilerplate");
+            if (document.getElementById("chkExternalStaticAssets").checked) seoNotes.push("External Static CSS/JS/Images");
+            if (document.getElementById("chkPrintWatermark").checked) seoNotes.push("Print Watermark Header/Footer");
             if (document.getElementById("chkObfuscateQuestions").checked) {
               const scopeTxt =
                 document.getElementById("selObfuscateScope").value === "with_stem_stimulus"
@@ -4081,6 +4302,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("chkAuditInternalKisiKisi").checked = true;
           document.getElementById("chkRujukanContohSoal").checked = true;
           document.getElementById("chkModeMatematika").checked = false;
+          document.getElementById("selTampilkanSumberReferensi").selectedIndex = 0;
           document.getElementById("inpCatatanRujukan").value = "Jika file kisi-kisi yang diunggah berbeda dengan parameter awal (jumlah soal, bentuk/format soal, pemetaan nomor, atau indikator subyek materi), jadikan file kisi-kisi sebagai acuan final yang meng-override setelan awal. Jika dilampirkan file contoh soal, pelajari pola kalimat, bobot HOTS, struktur stimulus, dan format penulisan opsi sebagai bahan pertimbangan tanpa menyalin soal secara verbatim.";
           document.getElementById("inpHeadingStandar").value = DEFAULT_HEADING_STANDAR;
           document.getElementById("inpMenuStandar").value = DEFAULT_MENU_STANDAR;
@@ -4107,6 +4329,17 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("chkChartDataLabels").checked = true;
           document.getElementById("inpLayoutAkses").value = "Susun nomor soal dan opsi jawaban secara vertikal ke bawah; di layar HP/mobile (max-width: 640px) kartu header dan kotak soal WAJIB melebar penuh hingga tepi kanan (width: 100% / 98% rata tengah tanpa celah kosong di sisi kanan untuk timer), max 820px di desktop, kontras warna tinggi, dan siap cetak A4 (@media print)";
           document.getElementById("inpFormatOutput").selectedIndex = 0;
+          document.getElementById("chkUploadedBoilerplate").checked = false;
+          document.getElementById("inpBoilerplateFileName").value = "";
+          document.getElementById("chkExternalStaticAssets").checked = false;
+          document.getElementById("inpExtCssUrl").value = "";
+          document.getElementById("inpExtJsUrl").value = "";
+          document.getElementById("inpExtImgBaseUrl").value = "";
+          document.getElementById("chkPrintWatermark").checked = true;
+          document.getElementById("inpPrintWatermarkHeader").value = DEFAULT_PRINT_WATERMARK_HEADER;
+          document.getElementById("selPrintWatermarkHeaderAlign").selectedIndex = 0;
+          document.getElementById("inpPrintWatermarkFooter").value = DEFAULT_PRINT_WATERMARK_FOOTER;
+          document.getElementById("selPrintWatermarkFooterAlign").selectedIndex = 0;
           document.getElementById("inpAturanSimbol").value = DEFAULT_ATURAN_SIMBOL;
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
           document.getElementById("chkSvgMitigasiStrict").checked = true;
