@@ -1134,12 +1134,14 @@
       color: #ffffff;
       border: none;
       border-radius: 8px;
-      padding: 11px 18px;
+      padding: 0;
+      width: 44px;
+      min-width: 44px;
       font-size: calc(15px * var(--fs-scale));
       font-weight: 700;
       cursor: pointer;
-      width: 100%;
-      margin-left: 0;
+      margin-left: auto;
+      flex: 0 0 auto;
     }
 
     .btn-back-top:hover {
@@ -1679,7 +1681,8 @@
       }
 
       .btn-back-top {
-        width: auto;
+        width: 44px;
+        min-width: 44px;
         margin-left: auto;
       }
     }
@@ -1806,7 +1809,9 @@
       }
 
       body[data-builder-layout="split"] .prompt-preview-col .btn-back-top {
-        width: auto;
+        width: 40px;
+        min-width: 40px;
+        padding: 0;
         margin-left: auto;
       }
 
@@ -2078,11 +2083,18 @@
             <select id="selHasilRealExam">
               <option value="score_and_explanation" selected>2. Default: Muncul Skor Akhir &amp; Pembahasan Terbuka</option>
               <option value="announcement_only">1. Jangan Munculkan Skor — Tampilkan Pengumuman Resmi (Tanggal Pengumuman &amp; Cara Melihat Hasil)</option>
+              <option value="score_and_announcement">3. Hasil/Skor + Pengumuman (Gabungan #1 &amp; #2 — Ringkasan Nilai/Hasil Ujian beserta Blok Pengumuman/Informasi)</option>
             </select>
           </div>
           <div class="field-group" id="realExamAnnouncementGroup" style="display: none; margin-bottom: 10px;">
-            <label for="inpPengumumanRealExam">Isi Pengumuman Resmi Setelah Submit (Tanggal Pengumuman &amp; Mekanisme Melihat Hasil)</label>
-            <textarea id="inpPengumumanRealExam" rows="2">Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.</textarea>
+            <label for="inpPengumumanRealExam">Isi Blok Pengumuman / Informasi Resmi Setelah Submit (Mendukung Teks Biasa maupun Kode HTML / CSS / JS)</label>
+            <textarea id="inpPengumumanRealExam" rows="4" spellcheck="false" placeholder="Ketik teks pengumuman atau tempelkan kode HTML / &lt;style&gt; / &lt;script&gt; (mis. tautan website pengumuman nilai resmi &amp; tautan download sertifikat hasil tes)...">Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.</textarea>
+            <div class="preset-chips" style="margin-top: 6px; margin-bottom: 4px;">
+              <button type="button" class="chip-btn" id="btnPresetAnnouncementHtmlTemplate">Sisipkan Contoh HTML/CSS/JS Tautan Hasil Resmi &amp; Download Sertifikat</button>
+            </div>
+            <p class="small-note" style="margin: 0;">
+              Mendukung teks biasa maupun kode <strong>HTML, CSS (<code>&lt;style&gt;</code>), dan JavaScript (<code>&lt;script&gt;</code>)</strong> secara langsung &mdash; cocok untuk menayangkan link website pengumuman hasil resmi, link download sertifikat hasil tes, kontak resmi, atau widget tindak lanjut ujian.
+            </p>
           </div>
 
           <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);">
@@ -3120,7 +3132,12 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           class="btn-secondary-outline btn-gambar-kisikisi"
           title="Buat prompt pendahuluan pencarian gambar kisi-kisi (bersumber dari repo: https://github.com/gdrivesdua/ImageSearchPromptBuilder)"
         >Gambar Kisi-Kisi</a>
-        <button type="button" class="btn-back-top" id="btnBackToTop">⬆ Back to TOP</button>
+        <button type="button" class="btn-back-top" id="btnBackToTop" title="Kembali ke atas" aria-label="Kembali ke atas">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"></path>
+            <path d="M5 12l7-7 7 7"></path>
+          </svg>
+        </button>
       </div>
 
       <div class="feedback-inline mt-sm" id="fb-6"></div>
@@ -3831,9 +3848,29 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "  4) Alert Peringatan Sisa Waktu (15, 10, 5, 2 Menit) & Waktu Habis: munculkan peringatan in-page yang jelas (modal/banner di dalam halaman — DILARANG memakai window.alert) saat sisa waktu mencapai 15, 10, 5, dan 2 menit (masing-masing 1 kali). Saat 00:00, tampilkan 'Waktu pengerjaan habis', langsung KUNCI semua input/opsi jawaban, dan finalisasi hasil pasca-submit.",
                 "  5) Larangan Bantuan & Bebas Gangguan Shopee Selama Ujian: sembunyikan/nonaktifkan tombol CEK per soal maupun ikon G Google Search selama ujian belum disubmit, DAN NONAKTIFKAN seluruh pemicu tab baru ke Shopee secara permanen (anggap const afclick = 1 dan jangan membuka Shopee dari tombol progres, kata WAKTU, kotak rekapitulasi, tombol reset, CEK, maupun pembahasan).",
                 "  6) Dialog Konfirmasi Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Ujian, WAJIB munculkan kotak konfirmasi in-page yang menanyakan: 'Apakah Anda yakin akan submit jawaban sekarang? Karena setelah submit, Anda tidak dapat lagi mengerjakan atau mengubah soal.' (tampilkan ringkasan jumlah soal terjawab vs belum terjawab, dengan tombol Kembali Mengerjakan dan Ya, Submit Sekarang).",
-                hasilRealExam === "announcement_only"
-                  ? `  7) Hasil Pasca-Submit (SISTEM PENGUMUMAN — SKOR DISEMBUNYIKAN): Setelah siswa mengonfirmasi submit (atau waktu habis), JANGAN tampilkan skor nilai, kunci jawaban, maupun pembahasan soal. Sebagai gantinya, tampilkan kartu pengumuman resmi berisi tanggal pengumuman dan mekanisme melihat hasil dengan teks: "${pengumumanRealExam || "Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai ujian akan diumumkan pada tanggal yang telah ditentukan melalui pengumuman resmi."}".`
-                  : "  7) Hasil Pasca-Submit (DEFAULT — SKOR & PEMBAHASAN TERBUKA): Setelah siswa mengonfirmasi submit (atau waktu habis), langsung tampilkan skor akhir, rekapitulasi Benar/Salah/Kosong, dan buka pembahasan lengkap untuk seluruh soal.",
+                ...(hasilRealExam === "announcement_only"
+                  ? [
+                      "  7) Hasil Pasca-Submit (SISTEM PENGUMUMAN — SKOR DISEMBUNYIKAN):",
+                      "     - Setelah siswa mengonfirmasi submit (atau waktu habis), JANGAN tampilkan skor nilai, kunci jawaban, maupun pembahasan soal. Sebagai gantinya, tampilkan kartu pengumuman resmi yang terpisah secara visual (judul jelas, border tegas, kontras aman di semua tema terang/hangat/gelap).",
+                      `     - WAJIB DUKUNG PENUH KODE HTML / CSS / JS: Render isi pengumuman di bawah ini secara langsung sebagai HTML (DILARANG meng-escape tag HTML menjadi teks mentah / textContent), pertahankan seluruh blok <style> dan tautan <a href="..." target="_blank" rel="noopener noreferrer">, serta apabila terdapat tag <${"script"}> di dalamnya, ekstrak dan jalankan via document.createElement('script') saat kartu pengumuman dirender ke DOM. Pastikan seluruh tautan dan tombol di kartu pengumuman tetap aktif/dapat diklik setelah submit (tidak ikut terkunci oleh Strict Button Lock).`,
+                      "     --- AWAL KONTEN BLOK PENGUMUMAN (RAW HTML/CSS/JS SUPPORTED) ---",
+                      pengumumanRealExam || DEFAULT_PENGUMUMAN_REAL_EXAM,
+                      "     --- AKHIR KONTEN BLOK PENGUMUMAN ---"
+                    ]
+                  : hasilRealExam === "score_and_announcement"
+                  ? [
+                      "  7) Hasil Pasca-Submit (OPSI 3 — HASIL/SKOR + PENGUMUMAN GABUNGAN #1 & #2): Ketika siswa menekan tombol Selesai/Submit (termasuk setelah dialog konfirmasi submit) atau ketika countdown waktu ujian habis pada Mode Simulasi Real Ujian:",
+                      "     - BAGIAN 1 — RINGKASAN HASIL/SKOR & REKAP PENGERJAAN: Tampilkan total skor/nilai atau persentase ketercapaian, jumlah soal terjawab / benar / salah / belum terjawab (sesuai logika kuis yang berjalan), ringkasan status pengerjaan per nomor atau tombol akses cepat untuk meninjau hasil/pembahasan bila diaktifkan, serta buka pembahasan lengkap untuk seluruh soal.",
+                      "     - BAGIAN 2 — BLOK PENGUMUMAN / INFORMASI PENTING TERSTRUKTUR (WAJIB TERIMA KODE HTML / CSS / JS): Dalam satu tampilan pasca-submit yang sama, sertakan kotak/kartu pengumuman yang terpisah secara visual (judul jelas, border tegas, latar kontras aman di semua tema terang/hangat/gelap) untuk memuat tindak lanjut ujian, jadwal/mekanisme pengumuman nilai resmi, kontak/tautan informasi, tautan website hasil resmi, tautan download sertifikat, atau catatan penting peserta.",
+                      `       * ATURAN RENDER HTML / CSS / JS MUTLAK: Konten pengumuman di bawah ini WAJIB dirender langsung sebagai DOM HTML (via innerHTML, DILARANG meng-escape tag HTML atau memakai textContent), mendukung penuh tag <style> maupun kelas CSS responsif, serta apabila memuat tag <${"script"}> WAJIB dieksekusi dengan membuat ulang elemen skrip (document.createElement('script') + salin textContent/src) tepat setelah kartu pengumuman dipasang ke DOM (karena innerHTML tidak mengeksekusi skrip secara otomatis). Pastikan semua link (<a href="..." target="_blank" rel="noopener noreferrer">), tombol download sertifikat, dan interaksi JS di dalam blok pengumuman tetap bisa diklik/berjalan pasca-submit (dibebaskan dari disabled/pointer-events:none Strict Button Lock) dan memiliki area sentuh nyaman (min-height: 44px).`,
+                      "       --- AWAL KONTEN BLOK PENGUMUMAN (RAW HTML/CSS/JS SUPPORTED) ---",
+                      pengumumanRealExam || DEFAULT_PENGUMUMAN_REAL_EXAM,
+                      "       --- AKHIR KONTEN BLOK PENGUMUMAN ---",
+                      "     - BAGIAN 3 — TATA LETAK PASCA-SUBMIT MOBILE-FIRST & RESPONSIF: Di layar HP (<= 640px), susun berurutan jelas dari atas ke bawah (ringkasan hasil/skor lalu blok pengumuman); di layar Tablet (>= 641px) dan Desktop (>= 1024px), tata lega mengikuti kontainer halaman (susunan vertikal terstruktur atau grid berdampingan rapi bila ruang mencukupi tanpa menyempit). Pastikan tombol tindakan utama (seperti lihat pembahasan/koreksi, unduh/cetak ringkasan bila ada, atau mulai ulang) tetap mudah diakses dan tidak tertutup elemen melayang (kotak WAKTU / tombol Peta)."
+                    ]
+                  : [
+                      "  7) Hasil Pasca-Submit (DEFAULT — SKOR & PEMBAHASAN TERBUKA): Setelah siswa mengonfirmasi submit (atau waktu habis), langsung tampilkan skor akhir, rekapitulasi Benar/Salah/Kosong, dan buka pembahasan lengkap untuk seluruh soal."
+                    ]),
                 ...(realExamIdentityForm
                   ? [
                       "  8) Modal / Panel Form Identitas Peserta Baku Sebelum Ujian (SKEMA DETERMINISTIK & ANTI-VARIASI — SIAP SQLITE TEXT):",
@@ -4613,6 +4650,34 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const DEFAULT_PRINT_WATERMARK_FOOTER = "Butuh soal latihan test TKA/CPNS, ujian, tryout, ulangan dll. ? Order ke WA 08986886061 •  [inpPublishBaseUrl]";
       const OLD_DEFAULT_PRINT_WATERMARK_FOOTER = "Sumber Belajar Online • https://latihanonline.github.io/ • Siap Cetak A4";
       const DEFAULT_PENGUMUMAN_REAL_EXAM = "Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.";
+      const DEFAULT_PENGUMUMAN_HTML_TEMPLATE = [
+        `<${"style"}>`,
+        `  .ann-official-wrap { display: flex; flex-direction: column; gap: 10px; }`,
+        `  .ann-official-lead { margin: 0; line-height: 1.6; }`,
+        `  .ann-official-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }`,
+        `  .ann-official-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 2px solid transparent; transition: opacity 0.15s ease; }`,
+        `  .ann-official-btn-primary { background: #1d4ed8; color: #ffffff; border-color: #1e40af; }`,
+        `  .ann-official-btn-secondary { background: #0d8a55; color: #ffffff; border-color: #065f46; }`,
+        `  .ann-official-btn:hover { opacity: 0.92; }`,
+        `  .ann-official-meta { margin: 0; font-size: 0.9em; opacity: 0.88; }`,
+        `<${"/"}style>`,
+        `<div class="ann-official-wrap">`,
+        `  <p class="ann-official-lead"><strong>Informasi Tindak Lanjut:</strong> Pengumuman nilai resmi dijadwalkan pada <strong>[TANGGAL PENGUMUMAN]</strong>. Silakan akses tautan resmi berikut untuk melihat hasil resmi atau mengunduh sertifikat hasil tes:</p>`,
+        `  <div class="ann-official-actions">`,
+        `    <a class="ann-official-btn ann-official-btn-primary" href="https://contoh-domain-resmi.sch.id/pengumuman-hasil" target="_blank" rel="noopener noreferrer">Buka Website Pengumuman Hasil Resmi</a>`,
+        `    <a class="ann-official-btn ann-official-btn-secondary" href="https://contoh-domain-resmi.sch.id/download-sertifikat" target="_blank" rel="noopener noreferrer">Download Sertifikat Hasil Tes</a>`,
+        `  </div>`,
+        `  <p class="ann-official-meta" id="annSubmittedTimeNote">Waktu perekaman jawaban dicatat otomatis oleh sistem.</p>`,
+        `</div>`,
+        `<${"script"}>`,
+        `  (function () {`,
+        `    var el = document.getElementById("annSubmittedTimeNote");`,
+        `    if (el) {`,
+        `      el.textContent = "Tercatat pada: " + new Date().toLocaleString("id-ID") + " • Simpan halaman ini atau kunjungi tautan resmi di atas.";`,
+        `    }`,
+        `  })();`,
+        `<${"/"}script>`
+      ].join("\n");
       const DEFAULT_SEO_SNIPPETS = [
         "<!-- Google Tag Manager -->",
         `<${"script"}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':`,
@@ -4764,7 +4829,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const isRealExam = modeSel.value === "real_exam";
         examBox.style.display = isRealExam ? "block" : "none";
         if (hasilSel && annGroup) {
-          annGroup.style.display = isRealExam && hasilSel.value === "announcement_only" ? "block" : "none";
+          annGroup.style.display =
+            isRealExam && (hasilSel.value === "announcement_only" || hasilSel.value === "score_and_announcement")
+              ? "block"
+              : "none";
         }
         const idCb = document.getElementById("chkRealExamIdentityForm");
         const idBox = document.getElementById("realExamIdentityFieldsBox");
@@ -4934,6 +5002,22 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpSeoSnippets").value = DEFAULT_SEO_SNIPPETS;
           syncAllClearButtons();
           updatePromptOutput();
+        });
+      }
+
+      const btnPresetAnnouncementHtmlTemplate = document.getElementById("btnPresetAnnouncementHtmlTemplate");
+      if (btnPresetAnnouncementHtmlTemplate) {
+        btnPresetAnnouncementHtmlTemplate.addEventListener("click", () => {
+          const annTextarea = document.getElementById("inpPengumumanRealExam");
+          if (annTextarea) {
+            annTextarea.value = DEFAULT_PENGUMUMAN_HTML_TEMPLATE;
+            autoResizeTextarea(annTextarea);
+          }
+          syncAllClearButtons();
+          updatePromptOutput();
+          if (typeof showFlashAlert === "function") {
+            showFlashAlert("Template HTML/CSS/JS tautan pengumuman & download sertifikat disisipkan.");
+          }
         });
       }
 
@@ -5113,7 +5197,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               document.getElementById("inpMapel").value.trim() !== "" &&
               document.getElementById("inpKelas").value.trim() !== "";
             const realExamParts = [
-              hasilExamVal === "announcement_only" ? "Pengumuman Resmi Tanpa Skor" : "Skor & Pembahasan Terbuka",
+              hasilExamVal === "announcement_only"
+                ? "Pengumuman Resmi Tanpa Skor"
+                : hasilExamVal === "score_and_announcement"
+                ? "Hasil/Skor + Blok Pengumuman"
+                : "Skor & Pembahasan Terbuka",
               idFormOn
                 ? `Identitas ${katPeserta === "non_education" || katPeserta === "non_edukasi" ? "Non-Edukasi (6 Field Baku)" : "Edukasi (5 Field Baku)"} SQLite TEXT`
                 : "Tanpa Form Identitas",
