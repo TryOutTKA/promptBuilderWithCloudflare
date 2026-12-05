@@ -849,7 +849,13 @@
       border: 1px solid #fca5a5;
     }
 
-    /* Output Prompt Box */
+    /* Output Prompt Box + Resize Kiri & Bawah */
+    .prompt-resize-wrap {
+      position: relative;
+      width: 100%;
+      margin: 4px 0 14px;
+    }
+
     .prompt-output-pre {
       width: 100%;
       min-height: 340px;
@@ -858,20 +864,146 @@
       background-color: #0f172a;
       color: #f8fafc;
       border-radius: 10px;
-      padding: 18px;
+      padding: 18px 18px 20px 20px;
       font-family: Consolas, "Courier New", monospace;
       font-size: calc(14.5px * var(--fs-scale));
       line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-      margin: 12px 0 16px;
+      margin: 0;
+    }
+
+    .prompt-resize-handle {
+      position: absolute;
+      z-index: 5;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .prompt-resize-handle-left {
+      top: 10px;
+      bottom: 14px;
+      left: -4px;
+      width: 10px;
+      cursor: ew-resize;
+    }
+
+    .prompt-resize-handle-left::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 3px;
+      width: 4px;
+      height: 44px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background-color: rgba(148, 163, 184, 0.55);
+      transition: background-color 0.15s ease, width 0.15s ease;
+    }
+
+    .prompt-resize-handle-left:hover::after,
+    .prompt-resize-wrap.is-resizing .prompt-resize-handle-left::after {
+      background-color: #38bdf8;
+      width: 5px;
+    }
+
+    .prompt-resize-handle-bottom {
+      left: 14px;
+      right: 10px;
+      bottom: -4px;
+      height: 10px;
+      cursor: ns-resize;
+    }
+
+    .prompt-resize-handle-bottom::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      height: 4px;
+      width: 52px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background-color: rgba(148, 163, 184, 0.55);
+      transition: background-color 0.15s ease, height 0.15s ease;
+    }
+
+    .prompt-resize-handle-bottom:hover::after,
+    .prompt-resize-wrap.is-resizing .prompt-resize-handle-bottom::after {
+      background-color: #38bdf8;
+      height: 5px;
+    }
+
+    .prompt-resize-handle-bl {
+      left: -4px;
+      bottom: -4px;
+      width: 16px;
+      height: 16px;
+      cursor: nesw-resize;
+      z-index: 6;
+    }
+
+    .prompt-resize-handle-bl::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      bottom: 3px;
+      width: 9px;
+      height: 9px;
+      border-left: 3px solid #94a3b8;
+      border-bottom: 3px solid #94a3b8;
+      border-bottom-left-radius: 4px;
+      transition: border-color 0.15s ease;
+    }
+
+    .prompt-resize-handle-bl:hover::after,
+    .prompt-resize-wrap.is-resizing .prompt-resize-handle-bl::after {
+      border-color: #38bdf8;
     }
 
     .bottom-action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: stretch;
+      gap: 10px;
       margin-top: 12px;
+    }
+
+    .bottom-action-row button,
+    .bottom-action-row a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .flash-alert-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 9999;
+      background-color: #065f46;
+      color: #ffffff;
+      border: 2px solid #34d399;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: calc(14.5px * var(--fs-scale));
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: min(92vw, 560px);
+      text-align: center;
+    }
+
+    .flash-alert-toast.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      cursor: pointer;
     }
 
     .btn-copy-primary {
@@ -1327,6 +1459,18 @@
       border: 2px solid #f87171;
     }
 
+    body[data-builder-theme="hc-dark"] .btn-gambar-kisikisi {
+      background-color: #18181b;
+      color: #fde047;
+      border: 2px solid #facc15;
+    }
+
+    body[data-builder-theme="hc-dark"] .flash-alert-toast {
+      background-color: #052e16;
+      color: #bbf7d0;
+      border: 2px solid #4ade80;
+    }
+
     body[data-builder-theme="hc-dark"] .option-row-card input,
     body[data-builder-theme="hc-dark"] .main-option-toggle input[type="checkbox"] {
       transform: scale(1.35);
@@ -1341,8 +1485,12 @@
     }
 
     @media (min-width: 1001px) {
+      body[data-builder-layout="split"] {
+        --split-right-w: 30%;
+      }
+
       body[data-builder-layout="split"] .sticky-header {
-        width: 70%;
+        width: calc(100% - var(--split-right-w, 30%));
         padding: 10px 18px;
       }
 
@@ -1352,7 +1500,7 @@
 
       body[data-builder-layout="split"] .main-container {
         display: block;
-        width: 70%;
+        width: calc(100% - var(--split-right-w, 30%));
         margin: 18px 0 60px 0;
         padding: 0 18px;
       }
@@ -1362,7 +1510,7 @@
         top: 0;
         right: 0;
         bottom: 0;
-        width: 30%;
+        width: var(--split-right-w, 30%);
         height: 100vh;
         max-height: 100vh;
         z-index: 950;
@@ -1380,12 +1528,24 @@
         min-width: 0;
       }
 
-      body[data-builder-layout="split"] .prompt-preview-col .prompt-output-pre {
+      body[data-builder-layout="split"] .prompt-preview-col .prompt-resize-wrap {
         order: -3;
+        flex: 1 0 auto;
+        width: 100%;
+        margin: 0 0 8px 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .prompt-resize-wrap.is-height-resized {
+        flex: 0 0 auto;
+      }
+
+      body[data-builder-layout="split"] .prompt-preview-col .prompt-output-pre {
         flex: 1 0 auto;
         min-height: calc(100vh - 165px);
         max-height: calc(100vh - 165px);
-        margin: 0 0 8px 0;
+        margin: 0;
         overflow-y: auto;
       }
 
@@ -1395,20 +1555,9 @@
         gap: 8px;
       }
 
-      body[data-builder-layout="split"] .prompt-preview-col .bottom-action-row button {
+      body[data-builder-layout="split"] .prompt-preview-col .bottom-action-row button,
+      body[data-builder-layout="split"] .prompt-preview-col .bottom-action-row a {
         padding: 8px 12px;
-        font-size: calc(13.5px * var(--fs-scale));
-      }
-
-      body[data-builder-layout="split"] .prompt-preview-col .section-top-bar {
-        order: 1;
-        margin: 6px 0 8px;
-      }
-
-      body[data-builder-layout="split"] .prompt-preview-col .callout-box {
-        order: 2;
-        margin-bottom: 10px;
-        padding: 10px 12px;
         font-size: calc(13.5px * var(--fs-scale));
       }
 
@@ -1449,7 +1598,9 @@
       .btn-prompt-shortcut,
       .btn-clear-field,
       .preset-chips,
-      .bottom-action-row {
+      .bottom-action-row,
+      .flash-alert-toast,
+      .prompt-resize-handle {
         display: none !important;
       }
 
@@ -1734,6 +1885,10 @@
         <div class="field-group">
           <label for="inpJumlahSoal">Total Jumlah Butir Soal</label>
           <input type="number" id="inpJumlahSoal" min="5" max="200" value="50" />
+          <select id="selJumlahSoalMode" style="margin-top: 8px;" title="Pilih apakah jumlah soal wajib strict sesuai angka di atas atau mengikuti jumlah di file kisi-kisi yang diunggah">
+            <option value="follow_kisi" selected>Ikut Jumlah yang Tertulis di Kisi-Kisi yang Diunggah</option>
+            <option value="strict">Strict: Wajib Tepat Sebanyak Angka Ini Saja</option>
+          </select>
         </div>
         <div class="field-group">
           <label for="selBatchMode">Mode Generate AI (Cegah Halusinasi Soal Banyak)</label>
@@ -2463,14 +2618,18 @@
           </label>
         </div>
 
-        <div class="field-group" style="margin-bottom: 0;">
+        <div class="field-group" style="margin-bottom: 6px;">
           <label for="inpAssetDomainPath">Path Direktori Aset Domain / Repo GitHub Sendiri (untuk Gambar Kompleks)</label>
           <input
             type="text"
             id="inpAssetDomainPath"
             value="/assets/"
-            placeholder="Misal: /assets/ atau https://domain-kamu.id/assets/ (kosongkan untuk placeholder umum)"
+            placeholder="Misal: /assets/202612041754/ atau https://domain-kamu.id/assets/202612041754/"
           />
+        </div>
+        <div class="preset-chips" style="margin-top: 0; margin-bottom: 0;">
+          <button type="button" class="chip-btn" id="btnRefreshAssetTimestamp">🔄 Perbarui Kode Unik (YYYYMMDDHHmm)</button>
+          <span class="small-note" style="align-self: center;">Subpath <code>tahunbulanharijammenit</code> otomatis mencegah bentrok nama file gambar antar paket soal.</span>
         </div>
       </div>
 
@@ -2533,6 +2692,14 @@
             <div class="option-text-wrap">
               <strong>Sertakan Modal Zoom Gambar Interaktif (Cubit 2 Jari, Geser, Double-Tap &amp; Badge Ketuk Perbesar) <span class="suboption-tag">Mobile &amp; Desktop Friendly</span></strong>
               <span>Wajibkan Gemini AI menambahkan widget <code>#imgZoomModal</code> beserta script zoom/pinch/pan dan label <em>"🔍 Ketuk gambarnya : perbesar"</em> tepat sebelum <code>&lt;/body&gt;</code> agar semua gambar soal (<code>data-zoomable='true'</code>) nyaman diperbesar di layar HP.</span>
+            </div>
+          </label>
+
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkPanduanUploadPngGithub" checked />
+            <div class="option-text-wrap">
+              <strong>Wajib Beri Panduan Upload File <code>.PNG</code> (dari Prompt / <code>.txt</code> / Screenshot <code>.jpg</code>) ke Folder GitHub &amp; Status GitHub Pages <span class="suboption-tag">Anti-Salah Folder</span></strong>
+              <span>Jika Anda memberi daftar nama file <code>.PNG</code> via prompt, file <code>.txt</code>, atau screenshot <code>.jpg</code> lalu Gemini AI menyematkan <code>&lt;img src="..."&gt;</code> di dalam soal, AI wajib memberitahu cara upload file gambar tersebut ke server GitHub, di folder mana persisnya harus diunggah, dan apakah repositorinya perlu mengaktifkan GitHub Pages.</span>
             </div>
           </label>
         </div>
@@ -2638,23 +2805,40 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
 
     <!-- Blok 6: Hasil Kombinasi Prompt Siap Salin -->
     <section class="section-card prompt-preview-col" id="sec-6">
-      <div class="section-top-bar">
-        <div class="section-badges">
-          <span class="pill-num">Blok 6</span>
-          <span class="pill-type">Hasil Prompt Gabungan Siap Pakai</span>
-        </div>
-        <span class="pill-topic">Verifikasi Kunci Ketat • Anti-Halusinasi • Siap Tempel ke Gemini</span>
+      <div class="prompt-resize-wrap" id="promptResizeWrap">
+        <pre class="prompt-output-pre" id="promptOutputBox"></pre>
+        <div
+          class="prompt-resize-handle prompt-resize-handle-left"
+          data-resize-dir="left"
+          title="Seret ke kiri/kanan untuk mengubah lebar kotak prompt (klik ganda untuk reset)"
+        ></div>
+        <div
+          class="prompt-resize-handle prompt-resize-handle-bottom"
+          data-resize-dir="bottom"
+          title="Seret ke bawah/atas untuk mengubah tinggi kotak prompt (klik ganda untuk reset)"
+        ></div>
+        <div
+          class="prompt-resize-handle prompt-resize-handle-bl"
+          data-resize-dir="bl"
+          title="Seret ke kiri dan ke bawah untuk mengubah lebar &amp; tinggi kotak prompt (klik ganda untuk reset)"
+        ></div>
       </div>
-
-      <div class="callout-box">
-        <strong>Prompt Final:</strong> Setiap perubahan pada Blok 1–5 langsung memperbarui prompt di bawah ini. Klik <strong>Salin Prompt ke Clipboard</strong> lalu tempelkan ke Gemini AI bersama file materi dan kisi-kisi Anda.
-      </div>
-
-      <pre class="prompt-output-pre" id="promptOutputBox"></pre>
 
       <div class="bottom-action-row">
-        <button type="button" class="btn-copy-primary" id="btnCopyPromptBottom">Salin Prompt ke Clipboard</button>
-        <button type="button" class="btn-secondary-outline" id="btnRegenerateNow">Perbarui Ulang Prompt</button>
+        <button type="button" class="btn-copy-primary" id="btnCopyPromptBottom">Copy Prompt ke Clipboard</button>
+        <button
+          type="button"
+          class="btn-secondary-outline"
+          id="btnRegenerateNow"
+          title="Prompt Final: Setiap perubahan pada Blok 1–5 langsung memperbarui prompt di bawah ini. Klik Copy Prompt ke Clipboard lalu tempelkan ke Gemini AI bersama file materi dan kisi-kisi Anda."
+        >Update Prompt</button>
+        <a
+          href="https://imagesearch.out.web.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary-outline btn-gambar-kisikisi"
+          title="Buat prompt pendahuluan pencarian gambar kisi-kisi (bersumber dari repo: https://github.com/gdrivesdua/ImageSearchPromptBuilder)"
+        >Gambar Kisi-Kisi</a>
         <button type="button" class="btn-back-top" id="btnBackToTop">⬆ Back to TOP</button>
       </div>
 
@@ -2662,6 +2846,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
     </section>
 
   </main>
+
+  <div id="flashAlertToast" class="flash-alert-toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -2906,6 +3092,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const hasilRealExam = document.getElementById("selHasilRealExam").value;
         const pengumumanRealExam = document.getElementById("inpPengumumanRealExam").value.trim();
         const jumlahSoal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50;
+        const jumlahSoalMode = document.getElementById("selJumlahSoalMode").value;
         const batchInfo = getActiveBatchInfo();
         const bentukSoal = document.getElementById("inpBentukSoal").value.trim();
         const kisiKisi = document.getElementById("inpKisiKisi").value.trim();
@@ -2937,6 +3124,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const ghFolderSlug = document.getElementById("inpGhFolderSlug").value.trim();
         const ghImgExt = document.getElementById("inpGhImgExt").value.trim();
         const imgZoomModal = document.getElementById("chkImgZoomModal").checked;
+        const panduanUploadPngGithub = document.getElementById("chkPanduanUploadPngGithub").checked;
         const overrideKisiKisi = document.getElementById("chkOverrideKisiKisi").checked;
         const strictWordingIndikator = document.getElementById("chkStrictWordingIndikator").checked;
         const auditInternalKisiKisi = document.getElementById("chkAuditInternalKisiKisi").checked;
@@ -3049,12 +3237,27 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         if (overrideKisiKisi || strictWordingIndikator || auditInternalKisiKisi || rujukanContohSoal || catatanRujukan || tampilkanSumberReferensi) {
           filePriorityLines.push("ATURAN PRIORITAS FILE UNGGAHAN (OVERRIDE KISI-KISI, KEPATUHAN WORDING & AUDIT INTERNAL):");
           if (overrideKisiKisi) {
+            if (jumlahSoalMode === "strict") {
+              filePriorityLines.push(
+                `- [KETENTUAN STRICT TOTAL JUMLAH SOAL (${jumlahSoal} SOAL)]: Total butir soal akhir WAJIB TEPAT ${jumlahSoal} soal sesuai angka input (DILARANG menambah atau mengurangi jumlah total soal walaupun jumlah baris/nomor di file kisi-kisi berbeda; sesuaikan/padatkan pemetaan indikator ke dalam tepat ${jumlahSoal} soal).`,
+                batchInfo.mode === "batch"
+                  ? `- Untuk aspek selain total jumlah soal (bentuk/format soal, pemetaan model, atau wording indikator materi pada Nomor ${batchInfo.start}–${batchInfo.end}), tetap ikuti file kisi-kisi sebagai Single Source of Truth dalam batas sesi Nomor ${batchInfo.start}–${batchInfo.end}.`
+                  : "- Untuk aspek selain total jumlah soal (bentuk/format soal, pemetaan model, atau wording indikator/subyek materi), tetap jadikan file kisi-kisi sebagai Single Source of Truth."
+              );
+            } else {
+              filePriorityLines.push(
+                "- [PRIORITAS TERTINGGI / OVERRIDE & JUMLAH SOAL IKUT KISI-KISI]: Baca dan parsing seluruh isi file kisi-kisi yang diunggah terlebih dahulu dan jadikan sebagai Single Source of Truth.",
+                batchInfo.mode === "batch"
+                  ? `- Apabila file kisi-kisi berbeda dengan parameter awal (bentuk/format soal, pemetaan model/rentang nomor soal, atau indikator subyek materi untuk Nomor ${batchInfo.start}–${batchInfo.end}, serta total final soal), WAJIB OVERRIDE mengikuti jumlah dan isi pada kisi-kisi; namun tetap patuhi batas pengerjaan sesi ini yaitu HANYA Nomor ${batchInfo.start}–${batchInfo.end}.`
+                  : "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total butir soal yang tertulis di kisi-kisi, pemetaan model/rentang nomor soal, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya jumlah soal serta ketentuan di dalam file kisi-kisi tersebut.",
+                "- Jika total jumlah soal final atau rentang nomor pada kisi-kisi berbeda (misalnya hanya 5 soal Nomor 46–50 atau bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol angka progres '0/[Total]' (hanya angka tanpa kata 'Terjawab'), serta label tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)' tanpa kata 'Nomor') agar sinkron."
+              );
+            }
+          } else {
             filePriorityLines.push(
-              "- [PRIORITAS TERTINGGI / OVERRIDE]: Baca dan parsing seluruh isi file kisi-kisi yang diunggah terlebih dahulu dan jadikan sebagai Single Source of Truth.",
-              batchInfo.mode === "batch"
-                ? `- Apabila file kisi-kisi berbeda dengan parameter awal (bentuk/format soal, pemetaan model/rentang nomor soal, atau indikator subyek materi untuk Nomor ${batchInfo.start}–${batchInfo.end}, serta total final soal), WAJIB OVERRIDE mengikuti kisi-kisi; namun tetap patuhi batas pengerjaan sesi ini yaitu HANYA Nomor ${batchInfo.start}–${batchInfo.end}.`
-                : "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total soal, pemetaan model/rentang nomor soal, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya ketentuan di dalam file kisi-kisi tersebut.",
-              "- Jika total jumlah soal final atau rentang nomor pada kisi-kisi berbeda (misalnya hanya 5 soal Nomor 46–50 atau bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol angka progres '0/[Total]' (hanya angka tanpa kata 'Terjawab'), serta label tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)' tanpa kata 'Nomor') agar sinkron."
+              jumlahSoalMode === "strict"
+                ? `- [KETENTUAN STRICT TOTAL JUMLAH SOAL (${jumlahSoal} SOAL)]: Total butir soal akhir WAJIB TEPAT ${jumlahSoal} soal sesuai input, jangan diubah meskipun jumlah item pada dokumen kisi-kisi berbeda.`
+                : `- [KEBIJAKAN JUMLAH SOAL]: Ikuti jumlah total butir soal yang tertulis di dalam file kisi-kisi yang diunggah apabila berbeda dari target awal ${jumlahSoal} soal, dan sinkronkan label tombol angka 0/[Total] serta Peta ([Awal]–[Akhir]).`
             );
           }
           if (strictWordingIndikator) {
@@ -3191,10 +3394,12 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
 
         const introCountPhrase =
           batchInfo.mode === "batch"
-            ? `untuk paket total ${jumlahSoal} soal (${rentangRingkas}), yang pada SESI INI dikerjakan bertahap pada GELOMBANG ${batchInfo.step} dari ${batchInfo.totalSteps} (KHUSUS Nomor ${batchInfo.start} hingga ${batchInfo.end})`
+            ? `untuk paket total ${jumlahSoal} soal${jumlahSoalMode === "strict" ? " (STRICT wajib tepat segitu)" : " (atau ikuti total resmi pada kisi-kisi)"} (${rentangRingkas}), yang pada SESI INI dikerjakan bertahap pada GELOMBANG ${batchInfo.step} dari ${batchInfo.totalSteps} (KHUSUS Nomor ${batchInfo.start} hingga ${batchInfo.end})`
+            : jumlahSoalMode === "strict"
+            ? `STRICT WAJIB TEPAT sebanyak ${jumlahSoal} soal (${rentangRingkas}) — jangan ditambah atau dikurangi di luar ${jumlahSoal} soal`
             : overrideKisiKisi
-            ? `dengan target awal ${jumlahSoal} soal (${rentangRingkas}, dapat otomatis di-override mengikuti jumlah & pemetaan pada file kisi-kisi yang diunggah)`
-            : `sebanyak ${jumlahSoal} soal (${rentangRingkas})`;
+            ? `dengan target awal ${jumlahSoal} soal (${rentangRingkas}, wajib ikuti/override sesuai jumlah butir soal yang tertulis di dalam file kisi-kisi yang diunggah)`
+            : `sebanyak ${jumlahSoal} soal (${rentangRingkas}, atau ikuti jumlah resmi yang tertulis pada file kisi-kisi yang diunggah)`;
 
         const metaWaktuKurikulum = [tahun, kurikulum].filter(Boolean).join(", ");
         const metaWaktuPhrase = metaWaktuKurikulum ? ` (${metaWaktuKurikulum})` : "";
@@ -3474,6 +3679,29 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                   `     "stimulus": "${sampleImgTag1} ..."`,
                   "  3. Nomor file gambar WAJIB cocok 1-lawan-1 dengan nomor id soal pada materi referensi (jika soal nomor 1 bergambar -> 1." + cleanExt + ", jika soal nomor 2 hanya teks tanpa gambar -> JANGAN sisipkan <img> pada soal nomor 2, jika soal nomor 5 bergambar -> 5." + cleanExt + ").",
                   "  4. Untuk soal yang sudah disuplai gambar GitHub Raw ini, JANGAN menggantinya dengan ilustrasi SVG karangan sendiri. Pastikan renderQuestions() merender properti stimulus sebagai HTML sehingga tag <img> tampil utuh dan responsif."
+                ];
+              })()
+            : []),
+          ...(panduanUploadPngGithub
+            ? (() => {
+                const { baseUrl, cleanSlug, forcedHtmlFilename } = getGhRawParts({
+                  ghUser,
+                  ghRepo,
+                  ghBranch,
+                  ghSubfolder,
+                  ghFolderSlug,
+                  ghImgExt
+                });
+                const assetDirHint = assetDomainPathRaw || getDefaultAssetDomainPath();
+                return [
+                  "",
+                  "ATURAN WAJIB PANDUAN UPLOAD FILE GAMBAR .PNG KE SERVER GITHUB & STATUS GITHUB PAGES:",
+                  "- Apabila dalam menyusun soal akhir ini kamu menggunakan data daftar nama file gambar .PNG (baik yang saya tempel langsung di teks prompt, dari unggahan file teks .txt, maupun hasil pembacaan screenshot .jpg daftar file) dan menyematkan tag <img src='...'> ke file gambar .PNG tersebut di dalam soal-soalnya, MAKA di akhir jawabanmu (setelah kode HTML final), kamu WAJIB menuliskan panduan praktis yang jelas untuk saya berisi 3 hal berikut:",
+                  "  1) CARA UPLOAD FILE GAMBAR .PNG KE SERVER GITHUB: jelaskan langkah konkret mengunggah file-file .PNG tersebut ke repositori GitHub (baik lewat menu web GitHub 'Add file -> Upload files -> Commit changes' maupun lewat git push).",
+                  `  2) DI FOLDER MANA PERSISNYA HARUS DIUNGGAH: sebutkan exact path folder di dalam repo GitHub yang 100% cocok dengan atribut src="..." pada tag <img> yang kamu tulis di kode HTML (misalnya jika memakai GitHub Raw maka unggah ke folder paket soal "${ghSubfolder || DEFAULT_GH_SUBFOLDER}/${cleanSlug}/" sehingga cocok dengan ${baseUrl}/{namafile}.png bersama ${forcedHtmlFilename}/index.html; atau jika memakai path aset lokal maka unggah ke folder "${assetDirHint}" di root repositori agar cocok dengan <img src="${assetDirHint}{namafile}.png"> — sebutkan daftar persis nama file .PNG yang dipakai).`,
+                  "  3) APAKAH PERLU MEMBUAT / MENGAKTIFKAN GITHUB PAGES PADA REPO TERSEBUT?: jelaskan secara eksplisit sesuai format URL src yang kamu pakai:",
+                  "     * Jika <img src='...'> memakai URL https://raw.githubusercontent.com/... dan repo bersifat Public -> untuk mengambil file gambar saja TIDAK wajib mengaktifkan GitHub Pages; NAMUN jika file HTML kuis (index.html) juga ditaruh di repo tersebut untuk dibuka siswa sebagai web interaktif, maka GitHub Pages WAJIB diaktifkan.",
+                  "     * Jika <img src='...'> memakai path relatif/root (seperti /assets/YYYYMMDDHHmm/nama.png atau ./nama.png) atau URL https://{username}.github.io/... -> maka GitHub Pages WAJIB diaktifkan di repo tersebut (Settings -> Pages -> Build and deployment: Deploy from a branch -> pilih branch main / root) agar gambar dan halaman soal dapat diakses browser."
                 ];
               })()
             : []),
@@ -3774,7 +4002,20 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const DEFAULT_TIMER_STANDAR = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak WAKTU (bukan 'TIME LEFT') mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
       const OLD_DEFAULT_TIMER_STANDAR = "Countdown mulai saat user mengeklik opsi jawaban pertama, bisa dihentikan/dijeda, dimatikan/direset, tersedia di baris atas, serta kotak TIME LEFT mengambang di posisi default tengah paling bawah layar (bottom-center, horizontal compact) dan bisa digeser — ukuran kecil, background semi-transparan, beri padding-bottom cukup agar tidak menutupi soal terbawah, dan DILARANG menyisakan ruang/margin kosong di sisi kanan untuk timer";
       const DEFAULT_SHOPEE_AFFILIATE_URL = "https://s.shopee.co.id/9V3UsVX00O";
-      const DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
+      function formatTimestampSubpath(d = new Date()) {
+        const pad2 = (n) => String(n).padStart(2, "0");
+        return (
+          String(d.getFullYear()) +
+          pad2(d.getMonth() + 1) +
+          pad2(d.getDate()) +
+          pad2(d.getHours()) +
+          pad2(d.getMinutes())
+        );
+      }
+      function getDefaultAssetDomainPath() {
+        return `/assets/${formatTimestampSubpath()}/`;
+      }
+      const OLD_DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
       const DEFAULT_GH_USER = "latihanonline";
       const DEFAULT_GH_REPO = "kelas6";
       const DEFAULT_GH_BRANCH = "refs/heads/main";
@@ -3838,6 +4079,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         }
 
         if (!savedState) {
+          const assetPathEl = document.getElementById("inpAssetDomainPath");
+          if (assetPathEl && (!assetPathEl.value.trim() || assetPathEl.value.trim() === OLD_DEFAULT_ASSET_DOMAIN_PATH)) {
+            assetPathEl.value = getDefaultAssetDomainPath();
+          }
           syncMainModelRangeUI();
           syncBatchOptionsUI(1);
           return;
@@ -3876,6 +4121,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               el.value = DEFAULT_PRINT_WATERMARK_HEADER;
             } else if (el.id === "inpPrintWatermarkFooter" && strVal.trim() === OLD_DEFAULT_PRINT_WATERMARK_FOOTER) {
               el.value = DEFAULT_PRINT_WATERMARK_FOOTER;
+            } else if (el.id === "inpAssetDomainPath" && (strVal.trim() === OLD_DEFAULT_ASSET_DOMAIN_PATH || strVal.trim() === "")) {
+              el.value = getDefaultAssetDomainPath();
             } else if (
               el.id === "inpSeoSnippets" &&
               ((strVal.trim() === "" && !savedState._seoGtmOfficialV1) ||
@@ -3894,6 +4141,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           ? parseInt(savedState.selBatchStep, 10) || 1
           : 1;
         syncBatchOptionsUI(savedBatchStep);
+        syncAllClearButtons();
       }
 
       function syncModePeruntukanUI() {
@@ -4033,7 +4281,23 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       if (btnPresetGtmOfficial) {
         btnPresetGtmOfficial.addEventListener("click", () => {
           document.getElementById("inpSeoSnippets").value = DEFAULT_SEO_SNIPPETS;
+          syncAllClearButtons();
           updatePromptOutput();
+        });
+      }
+
+      const btnRefreshAssetTimestamp = document.getElementById("btnRefreshAssetTimestamp");
+      if (btnRefreshAssetTimestamp) {
+        btnRefreshAssetTimestamp.addEventListener("click", () => {
+          const inpAssetPath = document.getElementById("inpAssetDomainPath");
+          if (inpAssetPath) {
+            inpAssetPath.value = getDefaultAssetDomainPath();
+          }
+          syncAllClearButtons();
+          updatePromptOutput();
+          if (typeof showFlashAlert === "function") {
+            showFlashAlert("Kode unik YYYYMMDDHHmm untuk path aset diperbarui!");
+          }
         });
       }
 
@@ -4193,7 +4457,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 bInfo.mode === "batch"
                   ? ` • Gelombang ${bInfo.step}/${bInfo.totalSteps} (No. ${bInfo.start}–${bInfo.end})`
                   : " • Sekali Jadi";
-              msg = `Blok 2 valid: ${summary} • ${checkedSubCount} sub-opsi aktif • Total ${totalSoalVal} soal${batchNote}.`;
+              const countModeNote =
+                document.getElementById("selJumlahSoalMode").value === "strict"
+                  ? `Strict tepat ${totalSoalVal} soal`
+                  : `Ikut jumlah kisi-kisi (target awal ${totalSoalVal} soal)`;
+              msg = `Blok 2 valid: ${summary} • ${checkedSubCount} sub-opsi aktif • ${countModeNote}${batchNote}.`;
             }
           } else if (blockNum === 3) {
             const overrideOn = document.getElementById("chkOverrideKisiKisi").checked;
@@ -4271,6 +4539,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             if (document.getElementById("chkSvgMitigasiStrict").checked) seoNotes.push("Mitigasi SVG + Aset Lokal");
             if (document.getElementById("chkGhRawImages").checked) seoNotes.push("Gambar GitHub Raw (N.png)");
             if (document.getElementById("chkImgZoomModal").checked) seoNotes.push("Modal Zoom Gambar");
+            if (document.getElementById("chkPanduanUploadPngGithub").checked) seoNotes.push("Panduan Upload .PNG & GitHub Pages");
             if (document.getElementById("chkGhRawImages").checked || document.getElementById("chkImgZoomModal").checked) {
               seoNotes.push(`Nama File Wajib: ${getGhRawParts().forcedHtmlFilename}`);
             }
@@ -4315,12 +4584,41 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         }
       }
 
+      let flashAlertTimer = null;
+      function showFlashAlert(message, durationMs = 2600) {
+        const toast = document.getElementById("flashAlertToast");
+        if (!toast) return;
+        if (flashAlertTimer) {
+          clearTimeout(flashAlertTimer);
+          flashAlertTimer = null;
+        }
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        flashAlertTimer = setTimeout(() => {
+          toast.classList.remove("is-visible");
+          flashAlertTimer = null;
+        }, durationMs);
+      }
+      const flashToastEl = document.getElementById("flashAlertToast");
+      if (flashToastEl) {
+        flashToastEl.addEventListener("click", () => {
+          if (flashAlertTimer) {
+            clearTimeout(flashAlertTimer);
+            flashAlertTimer = null;
+          }
+          flashToastEl.classList.remove("is-visible");
+        });
+      }
+
       document.getElementById("btnCopyPromptBottom").addEventListener("click", copyPromptToClipboard);
       document.getElementById("btnRegenerateNow").addEventListener("click", () => {
         updatePromptOutput();
         const fb6 = document.getElementById("fb-6");
-        fb6.textContent = "Prompt diperbarui ulang sesuai spesifikasi terbaru.";
-        fb6.className = "feedback-inline ok";
+        if (fb6) {
+          fb6.textContent = "";
+          fb6.className = "feedback-inline";
+        }
+        showFlashAlert("Prompt diperbarui ulang sesuai spesifikasi terbaru.");
       });
 
       function isSplitDesktopActive() {
@@ -4421,6 +4719,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpPengumumanRealExam").value = DEFAULT_PENGUMUMAN_REAL_EXAM;
           syncModePeruntukanUI();
           document.getElementById("inpJumlahSoal").value = "50";
+          document.getElementById("selJumlahSoalMode").value = "follow_kisi";
           document.getElementById("selBatchMode").value = "single";
           document.getElementById("inpBatchSize").value = "50";
           document.getElementById("chkModelA").checked = true;
@@ -4485,7 +4784,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpAturanSimbol").value = DEFAULT_ATURAN_SIMBOL;
           document.getElementById("inpGambarIlustrasi").value = "AI model diberi hak penuh untuk mencarikan gambar ilustrasi yang relevan dan akurat bagi setiap soal yang merujuk pada gambar. Karena file output HTML akan di-hosting di GitHub Pages, setiap gambar wajib menggunakan URL langsung yang mendukung hotlinking di HTML (stabil, dapat diakses publik tanpa login/blokir hotlink). Gunakan syntax IMG HREF URL GAMBAR jika menyertakan gambar.";
           document.getElementById("chkSvgMitigasiStrict").checked = true;
-          document.getElementById("inpAssetDomainPath").value = DEFAULT_ASSET_DOMAIN_PATH;
+          document.getElementById("inpAssetDomainPath").value = getDefaultAssetDomainPath();
           document.getElementById("chkGhRawImages").checked = true;
           document.getElementById("inpGhUser").value = DEFAULT_GH_USER;
           document.getElementById("inpGhRepo").value = DEFAULT_GH_REPO;
@@ -4494,6 +4793,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("inpGhFolderSlug").value = DEFAULT_GH_FOLDER_SLUG;
           document.getElementById("inpGhImgExt").value = DEFAULT_GH_IMG_EXT;
           document.getElementById("chkImgZoomModal").checked = true;
+          document.getElementById("chkPanduanUploadPngGithub").checked = true;
           document.getElementById("chkAutoJsonLd").checked = true;
           document.getElementById("chkAutoMetaTags").checked = true;
           document.getElementById("chkGooglebotCrawlable").checked = true;
@@ -4519,6 +4819,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             localStorage.removeItem(FORM_STORAGE_KEY);
           } catch (e) {}
 
+          syncAllClearButtons();
           updatePromptOutput();
         } finally {
           isRestoringFormState = false;
@@ -4536,9 +4837,110 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       const btnBuilderFontUp = document.getElementById("btnBuilderFontUp");
       let currentBuilderScale = 1;
 
+      function resetPromptBoxResizeDimensions(resetHeight = true) {
+        const wrap = document.getElementById("promptResizeWrap");
+        const pre = document.getElementById("promptOutputBox");
+        document.body.style.removeProperty("--split-right-w");
+        if (wrap) {
+          wrap.style.removeProperty("width");
+          wrap.style.removeProperty("margin-left");
+          if (resetHeight) wrap.classList.remove("is-height-resized");
+        }
+        if (pre && resetHeight) {
+          pre.style.removeProperty("height");
+          pre.style.removeProperty("min-height");
+          pre.style.removeProperty("max-height");
+        }
+      }
+
+      function initPromptBoxResize() {
+        const wrap = document.getElementById("promptResizeWrap");
+        const pre = document.getElementById("promptOutputBox");
+        const sec6 = document.getElementById("sec-6");
+        if (!wrap || !pre || !sec6) return;
+
+        wrap.querySelectorAll(".prompt-resize-handle").forEach((handle) => {
+          handle.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            resetPromptBoxResizeDimensions(true);
+            showFlashAlert("Ukuran kotak hasil prompt dikembalikan ke default.");
+          });
+
+          handle.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+            e.preventDefault();
+            const dir = handle.getAttribute("data-resize-dir") || "";
+            const resizeLeft = dir === "left" || dir === "bl";
+            const resizeBottom = dir === "bottom" || dir === "bl";
+            const splitActive = isSplitDesktopActive();
+
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const wrapRect = wrap.getBoundingClientRect();
+            const preRect = pre.getBoundingClientRect();
+            const sec6Rect = sec6.getBoundingClientRect();
+            const sec6Style = window.getComputedStyle(sec6);
+            const padX = (parseFloat(sec6Style.paddingLeft) || 0) + (parseFloat(sec6Style.paddingRight) || 0);
+            const baseCardInnerWidth = Math.max(260, sec6Rect.width - padX);
+
+            const startWrapWidth = wrapRect.width;
+            const startPanelWidth = sec6Rect.width;
+            const startPreHeight = preRect.height;
+
+            wrap.classList.add("is-resizing");
+            const prevCursor = document.body.style.cursor;
+            document.body.style.cursor =
+              dir === "left" ? "ew-resize" : dir === "bottom" ? "ns-resize" : "nesw-resize";
+
+            const onPointerMove = (ev) => {
+              if (resizeLeft) {
+                const deltaLeft = startX - ev.clientX;
+                if (splitActive) {
+                  const minPanelPx = 300;
+                  const maxPanelPx = Math.max(minPanelPx, Math.round(window.innerWidth * 0.72));
+                  const newPanelPx = Math.max(minPanelPx, Math.min(maxPanelPx, startPanelWidth + deltaLeft));
+                  const pct = (newPanelPx / Math.max(1, window.innerWidth)) * 100;
+                  document.body.style.setProperty("--split-right-w", `${pct.toFixed(2)}%`);
+                } else {
+                  const minW = 280;
+                  const maxW = Math.max(minW, Math.round(wrapRect.right - 12));
+                  const newW = Math.max(minW, Math.min(maxW, startWrapWidth + deltaLeft));
+                  const extraLeft = newW - baseCardInnerWidth;
+                  wrap.style.width = `${Math.round(newW)}px`;
+                  wrap.style.marginLeft = extraLeft >= 0 ? `${-Math.round(extraLeft)}px` : "auto";
+                }
+              }
+              if (resizeBottom) {
+                const deltaDown = ev.clientY - startY;
+                const newH = Math.max(160, Math.min(2400, Math.round(startPreHeight + deltaDown)));
+                wrap.classList.add("is-height-resized");
+                pre.style.height = `${newH}px`;
+                pre.style.minHeight = `${newH}px`;
+                pre.style.maxHeight = `${newH}px`;
+              }
+            };
+
+            const onPointerUp = () => {
+              wrap.classList.remove("is-resizing");
+              document.body.style.cursor = prevCursor;
+              window.removeEventListener("pointermove", onPointerMove);
+              window.removeEventListener("pointerup", onPointerUp);
+              window.removeEventListener("pointercancel", onPointerUp);
+            };
+
+            window.addEventListener("pointermove", onPointerMove);
+            window.addEventListener("pointerup", onPointerUp);
+            window.addEventListener("pointercancel", onPointerUp);
+          });
+        });
+      }
+
+      initPromptBoxResize();
+
       function applyBuilderLayout(layoutKey, persist = true) {
         const safeLayout = BUILDER_LAYOUTS.includes(layoutKey) ? layoutKey : "split";
         document.body.setAttribute("data-builder-layout", safeLayout);
+        resetPromptBoxResizeDimensions(false);
         if (selBuilderLayout) {
           selBuilderLayout.value = safeLayout;
         }
