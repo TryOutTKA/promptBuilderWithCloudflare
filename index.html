@@ -1851,9 +1851,32 @@
               <option value="announcement_only">1. Jangan Munculkan Skor — Tampilkan Pengumuman Resmi (Tanggal Pengumuman &amp; Cara Melihat Hasil)</option>
             </select>
           </div>
-          <div class="field-group" id="realExamAnnouncementGroup" style="display: none; margin-bottom: 0;">
+          <div class="field-group" id="realExamAnnouncementGroup" style="display: none; margin-bottom: 10px;">
             <label for="inpPengumumanRealExam">Isi Pengumuman Resmi Setelah Submit (Tanggal Pengumuman &amp; Mekanisme Melihat Hasil)</label>
             <textarea id="inpPengumumanRealExam" rows="2">Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai dan rekap kelulusan akan diumumkan pada tanggal [TANGGAL PENGUMUMAN] melalui portal resmi / pengumuman wali kelas.</textarea>
+          </div>
+
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);">
+            <label class="sub-check-item" style="margin-bottom: 8px; padding: 8px 10px;">
+              <input type="checkbox" id="chkRealExamIdentityForm" checked />
+              <span><strong>Wajibkan Modal / Form Identitas Peserta Sebelum Ujian (Skema Baku Anti-Variasi)</strong> — Form <code>#exam_identity_form</code> + tombol <code>#exam_submit_identity</code> + normalisasi No. HP siap <code>SQLite TEXT</code> ke <code>EXAM_PARTICIPANT_PAYLOAD</code></span>
+            </label>
+
+            <div id="realExamIdentityFieldsBox" style="margin-left: 4px; margin-bottom: 10px;">
+              <div class="field-group" style="margin-bottom: 6px;">
+                <label for="selRealExamKategoriPeserta">Konteks Profil Identitas Peserta (Edukasi vs. Non-Edukasi)</label>
+                <select id="selRealExamKategoriPeserta">
+                  <option value="education" selected>1. Dunia Edukasi (education) — 5 Field Baku: hp, nama_peserta, jenjang, institusi, kelas</option>
+                  <option value="non_education">2. Tes Online Non-Edukasi (non_education) — 6 Field Baku: hp, nama_peserta, instansi, jabatan, pendidikan, alamat</option>
+                </select>
+              </div>
+              <p class="small-note" id="realExamIdentityPreviewNote" style="margin: 0; padding: 7px 10px; border-radius: 6px; background: var(--surface-alt, #f8fafc); border: 1px solid var(--border);"></p>
+            </div>
+
+            <label class="sub-check-item" style="margin-bottom: 0; padding: 8px 10px;">
+              <input type="checkbox" id="chkRealExamStrictLock" checked />
+              <span><strong>Penguncian Tombol Ketat 3 Tahap (Strict Button Lock)</strong> — Tahap 1: hanya input <code>#exam_identity_form</code> &amp; <code>#exam_submit_identity</code> aktif; Tahap 2: hanya Opsi Soal Pertama aktif (timer mulai jalan); Tahap 3: buka Navigasi, Peta &amp; Selesai Ujian (CEK &amp; utilitas tetap <code>disabled</code>)</span>
+            </label>
           </div>
         </div>
       </div>
@@ -2311,6 +2334,22 @@
         </div>
       </div>
 
+      <div class="suboptions-panel" id="postExamAnalyticsPanel">
+        <div class="block-sub-heading">
+          <span>Laporan Evaluasi &amp; Analitik Pasca-Ujian (Waktu per Nomor • Soal Diskip/Terlama • Rekomendasi Topik)</span>
+        </div>
+        <p id="postExamAnalyticsRealExamBadge" class="small-note" style="display: none; margin: 0 0 8px 0; padding: 8px 10px; border-radius: 6px; background: #dbeafe; border: 1px solid #3b82f6; color: #1e3a8a; font-weight: 600;">
+          Mode Simulasi Real Ujian aktif: Laporan Evaluasi &amp; Analitik Pasca-Ujian wajib aktif otomatis (pada Mode Latihan bersifat opsional).
+        </p>
+        <label class="option-row-card sub-card" style="margin-bottom: 6px;">
+          <input type="checkbox" class="sub-option-cb" id="chkAnalitikPascaUjian" checked />
+          <div class="option-text-wrap">
+            <strong>Aktifkan Laporan Evaluasi &amp; Analitik Pasca-Ujian Lengkap <span class="suboption-tag">Wajib Real Ujian • Opsional Latihan</span></strong>
+            <span>Menampilkan Skor Total + rincian <code>EXAM_PARTICIPANT_PAYLOAD</code>, pengelompokan daftar nomor <strong>Benar / Salah / Tidak Dijawab</strong>, pelacakan durasi aktif <code>performance.now()</code> per nomor (jeda otomatis saat tab tersembunyi, format <code>XXm XXd</code>), penanda otomatis <strong>Nomor Terlama Dikerjakan</strong> &amp; <strong>Nomor Dilewati/Diskip</strong>, serta <strong>Kesimpulan Topik Perbaikan</strong> terurut dari ketepatan terendah &amp; waktu terlama.</span>
+          </div>
+        </label>
+      </div>
+
       <div class="card-footer-bar">
         <div class="footer-btn-group">
           <button type="button" class="btn-cek-soal" data-check-block="4">Cek Kelengkapan Blok 4</button>
@@ -2642,10 +2681,19 @@
           <label class="option-row-card sub-card">
             <input type="checkbox" class="sub-option-cb" id="chkGhRawImages" checked />
             <div class="option-text-wrap">
-              <strong>Gunakan Path Gambar Bernomor GitHub Raw di <code>QUESTIONS[].stimulus</code> <span class="suboption-tag">1.png, 2.png sesuai Nomor Soal</span></strong>
-              <span>Menginstruksikan Gemini AI menyematkan tag <code>&lt;img data-zoomable='true' src='https://raw.githubusercontent.com/...'&gt;</code> di awal <code>stimulus</code> khusus untuk nomor soal yang memiliki lampiran gambar pada materi referensi (nama file gambar <code>1.png</code>, <code>2.png</code>, dst. sesuai nomor soal, di dalam folder paket soal berisi <code>index.html</code>).</span>
+              <strong>Gunakan Path Gambar Bernomor GitHub Raw di <code>QUESTIONS[].stimulus</code> <span class="suboption-tag">Hanya Soal Bergambar</span></strong>
+              <span>Menginstruksikan Gemini AI menyematkan tag <code>&lt;img data-zoomable='true' src='https://raw.githubusercontent.com/...'&gt;</code> di awal <code>stimulus</code> <strong>khusus</strong> untuk nomor soal yang memang memiliki gambar pada lampiran materi/daftar file user (untuk soal teks/wacana murni tanpa gambar, dilarang memaksakan tag <code>&lt;img&gt;</code>).</span>
             </div>
           </label>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 10px;">
+          <label for="selGhImageSupplyMode">Kesiapan File Gambar di Server GitHub (Anti-Broken Image pada Soal Teks Murni)</label>
+          <select id="selGhImageSupplyMode">
+            <option value="numbered_per_material" selected>1. File Gambar Bernomor (1.png, 2.png, ... N.png) Sudah Siap — Pasang HANYA di Nomor Soal yang Bergambar</option>
+            <option value="named_topic_list">2. File Gambar Bernama Topik + Nomor (mis. nama-topik-soal-nomor-1-2-3.png) Sudah Siap — Ikuti Daftar File dari User</option>
+            <option value="no_image_yet">3. Belum Siap File Gambar / Soal Teks Murni Tanpa Gambar — JANGAN Paksakan Tag &lt;img&gt; {N}.png</option>
+          </select>
         </div>
 
         <div class="form-grid-3" style="margin-bottom: 10px;">
@@ -2666,11 +2714,11 @@
         <div class="form-grid-3" style="margin-bottom: 10px;">
           <div class="field-group" style="margin-bottom: 0;">
             <label for="inpGhSubfolder">Subfolder Materi di Repo</label>
-            <input type="text" id="inpGhSubfolder" value="TRYOUT-TKA-SD/2027/IPAS" placeholder="TRYOUT-TKA-SD/2027/IPAS" />
+            <input type="text" id="inpGhSubfolder" value="ASAS-SMP/2026/BAHASA-INDONESIA" placeholder="ASAS-SMP/2026/BAHASA-INDONESIA" />
           </div>
           <div class="field-group" style="margin-bottom: 0;">
             <label for="inpGhFolderSlug">Subfolder Nama File (Tanpa Ekstensi)</label>
-            <input type="text" id="inpGhFolderSlug" value="SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203" placeholder="SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203" />
+            <input type="text" id="inpGhFolderSlug" value="SMP-Kls8-Bahasa-Indonesia-ASAS-20261204" placeholder="SMP-Kls8-Bahasa-Indonesia-ASAS-20261204" />
           </div>
           <div class="field-group" style="margin-bottom: 0;">
             <label for="inpGhImgExt">Ekstensi Gambar</label>
@@ -2678,12 +2726,16 @@
           </div>
         </div>
 
+        <div style="margin-bottom: 10px;">
+          <button type="button" class="chip-btn" id="btnSyncGhPathFromBlok1">🔄 Sesuaikan Subfolder &amp; Nama File ke Mapel/Kelas Aktif (Blok 1)</button>
+        </div>
+
         <div class="callout-box" id="ghRawUrlPreview" style="margin-top: 0; margin-bottom: 12px; word-break: break-all;">
           <strong>Preview URL Soal No. 1:</strong>
-          <code>https://raw.githubusercontent.com/latihanonline/kelas6/refs/heads/main/TRYOUT-TKA-SD/2027/IPAS/SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203/1.png</code>
+          <code>https://raw.githubusercontent.com/latihanonline/kelas6/refs/heads/main/ASAS-SMP/2026/BAHASA-INDONESIA/SMP-Kls8-Bahasa-Indonesia-ASAS-20261204/1.png</code>
           <br />
           <strong>Nama File Output HTML Wajib (Forced):</strong>
-          <code>SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203.html</code>
+          <code>SMP-Kls8-Bahasa-Indonesia-ASAS-20261204.html</code>
         </div>
 
         <div class="vertical-options">
@@ -2909,8 +2961,68 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         });
       }
 
+      function normalizeModelRangesForTotal(selectedModels, totalQuestions) {
+        const safeTotal = Math.max(1, parseInt(totalQuestions, 10) || 50);
+        if (!Array.isArray(selectedModels) || selectedModels.length === 0) {
+          return { ranges: [], wasCompressed: false, safeTotal };
+        }
+        const hasOverflow = selectedModels.some(
+          (m) => m.start < 1 || m.end < m.start || m.start > safeTotal || m.end > safeTotal
+        );
+        if (!hasOverflow) {
+          return {
+            ranges: selectedModels.map((m) => ({ ...m })),
+            wasCompressed: false,
+            safeTotal
+          };
+        }
+        if (selectedModels.length === 1) {
+          return {
+            ranges: [{ ...selectedModels[0], start: 1, end: safeTotal }],
+            wasCompressed: true,
+            safeTotal
+          };
+        }
+        const rawSpans = selectedModels.map((m) => Math.max(1, (m.end || m.start || 1) - (m.start || 1) + 1));
+        const sumSpans = rawSpans.reduce((acc, s) => acc + s, 0) || selectedModels.length;
+        let allocations = [];
+        if (safeTotal >= selectedModels.length) {
+          allocations = rawSpans.map((s) => Math.max(1, Math.floor((s / sumSpans) * safeTotal)));
+          let currentSum = allocations.reduce((acc, n) => acc + n, 0);
+          while (currentSum > safeTotal) {
+            let maxIdx = 0;
+            for (let i = 1; i < allocations.length; i++) {
+              if (allocations[i] > allocations[maxIdx]) maxIdx = i;
+            }
+            if (allocations[maxIdx] <= 1) break;
+            allocations[maxIdx] -= 1;
+            currentSum -= 1;
+          }
+          let remIdx = 0;
+          while (currentSum < safeTotal) {
+            allocations[remIdx % allocations.length] += 1;
+            currentSum += 1;
+            remIdx += 1;
+          }
+          let cursor = 1;
+          const mapped = selectedModels.map((m, idx) => {
+            const cnt = allocations[idx];
+            const s = cursor;
+            const e = cursor + cnt - 1;
+            cursor = e + 1;
+            return { ...m, start: s, end: e };
+          });
+          return { ranges: mapped, wasCompressed: true, safeTotal };
+        }
+        const mapped = selectedModels.map((m, idx) => {
+          const clampedNum = Math.min(safeTotal, idx + 1);
+          return { ...m, start: clampedNum, end: clampedNum };
+        });
+        return { ranges: mapped, wasCompressed: true, safeTotal };
+      }
+
       function autoSplitSelectedRanges() {
-        const total = Math.max(5, parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50);
+        const total = Math.max(1, parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50);
         const selected = MAIN_MODELS.filter((m) => document.getElementById(m.chkId).checked);
         if (selected.length === 0) return;
 
@@ -2919,9 +3031,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         let cursor = 1;
 
         selected.forEach((m, idx) => {
-          const count = baseSize + (idx < remainder ? 1 : 0);
-          const startNum = cursor;
-          const endNum = cursor + count - 1;
+          const count = Math.max(baseSize + (idx < remainder ? 1 : 0), total >= selected.length ? 1 : 0);
+          const startNum = Math.min(total, cursor);
+          const endNum = count > 0 ? Math.min(total, startNum + count - 1) : total;
           document.getElementById(m.startId).value = String(startNum);
           document.getElementById(m.endId).value = String(endNum);
           cursor = endNum + 1;
@@ -3091,6 +3203,15 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const modePeruntukanSoal = document.getElementById("selModePeruntukanSoal").value;
         const hasilRealExam = document.getElementById("selHasilRealExam").value;
         const pengumumanRealExam = document.getElementById("inpPengumumanRealExam").value.trim();
+        const realExamIdentityForm = document.getElementById("chkRealExamIdentityForm").checked;
+        const realExamKategoriPesertaRaw = document.getElementById("selRealExamKategoriPeserta").value;
+        const realExamKategoriPeserta =
+          realExamKategoriPesertaRaw === "non_education" || realExamKategoriPesertaRaw === "non_edukasi"
+            ? "non_education"
+            : "education";
+        const realExamStrictLock = document.getElementById("chkRealExamStrictLock").checked;
+        const analitikPascaUjian =
+          modePeruntukanSoal === "real_exam" || document.getElementById("chkAnalitikPascaUjian").checked;
         const jumlahSoal = parseInt(document.getElementById("inpJumlahSoal").value, 10) || 50;
         const jumlahSoalMode = document.getElementById("selJumlahSoalMode").value;
         const batchInfo = getActiveBatchInfo();
@@ -3117,6 +3238,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const svgMitigasiStrict = document.getElementById("chkSvgMitigasiStrict").checked;
         const assetDomainPathRaw = document.getElementById("inpAssetDomainPath").value.trim();
         const ghRawImages = document.getElementById("chkGhRawImages").checked;
+        const ghImageSupplyModeEl = document.getElementById("selGhImageSupplyMode");
+        const ghImageSupplyMode = ghImageSupplyModeEl ? ghImageSupplyModeEl.value : "numbered_per_material";
         const ghUser = document.getElementById("inpGhUser").value.trim();
         const ghRepo = document.getElementById("inpGhRepo").value.trim();
         const ghBranch = document.getElementById("inpGhBranch").value.trim();
@@ -3162,26 +3285,49 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const obfuscateQuestions = document.getElementById("chkObfuscateQuestions").checked;
         const obfuscateScope = document.getElementById("selObfuscateScope").value;
 
-        const selectedMain = getSelectedMainModels();
+        const mapelLower = mapel.toLowerCase();
+        const kisiLower = kisiKisi.toLowerCase();
+        const isMathOrCalcSubject = /\b(matematika|math|kalkulus|aljabar|geometri|trigonometri|statistika|fisika|kimia|ipa|ipas|ekonomi|akuntansi)\b/i.test(
+          mapelLower
+        );
+        const isPureMathSubject = /\b(matematika|math|kalkulus|aljabar|geometri|trigonometri)\b/i.test(mapelLower);
+        const hasMathKisiMarker =
+          /\b(aljabar|geometri|trigonometri|koordinat|kartesius|gradien|sudut|pythagoras|persamaan|rumus|hitungan|aritmatika|persen|grafik|diagram)\b/i.test(
+            kisiLower
+          );
+        const isQuantitativeOrVisual = isMathOrCalcSubject || hasMathKisiMarker;
+
+        const selectedMainRaw = getSelectedMainModels();
+        const { ranges: effectiveMainRanges, wasCompressed: rangesWereCompressed, safeTotal: effectiveTotalSoal } =
+          normalizeModelRangesForTotal(selectedMainRaw, jumlahSoal);
+
         const rentangRingkas =
-          selectedMain.length === 0
-            ? `Nomor 1 hingga ${jumlahSoal}`
-            : selectedMain.length === 1
-            ? `Nomor ${selectedMain[0].start} hingga ${selectedMain[0].end}`
-            : selectedMain.map((m) => `${m.label}: Nomor ${m.start}–${m.end}`).join("; ");
+          effectiveMainRanges.length === 0
+            ? `Nomor 1 hingga ${effectiveTotalSoal}`
+            : effectiveMainRanges.length === 1
+            ? `Nomor ${effectiveMainRanges[0].start} hingga ${effectiveMainRanges[0].end}`
+            : effectiveMainRanges.map((m) => `${m.label}: Nomor ${m.start}–${m.end}`).join("; ");
 
         const mainModelLines = [];
-        if (selectedMain.length === 0) {
+        if (effectiveMainRanges.length === 0) {
           mainModelLines.push(
             "MODEL SOAL UTAMA:",
-            `- Belum ada model soal utama yang dicentang; gunakan distribusi proporsional untuk Nomor 1 hingga ${jumlahSoal}.`
+            `- Belum ada model soal utama yang dicentang; gunakan distribusi proporsional untuk Nomor 1 hingga ${effectiveTotalSoal}.`
           );
         } else {
           mainModelLines.push("MODEL SOAL UTAMA & TARGET NOMOR SOAL:");
-          selectedMain.forEach((m) => {
+          effectiveMainRanges.forEach((m) => {
             mainModelLines.push(`- Untuk Nomor ${m.start} hingga ${m.end}: ${m.title} — ${m.desc}`);
           });
+          if (rangesWereCompressed) {
+            mainModelLines.push(
+              `- [KOMPRESI RENTANG OTOMATIS]: Rentang model soal telah disesuaikan ke rentang valid Nomor 1–${effectiveTotalSoal} (tidak boleh ada referensi nomor melebihi total akhir N).`
+            );
+          }
         }
+        mainModelLines.push(
+          "- KONSISTENSI RENTANG FINAL (1..N): Pastikan seluruh pembagian nomor selalu berada di dalam 1..N (apabila jumlah soal final N menyesuaikan kisi-kisi, petakan ulang pembagian model soal secara proporsional hanya pada 1..N dan ikuti sinkronisasi label '0/N' serta 'Peta' pada Standar Heading & Menu di bawah)."
+        );
 
         const subOptionLines = [];
         if (document.getElementById("subWacanaUnik").checked) {
@@ -3203,7 +3349,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           subOptionLines.push("- Jika menyertakan gambar pada soal, gunakan format URL IMG HREF agar kompatibel untuk diunggah dan di-hosting di GitHub Pages.");
         }
         if (document.getElementById("subSvgSimbol").checked) {
-          subOptionLines.push("- PENTING — Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) sebagai alternatif utama penulisan sintaks/simbol matematika, kimia, fisika, dan logika agar langsung terbaca rapi di semua perangkat tanpa error LaTeX; boleh pula memadukan diagram/ilustrasi mandiri inline SVG (responsif, ber-viewBox jelas, kontras tema), tag HTML (sup/sub/pecahan), maupun skema teks ASCII (pre/monospace rapi).");
+          subOptionLines.push(
+            isQuantitativeOrVisual
+              ? "- PENTING — Prioritaskan karakter Unicode bersih (° ∠ √ ∛ π × ÷ ± ≈ ≠ ≤ ≥ ² ³ ⁿ ₁ ₂ ½ ¾ → ↔ ⇒ Δ ∑ Ω α β θ) sebagai alternatif utama penulisan sintaks/simbol matematika, kimia, fisika, dan logika agar langsung terbaca rapi di semua perangkat tanpa error LaTeX; boleh pula memadukan diagram/ilustrasi mandiri inline SVG (responsif, ber-viewBox jelas, kontras tema), tag HTML (sup/sub/pecahan), maupun skema teks ASCII (pre/monospace rapi)."
+              : `- Jika butir ${mapel} memuat simbol, satuan, atau diagram khusus, utamakan karakter Unicode bersih (° × ÷ ± ≈ ≠ ≤ ≥ ² ³ ½ →) serta tag HTML (sup/sub) dan inline SVG responsif sederhana tanpa sintaks LaTeX mentah.`
+          );
         }
 
         const modelSpecificBlock = [
@@ -3217,18 +3367,18 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           if (batchInfo.step === 1) {
             batchLines.push(
               `- [GELOMBANG 1 DARI ${batchInfo.totalSteps} — FOKUS NOMOR ${batchInfo.start} s.d. ${batchInfo.end}]:`,
-              `  * Bangun kerangka lengkap aplikasi web kuis dalam 1 file HTML + CSS + JS (Header, tombol angka '0/${jumlahSoal}' tanpa kata 'Terjawab', tombol 'Peta (${batchInfo.start}–${batchInfo.end})' atau 'Peta (1–${jumlahSoal})' sesuai rentang soal aktif, countdown timer terpadu ${durasi} menit, dan mesin koreksi otomatis).`,
-              `  * Simpan daftar soal dalam satu struktur array JS bersih (mis. const QUESTIONS_DATA = [ ... ];), lalu pada GELOMBANG 1 ini WAJIB ISI LENGKAP HANYA Soal Nomor ${batchInfo.start} hingga ${batchInfo.end} saja.`,
-              `  * Di akhir array QUESTIONS_DATA, tulis penanda komentar: // [GELOMBANG BERIKUTNYA: TAMBAHKAN SOAL NOMOR ${batchInfo.end + 1}–${jumlahSoal} DI SINI]`,
+              `  * Bangun kerangka lengkap aplikasi web kuis dalam 1 file HTML + CSS + JS (Header, tombol angka '0/${jumlahSoal}' & 'Peta' sesuai Standar Menu di bawah, countdown timer terpadu ${durasi} menit, dan mesin koreksi otomatis).`,
+              `  * Simpan daftar soal dalam satu struktur array JS bersih (const QUESTIONS = [ ... ];), lalu pada GELOMBANG 1 ini WAJIB ISI LENGKAP HANYA Soal Nomor ${batchInfo.start} hingga ${batchInfo.end} saja.`,
+              `  * Di akhir array QUESTIONS, tulis penanda komentar: // [GELOMBANG BERIKUTNYA: TAMBAHKAN SOAL NOMOR ${batchInfo.end + 1}–${jumlahSoal} DI SINI]`,
               `  * DILARANG KERAS menulis soal dummy, placeholder, atau komentar 'dan seterusnya' untuk Nomor ${batchInfo.start}–${batchInfo.end}, dan JANGAN memaksakan membuat Nomor ${batchInfo.end + 1}–${jumlahSoal} pada respons ini agar kualitas wacana, indikator, dan kunci jawaban tetap 100% akurat tanpa terpotong.`
             );
           } else {
             batchLines.push(
               `- [GELOMBANG ${batchInfo.step} DARI ${batchInfo.totalSteps} — FOKUS NOMOR ${batchInfo.start} s.d. ${batchInfo.end}]:`,
               `  * Saya melampirkan/menyertakan kode file HTML hasil Gelombang sebelumnya (berisi soal Nomor 1–${batchInfo.start - 1}) beserta file kisi-kisi.`,
-              `  * Tugas Anda pada GELOMBANG ${batchInfo.step} ini adalah menghasilkan butir soal Nomor ${batchInfo.start} hingga ${batchInfo.end} secara LENGKAP (100% baru, sesuai bentuk soal & wording indikator kisi-kisi pada nomor tersebut) mengikuti persis skema objek JS pada array QUESTIONS_DATA di file HTML sebelumnya.`,
-              `  * Gabungkan/sisipkan objek soal Nomor ${batchInfo.start}–${batchInfo.end} tersebut ke dalam array QUESTIONS_DATA pada posisi komentar penanda gelombang sebelumnya (JANGAN mengubah atau meringkas soal Nomor 1–${batchInfo.start - 1} yang sudah jadi), sehingga seluruh paket soal tetap berada dalam 1 file HTML dengan 1 timer dan tombol 'Peta (1–${jumlahSoal})' yang utuh.`,
-              `  * Jika panjang kode gabungan berisiko terpotong batas output, keluarkan blok kode JS objek soal Nomor ${batchInfo.start}–${batchInfo.end} yang siap ditempelkan ke array QUESTIONS_DATA secara utuh tanpa satu pun placeholder.`
+              `  * Tugas Anda pada GELOMBANG ${batchInfo.step} ini adalah menghasilkan butir soal Nomor ${batchInfo.start} hingga ${batchInfo.end} secara LENGKAP (100% baru, sesuai bentuk soal & wording indikator kisi-kisi pada nomor tersebut) mengikuti persis skema objek JS pada array QUESTIONS di file HTML sebelumnya.`,
+              `  * Gabungkan/sisipkan objek soal Nomor ${batchInfo.start}–${batchInfo.end} tersebut ke dalam array QUESTIONS pada posisi komentar penanda gelombang sebelumnya (JANGAN mengubah atau meringkas soal Nomor 1–${batchInfo.start - 1} yang sudah jadi), sehingga seluruh paket soal tetap berada dalam 1 file HTML dengan 1 timer dan tombol 'Peta (1–${jumlahSoal})' yang utuh.`,
+              `  * Jika panjang kode gabungan berisiko terpotong batas output, keluarkan blok kode JS objek soal Nomor ${batchInfo.start}–${batchInfo.end} yang siap ditempelkan ke array QUESTIONS secara utuh tanpa satu pun placeholder.`
             );
           }
         }
@@ -3250,14 +3400,14 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 batchInfo.mode === "batch"
                   ? `- Apabila file kisi-kisi berbeda dengan parameter awal (bentuk/format soal, pemetaan model/rentang nomor soal, atau indikator subyek materi untuk Nomor ${batchInfo.start}–${batchInfo.end}, serta total final soal), WAJIB OVERRIDE mengikuti jumlah dan isi pada kisi-kisi; namun tetap patuhi batas pengerjaan sesi ini yaitu HANYA Nomor ${batchInfo.start}–${batchInfo.end}.`
                   : "- Apabila file kisi-kisi yang diunggah memiliki perbedaan dengan parameter awal pada prompt ini (baik terkait jumlah total butir soal yang tertulis di kisi-kisi, pemetaan model/rentang nomor soal, format/bentuk soal per nomor, maupun indikator/subyek materi soal), WAJIB OVERRIDE dan ikuti sepenuhnya jumlah soal serta ketentuan di dalam file kisi-kisi tersebut.",
-                "- Jika total jumlah soal final atau rentang nomor pada kisi-kisi berbeda (misalnya hanya 5 soal Nomor 46–50 atau bukan " + jumlahSoal + " soal), otomatis sesuaikan pula angka total pada heading, subjudul, tombol angka progres '0/[Total]' (hanya angka tanpa kata 'Terjawab'), serta label tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)' tanpa kata 'Nomor') agar sinkron."
+                "- Jika jumlah soal final N atau rentang nomor pada kisi-kisi berbeda (misalnya hanya 5 soal Nomor 46–50), otomatis sesuaikan angka pada heading, tombol progres '0/N', dan tombol 'Peta ([Awal]–[Akhir])' sesuai Standar Menu di bawah."
               );
             }
           } else {
             filePriorityLines.push(
               jumlahSoalMode === "strict"
                 ? `- [KETENTUAN STRICT TOTAL JUMLAH SOAL (${jumlahSoal} SOAL)]: Total butir soal akhir WAJIB TEPAT ${jumlahSoal} soal sesuai input, jangan diubah meskipun jumlah item pada dokumen kisi-kisi berbeda.`
-                : `- [KEBIJAKAN JUMLAH SOAL]: Ikuti jumlah total butir soal yang tertulis di dalam file kisi-kisi yang diunggah apabila berbeda dari target awal ${jumlahSoal} soal, dan sinkronkan label tombol angka 0/[Total] serta Peta ([Awal]–[Akhir]).`
+                : `- [KEBIJAKAN JUMLAH SOAL]: Ikuti jumlah total butir soal yang tertulis di dalam file kisi-kisi apabila berbeda dari target awal ${jumlahSoal} soal, dan sinkronkan heading, '0/N', serta 'Peta ([Awal]–[Akhir])' sesuai Standar Menu.`
             );
           }
           if (strictWordingIndikator) {
@@ -3305,19 +3455,21 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const designLines = [
           "DESAIN VISUAL, PALET WARNA, TIPOGRAFI, HEADER & FOKUS SISWA:",
           `- Coloring palette default: ${paletWarna}.`,
-          modePeruntukanSoal === "real_exam"
-            ? "- Aturan warna koreksi (Mode Simulasi Real Ujian): gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; jangan tampilkan koreksi benar/salah atau pembahasan sebelum siswa benar-benar selesai dan mengonfirmasi submit ujian."
-            : tombolCekPerSoal
-            ? "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) tampil hanya pada nomor yang sudah diklik tombol 'CEK' per soal atau setelah klik 'Selesai & Koreksi Semua'."
-            : "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
           `- Jenis font: ${fontFamily}.`,
           `- Ukuran font & hierarki: ${fontSize}.`,
           `- Ukuran header: ${ukuranHeader}.`,
           modePeruntukanSoal === "real_exam"
-            ? "- Mode fokus & alur tampilan (SIMULASI REAL UJIAN): WAJIB tampilkan default 1 layar hanya 1 soal dilengkapi navigasi panah kiri (◀ Sebelumnya) / kanan (Selanjutnya ▶) dan tombol Peta cepat."
-            : `- Mode fokus & alur tampilan (LATIHAN SEBELUM UJIAN): default tampilkan 1 layar full semua soal vertikal hingga akhir tanpa mengacak urutan soal/opsi, serta WAJIB sediakan tombol toggle agar siswa bisa berganti ke mode 1 layar 1 soal dengan navigasi panah kiri-kanan (◀ / ▶) dan dukungan shortcut keyboard panah (preferensi dasar: ${modeFokus}).`
+            ? `- Mode tampilan, koreksi & penguncian kontrol: ikuti sepenuhnya Mode 1 (Simulasi Real Ujian) — 1 soal/layar dengan ◀/▶ & Peta; warna aksen tersier untuk pilihan aktif tanpa bocoran warna benar/salah sebelum submit${realExamStrictLock ? "; kontrol tema warna & A-/A/A+ bila dirender wajib disabled selama ujian" : ""}.`
+            : tombolCekPerSoal
+            ? "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) tampil hanya pada nomor yang sudah diklik tombol 'CEK' per soal atau setelah klik 'Selesai & Koreksi Semua'."
+            : "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
+          ...(modePeruntukanSoal !== "real_exam"
+            ? [
+                `- Mode fokus & alur tampilan (LATIHAN SEBELUM UJIAN): default tampilkan 1 layar full semua soal vertikal hingga akhir tanpa mengacak urutan soal/opsi, serta WAJIB sediakan tombol toggle agar siswa bisa berganti ke mode 1 layar 1 soal dengan navigasi panah kiri-kanan (◀ / ▶) dan dukungan shortcut keyboard panah (preferensi dasar: ${modeFokus}).`
+              ]
+            : [])
         ];
-        if (studentThemeSwitcher) {
+        if (studentThemeSwitcher && !(modePeruntukanSoal === "real_exam" && realExamStrictLock)) {
           designLines.push(
             "- Pemilih 10 Tema Warna untuk Siswa (Theme Switcher via CSS variables data-theme + localStorage): sediakan dropdown/selector kecil di bar atas agar siswa dapat berganti-ganti di antara 10 palet berikut sesuai kenyamanan matanya:",
             "  1) Warm Paper & Slate Blue (#F6F4EE / #1E293B | Kartu #FFFFFF | Aksen #2563EB)",
@@ -3338,29 +3490,47 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         if (fokusTenang) {
           designLines.push("- Desain tenang minim distraksi: hindari animasi/badge mencolok saat mengerjakan; tandai pilihan siswa dengan sorotan lembut sesuai warna tersier tema aktif agar anak tetap tenang dan fokus.");
         }
-        if (fontControl) {
+        if (fontControl && !(modePeruntukanSoal === "real_exam" && realExamStrictLock)) {
           designLines.push("- Kontrol kenyamanan mata siswa: sertakan tombol kecil A- / A / A+ di bar atas agar siswa dapat memperbesar atau memperkecil ukuran teks soal secara langsung.");
         }
         if (chartDataLabels) {
-          designLines.push(
-            "- KEJELASAN GRAFIK & DIAGRAM DATA (WAJIB LABEL ANGKA EKSAK — ANTI-MENGIRA-IRA):",
-            "  * DILARANG membuat grafik garis, batang, area, atau lingkaran yang memaksa siswa mengira-ira nilai di antara garis skala sumbu Y atau harus mengarahkan kursor (hover tooltip) untuk tahu angkanya.",
-            "  * Setiap titik data, puncak batang, atau irisan diagram WAJIB menampilkan label angka eksak langsung di atas/sampingnya secara permanen (terbaca di HP dan saat dicetak A4). Jika memakai Chart.js, wajib tambahkan plugin custom afterDatasetsDraw pada konfigurasi chart (atau chartjs-plugin-datalabels) untuk menggambar nilai tiap data secara permanen + beri layout.padding.top cukup agar angka puncak tidak terpotong; jika memakai inline SVG, tulis langsung elemen <text> berisi angka eksak pada setiap titik/batang.",
-            "  * Atur skala sumbu Y (ticks / stepSize) agar selaras dengan angka soal sehingga jarak grid mudah dibaca; bila nilai antar-tahun/kategori bukan kelipatan grid atau cukup banyak, sertakan pula ringkasan tabel data kecil di bawah grafik.",
-            "  * Kontras Grafik Multi-Tema: pastikan wadah grafik/kanvas memiliki background solid yang jelas serta warna teks sumbu X/Y, legenda, label angka, dan garis grid selalu kontras terhadap latar (tidak boleh teks hitam/gelap di atas latar hitam saat mode gelap aktif)."
-          );
+          if (isQuantitativeOrVisual) {
+            designLines.push(
+              "- KEJELASAN GRAFIK & DIAGRAM DATA (WAJIB LABEL ANGKA EKSAK — ANTI-MENGIRA-IRA):",
+              "  * DILARANG membuat grafik garis, batang, area, atau lingkaran yang memaksa siswa mengira-ira nilai di antara garis skala sumbu Y atau harus mengarahkan kursor (hover tooltip) untuk tahu angkanya.",
+              "  * Setiap titik data, puncak batang, atau irisan diagram WAJIB menampilkan label angka eksak langsung di atas/sampingnya secara permanen (terbaca di HP dan saat dicetak A4). Jika memakai Chart.js, wajib tambahkan plugin custom afterDatasetsDraw pada konfigurasi chart (atau chartjs-plugin-datalabels) untuk menggambar nilai tiap data secara permanen + beri layout.padding.top cukup agar angka puncak tidak terpotong; jika memakai inline SVG, tulis langsung elemen <text> berisi angka eksak pada setiap titik/batang.",
+              "  * Atur skala sumbu Y (ticks / stepSize) agar selaras dengan angka soal sehingga jarak grid mudah dibaca; bila nilai antar-tahun/kategori bukan kelipatan grid atau cukup banyak, sertakan pula ringkasan tabel data kecil di bawah grafik.",
+              "  * Kontras Grafik Multi-Tema: pastikan wadah grafik/kanvas memiliki background solid yang jelas serta warna teks sumbu X/Y, legenda, label angka, dan garis grid selalu kontras terhadap latar (tidak boleh teks hitam/gelap di atas latar hitam saat mode gelap aktif)."
+            );
+          } else {
+            designLines.push(
+              `- Kejelasan Grafik & Diagram (Kondisional): abaikan jika seluruh soal ${mapel} berupa teks; apabila kisi-kisi memuat grafik/diagram data, wajib tampilkan label angka eksak permanen di atas tiap titik/batang/irisan (tanpa hover tooltip) dengan skala sumbu rapi dan warna kontras di mode terang maupun gelap.`
+            );
+          }
         }
 
         const mathLines = [];
         if (modeMatematika) {
+          if (isQuantitativeOrVisual) {
+            mathLines.push(
+              `ATURAN KHUSUS MATEMATIKA & HITUNGAN (PRESISI HITUNGAN, DIAGRAM SVG & ANTI-SALAH KUNCI — ${mapel.toUpperCase()}):`,
+              `- Cakupan & kedalaman (${kelas}): susun soal hitungan/Aljabar/Aritmatika/Geometri/Trigonometri/hubungan sudut/koordinat Kartesius/gradien persis sesuai level ${kelas} serta indikator pada kisi-kisi (abaikan sub-materi yang tidak ada di kisi-kisi).`,
+              "- Perancangan angka terencana (anti-angka aneh): rancang koefisien, koordinat titik (x, y), ukuran sudut, dan panjang sisi secara terbalik dari kunci jawaban bulat atau pecahan sederhana yang rapi (kecuali kisi-kisi meminta desimal).",
+              "- Verifikasi hitung wajib langkah demi langkah: sebelum menetapkan kunci jawaban dan pembahasan, hitung ulang seluruh persamaan aljabar, tanda positif/negatif gradien m = (y2 - y1) / (x2 - x1), sudut berpelurus (180°) / berpenyiku (90°) / bertolak belakang / sehadap, teorema Pythagoras, serta perbandingan trigonometri secara substitusi langsung.",
+              "- Pengecoh logis: buat opsi pengecoh dari miskonsepsi umum siswa (misal salah tanda +/-, terbalik Δx/Δy pada gradien, atau tertukar sudut sehadap vs berpelurus), jangan angka acak.",
+              "- Prioritaskan simbol Unicode & HTML: tulis simbol derajat (°), sudut (∠), akar (√), pi (π), kali/bagi (× ÷), pertidaksamaan (≤ ≥ ≠ ≈), pangkat/indeks (² ³ atau <sup>/<sub>) memakai Unicode asli sebagai alternatif penulisan sintaks rumus agar tidak rusak/tampil mentah seperti kode LaTeX.",
+              "- Diagram visual wajib inline SVG: setiap soal yang memuat bidang koordinat Kartesius, grafik garis/gradien, garis sejajar & besar sudut, segitiga siku-siku, atau bangun geometri WAJIB digambar menggunakan inline SVG langsung di dalam HTML dengan sumbu, grid, label huruf titik, busur sudut, dan angka yang 100% cocok dengan teks soal (max-width: 100%; height: auto)."
+            );
+          } else {
+            mathLines.push(
+              `ATURAN HITUNGAN & DIAGRAM (KONDISIONAL — MAPEL AKTIF: ${mapel.toUpperCase()}):`,
+              `- Karena mata pelajaran aktif adalah ${mapel} (bukan Matematika murni), JANGAN memaksakan materi aljabar, trigonometri, sudut, gradien, atau diagram Kartesius ke dalam soal. Bagian verifikasi hitungan & inline SVG ini HANYA berlaku apabila di dalam file kisi-kisi ${mapel} terdapat butir khusus yang memuat data grafik, diagram numerik, atau perhitungan angka.`
+            );
+          }
+        } else if (!isPureMathSubject) {
           mathLines.push(
-            "ATURAN KHUSUS MATEMATIKA (PRESISI HITUNGAN, DIAGRAM SVG & ANTI-SALAH KUNCI):",
-            "- Cakupan & kedalaman SMP: susun soal Aljabar, Aritmatika, Geometri, Trigonometri dasar, hubungan besar sudut pada garis sejajar/berpotongan, koordinat Kartesius, gradien, dan persamaan garis lurus persis sesuai level serta indikator pada kisi-kisi.",
-            "- Perancangan angka terencana (anti-angka aneh): rancang koefisien, koordinat titik (x, y), ukuran sudut, dan panjang sisi secara terbalik dari kunci jawaban bulat atau pecahan sederhana yang rapi (kecuali kisi-kisi meminta desimal).",
-            "- Verifikasi hitung wajib langkah demi langkah: sebelum menetapkan kunci jawaban dan pembahasan, hitung ulang seluruh persamaan aljabar, tanda positif/negatif gradien m = (y2 - y1) / (x2 - x1), sudut berpelurus (180°) / berpenyiku (90°) / bertolak belakang / sehadap, teorema Pythagoras, serta perbandingan trigonometri secara substitusi langsung.",
-            "- Pengecoh logis: buat opsi pengecoh dari miskonsepsi umum siswa (misal salah tanda +/-, terbalik Δx/Δy pada gradien, atau tertukar sudut sehadap vs berpelurus), jangan angka acak.",
-            "- Prioritaskan simbol Unicode & HTML: tulis simbol derajat (°), sudut (∠), akar (√), pi (π), kali/bagi (× ÷), pertidaksamaan (≤ ≥ ≠ ≈), pangkat/indeks (² ³ atau <sup>/<sub>) memakai Unicode asli sebagai alternatif penulisan sintaks rumus agar tidak rusak/tampil mentah seperti kode LaTeX.",
-            "- Diagram visual wajib inline SVG: setiap soal yang memuat bidang koordinat Kartesius, grafik garis/gradien, garis sejajar & besar sudut, segitiga siku-siku, atau bangun geometri WAJIB digambar menggunakan inline SVG langsung di dalam HTML dengan sumbu, grid, label huruf titik, busur sudut, dan angka yang 100% cocok dengan teks soal (max-width: 100%; height: auto)."
+            `FOKUS KONTEN NON-MATEMATIKA (${mapel.toUpperCase()}):`,
+            `- Mata pelajaran aktif adalah ${mapel}. Fokus penuh pada wacana, indikator, dan konsep ${mapel} sesuai kisi-kisi (aturan hitung/diagram khusus hanya diterapkan bila kisi-kisi benar-benar mencantumkan butir tabel/grafik/hitungan).`
           );
         }
 
@@ -3419,16 +3589,58 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           modePeruntukanSoal === "real_exam"
             ? [
                 "MEKANISME PENGERJAAN SOAL — MODE 1: SIMULASI REAL UJIAN (KETAT & ANTI-CONTEK):",
-                "- [OVERRIDE KETAT SIMULASI UJIAN]: Karena paket ini diperuntukkan untuk SIMULASI REAL UJIAN, terapkan seluruh aturan mekanisme ujian berikut secara mutlak:",
-                "  1) Tampilan Default 1 Layar 1 Soal: saat halaman dibuka, tampilkan hanya 1 soal per layar dilengkapi tombol navigasi panah kiri (◀ Sebelumnya) dan panah kanan (Selanjutnya ▶) serta tombol Peta soal untuk berpindah nomor.",
-                "  2) Pengacakan Soal & Opsi Anti-Contek Setiap Kali Dibuka: setiap kali halaman dibuka/dimuat ulang, acak urutan butir soal (Fisher-Yates shuffle pada salinan kerja array QUESTIONS, tetap beri nomor tampilan urut 1..N dan sesuaikan Peta + 0/N) DAN acak juga urutan opsi jawaban untuk semua tipe soal (PG, PGK, B-S dengan mengacak urutan pernyataan S1..Sn, dan Menjodohkan) sambil tetap menjaga akurasi kunci jawaban dan pembahasan 100% cocok dengan opsi hasil acakan agar antar-siswa tidak bisa saling mencontek nomor maupun huruf opsi.",
-                "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: di kotak timer atas maupun kotak mengambang WAKTU, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan otomatis dan terus-menerus.",
-                "  4) Alert Peringatan Sisa Waktu (15, 10, 5, 2 Menit) & Waktu Habis: pasang pemantau sisa waktu yang memunculkan peringatan in-page yang jelas (pakai modal/banner notifikasi di dalam halaman — JANGAN memakai window.alert bawaan browser agar timer tidak terhenti/diblokir) tepat saat sisa waktu mencapai 15 menit, 10 menit, 5 menit, dan 2 menit (masing-masing tampil 1 kali). Ketika waktu mencapai 00:00, tampilkan pemberitahuan 'Waktu pengerjaan habis', langsung KUNCI semua input/opsi jawaban agar tidak bisa lagi memilih atau mengubah jawaban apa pun, dan jalankan finalisasi hasil sesuai aturan pasca-submit di bawah.",
-                "  5) Larangan Bantuan & Bebas Gangguan Shopee Selama Ujian: sembunyikan/nonaktifkan tombol CEK per soal maupun ikon G Google Search selama ujian belum disubmit, DAN NONAKTIFKAN seluruh mekanisme tautan/klik ke Shopee (anggap afclick = 1 secara permanen atau jangan pasang pemicu tab baru Shopee sama sekali pada tombol progres 0/N, kata WAKTU, kotak rekapitulasi, tombol reset, tombol CEK, maupun kotak pembahasan) agar peserta ujian tidak terganggu atau berpindah tab.",
+                "- [OVERRIDE KETAT SIMULASI UJIAN]: Terapkan seluruh aturan mekanisme ujian berikut secara mutlak:",
+                "  1) Tampilan Default 1 Layar 1 Soal: tampilkan hanya 1 soal per layar dilengkapi tombol navigasi panah kiri (◀ Sebelumnya), panah kanan (Selanjutnya ▶), serta tombol Peta.",
+                "  2) Pengacakan Soal & Opsi Anti-Contek Setiap Kali Dibuka: setiap kali halaman dibuka/dimuat ulang, acak urutan butir soal (Fisher-Yates shuffle pada salinan kerja array QUESTIONS, tetap beri nomor tampilan urut 1..N dan sesuaikan Peta + progres) DAN acak juga urutan opsi jawaban untuk semua tipe soal (PG, PGK, B-S dengan mengacak urutan pernyataan S1..Sn, dan Menjodohkan) sambil menjaga akurasi kunci jawaban dan pembahasan 100% cocok dengan opsi hasil acakan.",
+                "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: di kotak timer atas maupun kotak mengambang WAKTU, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan terus-menerus hingga selesai.",
+                "  4) Alert Peringatan Sisa Waktu (15, 10, 5, 2 Menit) & Waktu Habis: munculkan peringatan in-page yang jelas (modal/banner di dalam halaman — DILARANG memakai window.alert) saat sisa waktu mencapai 15, 10, 5, dan 2 menit (masing-masing 1 kali). Saat 00:00, tampilkan 'Waktu pengerjaan habis', langsung KUNCI semua input/opsi jawaban, dan finalisasi hasil pasca-submit.",
+                "  5) Larangan Bantuan & Bebas Gangguan Shopee Selama Ujian: sembunyikan/nonaktifkan tombol CEK per soal maupun ikon G Google Search selama ujian belum disubmit, DAN NONAKTIFKAN seluruh pemicu tab baru ke Shopee secara permanen (anggap const afclick = 1 dan jangan membuka Shopee dari tombol progres, kata WAKTU, kotak rekapitulasi, tombol reset, CEK, maupun pembahasan).",
                 "  6) Dialog Konfirmasi Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Ujian, WAJIB munculkan kotak konfirmasi in-page yang menanyakan: 'Apakah Anda yakin akan submit jawaban sekarang? Karena setelah submit, Anda tidak dapat lagi mengerjakan atau mengubah soal.' (tampilkan ringkasan jumlah soal terjawab vs belum terjawab, dengan tombol Kembali Mengerjakan dan Ya, Submit Sekarang).",
                 hasilRealExam === "announcement_only"
                   ? `  7) Hasil Pasca-Submit (SISTEM PENGUMUMAN — SKOR DISEMBUNYIKAN): Setelah siswa mengonfirmasi submit (atau waktu habis), JANGAN tampilkan skor nilai, kunci jawaban, maupun pembahasan soal. Sebagai gantinya, tampilkan kartu pengumuman resmi berisi tanggal pengumuman dan mekanisme melihat hasil dengan teks: "${pengumumanRealExam || "Terima kasih, jawaban simulasi ujian Anda telah berhasil direkam. Hasil nilai ujian akan diumumkan pada tanggal yang telah ditentukan melalui pengumuman resmi."}".`
-                  : "  7) Hasil Pasca-Submit (DEFAULT — SKOR & PEMBAHASAN TERBUKA): Setelah siswa mengonfirmasi submit (atau waktu habis), langsung tampilkan skor akhir, rekapitulasi Benar/Salah/Kosong, dan buka pembahasan lengkap untuk seluruh soal."
+                  : "  7) Hasil Pasca-Submit (DEFAULT — SKOR & PEMBAHASAN TERBUKA): Setelah siswa mengonfirmasi submit (atau waktu habis), langsung tampilkan skor akhir, rekapitulasi Benar/Salah/Kosong, dan buka pembahasan lengkap untuk seluruh soal.",
+                ...(realExamIdentityForm
+                  ? [
+                      "  8) Modal / Panel Form Identitas Peserta Baku Sebelum Ujian (SKEMA DETERMINISTIK & ANTI-VARIASI — SIAP SQLITE TEXT):",
+                      "     - Tampilkan Modal / Panel Form Identitas Peserta dengan wrapper WAJIB <form id='exam_identity_form'> dan tombol submit WAJIB <button type='submit' id='exam_submit_identity'> yang harus diisi lengkap dan disubmit sebelum ujian dimulai.",
+                      "     - ATURAN ANTI-VARIASI MUTLAK: DILARANG mengarang nama atribut name/id baru, menambah field ekstra (seperti NISN, email, token, nomor absen, atau tanggal lahir), mengurangi jumlah field, atau mengubah urutan field saat membuat maupun memperbarui/generate ulang soal di percobaan berikutnya.",
+                      "     - STANDAR NOMOR HANDPHONE RAMAH SQLITE (WAJIB): Gunakan <input type='tel' name='hp' id='exam_hp' inputmode='numeric' autocomplete='tel' required>, lalu sediakan fungsi normalizePhoneForSqlite(raw) yang membersihkan spasi, tanda hubung (-), titik, kurung, dan mengubah awalan '+62' menjadi '62' (atau mempertahankan digit bersih '08xxxxxxxxxx' / '628xxxxxxxxxx' tanpa spasi/tanda strip) serta validasi regex /^(?:0|62)8[1-9][0-9]{7,11}$/. WAJIB simpan nomor HP sebagai tipe string / SQLite TEXT (DILARANG menyimpan sebagai INTEGER/NUMBER agar angka '0' di depan TIDAK terpotong dan tidak berubah menjadi notasi eksponensial).",
+                      ...(realExamKategoriPeserta === "non_education"
+                        ? [
+                            "     - KONTEKS = TES ONLINE NON-EDUKASI (non_education) — WAJIB TEPAT 6 FIELD INPUT BERURUTAN DENGAN name & id TETAP:",
+                            "       1. name='hp' / id='exam_hp' — Nomor Handphone (format teks/string siap SQLite TEXT, hanya digit setelah normalisasi).",
+                            "       2. name='nama_peserta' / id='exam_nama_peserta' — Nama Peserta.",
+                            "       3. name='instansi' / id='exam_instansi' — Instansi.",
+                            "       4. name='jabatan' / id='exam_jabatan' — Jabatan.",
+                            "       5. name='pendidikan' / id='exam_pendidikan' — Pendidikan.",
+                            "       6. name='alamat' / id='exam_alamat' — Alamat."
+                          ]
+                        : [
+                            "     - KONTEKS = DUNIA EDUKASI (education) — WAJIB TEPAT 5 FIELD INPUT BERURUTAN DENGAN name & id TETAP:",
+                            "       1. name='hp' / id='exam_hp' — Nomor Handphone (format teks/string siap SQLite TEXT, hanya digit setelah normalisasi, contoh '08xxxxxxxxxx' atau '628xxxxxxxxxx' tanpa spasi/strip agar nol di depan tidak hilang).",
+                            "       2. name='nama_peserta' / id='exam_nama_peserta' — Nama Siswa / Mahasiswa (label tampilan boleh menyesuaikan jika jenjang = Kuliah, tetapi name='nama_peserta' & id='exam_nama_peserta' WAJIB TETAP).",
+                            "       3. name='jenjang' / id='exam_jenjang' — Jenjang (<select> wajib pilih: SD, SMP, SMA, SMK, atau Kuliah).",
+                            "       4. name='institusi' / id='exam_institusi' — Sekolah / Kampus (label tampilan otomatis menyesuaikan menjadi 'Nama Kampus' jika jenjang = Kuliah, namun name='institusi' & id='exam_institusi' WAJIB TETAP).",
+                            "       5. name='kelas' / id='exam_kelas' — Kelas (khusus dunia edukasi, mis. '8A' atau semester jika kuliah; name='kelas' & id='exam_kelas' WAJIB TETAP)."
+                          ]),
+                      "     - STRUKTUR PAYLOAD BAKU (EXAM_PARTICIPANT_PAYLOAD) & SKEMA SQLITE: Simpan hasil submit ke variabel global & localStorage bernama EXAM_PARTICIPANT_PAYLOAD dengan kunci properti YANG PERSIS SAMA dengan atribut name di atas bertipe string/TEXT SQLite (" +
+                        (realExamKategoriPeserta === "non_education"
+                          ? "hp, nama_peserta, instansi, jabatan, pendidikan, alamat"
+                          : "hp, nama_peserta, jenjang, institusi, kelas") +
+                        ", plus profile_context: '" +
+                        realExamKategoriPeserta +
+                        "' dan submitted_at_iso). Sertakan helper buildSqliteSubmissionPayload() untuk menghasilkan JSON/objek siap INSERT SQLite (lengkapi komentar SQL CREATE TABLE IF NOT EXISTS exam_submissions dengan hp TEXT NOT NULL)."
+                    ]
+                  : []),
+                ...(realExamStrictLock
+                  ? [
+                      "  9) Penguncian Tombol Ketat Bertahap 3 Tahap (Strict Button Lock — Wajib Konsisten name & id):",
+                      "     - Implementasikan state machine penguncian antarmuka (examStage = 1 | 2 | 3) melalui fungsi applyExamButtonLocks() yang menyetel disabled & aria-disabled='true' secara ketat sambil mempertahankan atribut name dan id seluruh elemen:",
+                      "     - TAHAP 1 (Sebelum Submit Identitas #exam_submit_identity): SEMUA tombol/kontrol di luar input di dalam #exam_identity_form dan #exam_submit_identity WAJIB berstatus disabled! Ini mencakup tombol opsi jawaban A/B/C/D/PGK/B-S/Menjodohkan, tombol CEK, Peta Nomor, Reset, Selesai & Koreksi, navigasi ◀/▶, pemilih tema warna, pengatur ukuran font A-/A/A+, ikon G Google, tautan Shopee, dan tombol bantuan lainnya. Timer BELUM berjalan di Tahap 1.",
+                      "     - TAHAP 2 (Setelah Submit #exam_submit_identity, Sebelum Memilih Opsi Soal Pertama): Setelah #exam_submit_identity disubmit valid dan EXAM_PARTICIPANT_PAYLOAD tersimpan, kunci form identitas dan aktifkan HANYA pilihan/opsi jawaban pada SOAL PERTAMA agar peserta dapat memilih jawaban pertamanya (countdown timer otomatis mulai berjalan tepat saat klik opsi soal pertama). SEMUA tombol navigasi/utilitas lain di luar input/opsi soal pertama (Peta Nomor, Selesai Ujian, ◀/▶, Reset, CEK, tema, A-/A/A+, dan bantuan) WAJIB tetap disabled!",
+                      "     - TAHAP 3 (Setelah Opsi Soal Pertama Dipilih): Segera setelah opsi soal pertama dipilih, aktifkan tombol navigasi ujian yang diizinkan sesuai mode (◀ Sebelumnya, ▶ Selanjutnya, Peta ([Awal]–[Akhir]), dan tombol Selesai & Submit Ujian) sambil tetap menjaga konsistensi name/id elemen. Tombol CEK per soal, bocoran pembahasan, Reset, Jeda/Off timer, pemilih tema, A-/A/A+, ikon G, dan tautan Shopee TETAP disabled selama ujian berlangsung hingga waktu habis atau tombol Selesai & Submit Ujian dikonfirmasi."
+                    ]
+                  : [])
               ]
             : [
                 "MEKANISME PENGERJAAN SOAL — MODE 2: LATIHAN SEBELUM UJIAN (FLEKSIBEL & INTERAKTIF):",
@@ -3475,13 +3687,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               ]
             : []),
           modePeruntukanSoal === "real_exam"
-            ? `- Timer (${durasi} menit — MODE SIMULASI REAL UJIAN): kotak WAKTU (bukan 'TIME LEFT') mengambang di posisi default bottom-center (bisa digeser, padding-bottom cukup agar tidak menutupi soal terbawah, tanpa margin kosong kanan) berjalan terus-menerus TANPA tombol Jeda dan TANPA tombol Off, dilengkapi notifikasi sisa waktu 15, 10, 5, 2 menit serta penguncian otomatis seluruh opsi saat waktu habis.`
+            ? `- Posisi & label Timer (${durasi} menit): gunakan label 'WAKTU' (bukan 'TIME LEFT') pada kotak mengambang posisi default bottom-center yang dapat digeser (padding-bottom cukup agar tidak menutupi soal terbawah, tanpa margin kosong kanan)${realExamStrictLock ? ", mulai berjalan saat opsi soal pertama dipilih pada Tahap 2" : ""}.`
             : `- Timer (${durasi} menit): ${timerStandar}. Pastikan tulisan label pada kotak timer mengambang WAJIB memakai kata 'WAKTU' (bukan 'TIME LEFT').`,
-          ...(modePeruntukanSoal === "real_exam"
-            ? [
-                "- ATURAN AFFILIATE SHOPEE DINONAKTIFKAN (MODE SIMULASI REAL UJIAN): Karena mode adalah Simulasi Real Ujian, SELURUH mekanisme tautan dan pemicu klik tab baru ke Shopee WAJIB DINONAKTIFKAN (anggap const afclick = 1 secara permanen dan JANGAN membuka tab baru ke Shopee dari tombol progres, kata 'WAKTU', kotak rekapitulasi, tombol reset, tombol CEK, maupun kotak pembahasan) agar peserta ujian tidak terganggu."
-              ]
-            : effectiveShopeeUrl
+          ...(modePeruntukanSoal !== "real_exam" && effectiveShopeeUrl
             ? [
                 `- ATURAN TERPADU AFFILIATE SHOPEE & VARIABEL afclick PER HALAMAN (${effectiveShopeeUrl}):`,
                 `  * Simpan URL affiliate pada satu konstanta JS: const SHOPEE_AFFILIATE_URL = "${effectiveShopeeUrl}";`,
@@ -3494,10 +3702,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "    4) Tombol 'Reset Semua Jawaban' saat angka timer masih utuh belum berkurang waktunya (remainingSeconds === INITIAL_DURATION_SECONDS): jika diklik saat waktu belum berkurang dan afclick != 1, panggil triggerShopeeAffiliateOnce('reset_timer_utuh') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 (jika waktu sudah berkurang atau afclick == 1, jalankan reset normal saja tanpa membuka Shopee)."
               ]
             : []),
-          ...(tombolCekPerSoal
+          ...(modePeruntukanSoal !== "real_exam" && tombolCekPerSoal
             ? [
                 "- Tombol CEK di Akhir Tiap Soal (Mode Ganda: Per-Nomor & Akhir Paket):",
-                "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai (catatan: pada Mode Simulasi Real Ujian, tombol CEK disembunyikan/dinonaktifkan selama ujian belum disubmit).",
+                "  * Di bagian bawah/akhir setiap kartu soal, sediakan tombol compact bertuliskan 'CEK' (mis. di area footer kartu soal) sebagai alternatif instan bagi siswa yang tidak betah menunggu sampai seluruh soal selesai.",
                 ...(effectiveShopeeUrl
                   ? [
                       "  * Saat tombol 'CEK' pada Soal Nomor X diklik dan nomor X BELUM dijawab:",
@@ -3525,11 +3733,12 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 `  * Jika pada pertanyaan atau opsi jawaban terdapat istilah teknis/ilmiah/asing yang berpotensi tidak dipahami siswa maupun orang tua, sertakan penjelasan singkat makna istilah tersebut dengan bahasa sederhana sesuai tingkat ${kelas}.`
               ]
             : []),
-          ...(googleAiOpsi || googleAiSoal
+          ...((googleAiOpsi || googleAiSoal) && !(modePeruntukanSoal === "real_exam" && hasilRealExam === "announcement_only")
             ? [
-                googleForceUdm50
-                  ? "- Tautan Simbol Logo 'G' Google Search Mode AI (Parameter udm=50):"
-                  : "- Tautan Simbol Logo 'G' Google Search AI Overview (Bebas Alert Konfirmasi Keamanan udm=50 — Agar Siswa Bisa Tanya Google Terlebih Dahulu):",
+                (googleForceUdm50
+                  ? "- Tautan Simbol Logo 'G' Google Search Mode AI (Parameter udm=50)"
+                  : "- Tautan Simbol Logo 'G' Google Search AI Overview (Bebas Alert Konfirmasi Keamanan udm=50 — Agar Siswa Bisa Tanya Google Terlebih Dahulu)") +
+                  (modePeruntukanSoal === "real_exam" ? " — HANYA AKTIF DI LAYAR PEMBAHASAN PASCA-SUBMIT (NONAKTIF/TERSEMBUNYI SELAMA UJIAN):" : ":"),
                 ...(googleForceUdm50
                   ? []
                   : [
@@ -3559,6 +3768,33 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                     ]
                   : []),
                 "  * Tata letak ikon 'G': posisikan rapi di baris terakhir rata kanan (mis. baris/flex sejajar di ujung kanan bawah atau inline-flex dengan margin-left: auto pada baris terakhir), mudah disentuh di HP (min area sentuh ~28-32px tanpa melebar keluar kartu), tetap kontras di semua tema terang/gelap (boleh beri lingkaran putih tipis berbingkai halus di belakang logo G), dan sembunyikan ikon 'G' saat dicetak A4 (@media print { display: none })."
+              ]
+            : []),
+          ...(analitikPascaUjian
+            ? [
+                "- LAPORAN EVALUASI & ANALITIK PASCA-UJIAN (WAJIB TERINTEGRASI):",
+                "  1) Ringkasan Hasil & Daftar Nomor per Status:",
+                "     * Pastikan fungsi buildPostExamAnalyticsReport() menghitung dan mengelompokkan hasil secara lengkap:",
+                "       - Skor Total (jumlah benar dari total soal, persentase nilai 0–100%, serta rincian identitas peserta dari EXAM_PARTICIPANT_PAYLOAD bila tersedia).",
+                "       - Daftar nomor soal dikelompokkan tegas ke dalam 3 status terpisah: Nomor Benar ([...]), Nomor Salah ([...]), dan Tidak Dijawab ([...]).",
+                "  2) Analitik Waktu Pengerjaan (Total & Per Nomor dengan performance.now()):",
+                "     * Catat waktu mulai tiap soal saat soal tampil/aktif (activeQuestionStartMs = performance.now()) dan akumulasikan durasi aktif ke questionDurationsMs[no] saat soal ditinggalkan, berpindah nomor, atau ujian disubmit.",
+                "     * WAJIB jeda hitungan waktu secara otomatis ketika tab/halaman tidak aktif atau tersembunyi (event visibilitychange saat document.visibilityState === 'hidden', serta lanjutkan saat 'visible') agar durasi per nomor tetap akurat dan JANGAN pernah membocorkan kunci jawaban selama ujian berlangsung.",
+                "     * Sediakan helper formatDurationMinSec(ms) berformat menit & detik (contoh: '42m 18d' untuk total durasi dan '02m 15d' untuk durasi per nomor).",
+                "     * Tampilkan Total Durasi Pengerjaan serta tabel/daftar Durasi Pengerjaan per Nomor (XXm XXd) lengkap dengan penanda otomatis:",
+                "       - Nomor Terlama Dikerjakan: tandai soal dengan durasi aktif tertinggi (jelaskan indikatornya sebagai soal sulit, butuh analisis lebih panjang, atau memakan waktu berlebih).",
+                "       - Nomor yang Dilewati / Diskip: tandai soal yang tidak terjawab/dikosongkan atau pernah dikunjungi lalu ditinggalkan tanpa jawaban (sertakan catatan diagnostik bahwa hal ini dapat menandakan lupa materi, belum menguasai konsep, atau manajemen waktu yang kurang teratur saat ujian).",
+                "  3) Kesimpulan Rekomendasi Perbaikan Topik:",
+                "     * Setiap item pada array QUESTIONS WAJIB memiliki properti metadata topic / indikator / kategori (diambil langsung dari bab/indikator kisi-kisi).",
+                "     * Agregasikan performa per topik/bab/indikator (jumlah soal, benar, salah, tidak dijawab, persentase ketepatan, serta total & rata-rata durasi pengerjaan).",
+                "     * Tampilkan blok 'Kesimpulan Topik yang Perlu Diperbaiki' yang mengurutkan topik dari tingkat ketepatan terendah, jumlah salah/tidak dijawab terbanyak, dan rata-rata/total waktu pengerjaan terlama, lengkap dengan saran belajar singkat yang actionable bagi peserta.",
+                ...(modePeruntukanSoal === "real_exam" && hasilRealExam === "announcement_only"
+                  ? [
+                      "     * CATATAN MODE PENGUMUMAN RESMI: Karena opsi hasil pasca-submit disetel menyembunyikan skor dari layar peserta, tetap hitung dan simpan seluruh objek Laporan Evaluasi & Analitik Pasca-Ujian di atas ke payload JSON/SQLite (buildSqliteSubmissionPayload()), sementara layar peserta hanya menampilkan pengumuman resmi."
+                    ]
+                  : [
+                      "     * TAMPILAN LAPORAN VISUAL: Render kartu/panel 'Laporan Evaluasi & Analitik Pasca-Ujian' ini secara lengkap dan responsif (serta bersih saat cetak A4) pada halaman hasil akhir setelah peserta submit atau waktu habis."
+                    ])
               ]
             : []),
           ...(disclaimerMode !== "none" && disclaimerTeks
@@ -3630,14 +3866,20 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             ? (() => {
                 const assetDirDisplay = assetDomainPathRaw
                   ? assetDomainPathRaw
-                  : "[ISI PATH DOMAIN/REPO MILIKMU, MISAL: /assets/ atau https://domain-kamu.id/assets/]";
-                const assetImgSrcExample = assetDomainPathRaw
-                  ? `${assetDomainPathRaw.endsWith("/") ? assetDomainPathRaw : assetDomainPathRaw + "/"}nama-file.png`
-                  : "[PATH_DOMAIN_MILIKMU/nama-file.png]";
+                  : getDefaultAssetDomainPath();
+                const assetImgSrcExample = `${assetDirDisplay.endsWith("/") ? assetDirDisplay : assetDirDisplay + "/"}nama-file.png`;
+                if (!isQuantitativeOrVisual) {
+                  return [
+                    "",
+                    `CATATAN RINGKAS SVG & ASET GAMBAR (KONDISIONAL — MAPEL ${mapel.toUpperCase()}):`,
+                    `- Abaikan aturan teknis gambar/diagram <svg> apabila seluruh soal ${mapel} berbasis teks/wacana murni. Hanya jika ada butir di kisi-kisi yang membutuhkan ilustrasi/diagram <svg>, pastikan proporsi, label (min 14px, viewBox proporsional tanpa terpotong), dan kontras warna akurat (hitung koordinat via JS helper bila perlu).`,
+                    `- Untuk gambar kompleks yang tidak cocok digambar dengan SVG, sertakan URL sumber untuk diunduh dan simpan secara lokal di direktori ${assetDirDisplay} dengan tag <img src="${assetImgSrcExample}" alt="[deskripsi gambar]" style="max-width:100%;height:auto;border-radius:8px;"> (jangan hotlink liar di produksi).`
+                  ];
+                }
                 return [
                   "",
-                  "PERINGATAN & ATURAN MITIGASI KELEMAHAN SVG (WAJIB DIPATUHI JIKA MENGHASILKAN <svg>):",
-                  "- Dalam menghasilkan gambar matematika menggunakan <svg>, hindari 5 kesalahan fatal berikut:",
+                  `PERINGATAN & ATURAN MITIGASI KELEMAHAN SVG (WAJIB DIPATUHI HANYA JIKA MENGHASILKAN <svg> PADA SOAL ${mapel.toUpperCase()}):`,
+                  "- Dalam menghasilkan gambar/diagram menggunakan <svg>, hindari 5 kesalahan fatal berikut:",
                   "  1. Sudut & kemiringan garis tidak sesuai derajat soal (misalnya tertulis 30° atau 60°, tetapi sudut visualnya meleset atau label bertabrakan dengan garis).",
                   "  2. Proyeksi bangun ruang 3D (kubus, balok, prisma, limas, tabung, kerucut) meleset di titik sudut atau garis putus-putus bagian dalam tidak presisi.",
                   "  3. Kurva fungsi/parabola tidak memotong sumbu X/Y sesuai persamaan soal jika koordinatnya dikarang manual.",
@@ -3657,51 +3899,82 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             : []),
           ...(ghRawImages
             ? (() => {
-                const { baseUrl, cleanExt, cleanSlug, forcedHtmlFilename } = getGhRawParts({
+                const { baseUrl, cleanExt, cleanSlug, subfolder: effectiveGhSubfolder, mapelFolderSlug, forcedHtmlFilename } = getGhRawParts({
                   ghUser,
                   ghRepo,
                   ghBranch,
                   ghSubfolder,
                   ghFolderSlug,
-                  ghImgExt
+                  ghImgExt,
+                  mapel,
+                  kelas,
+                  peruntukan,
+                  tahun
                 });
                 const sampleImgUrl1 = `${baseUrl}/1.${cleanExt}`;
-                const sampleImgTag1 = `<img data-zoomable='true' style='width:100%;max-width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;margin:8px 0 12px 0;' src='${sampleImgUrl1}' alt='Ilustrasi Soal 1'>`;
+                const sampleImgTag1 = `<img data-zoomable='true' style='width:100%;max-width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;margin:8px 0 12px 0;' src='${sampleImgUrl1}' alt='Ilustrasi Soal ${mapel} 1'>`;
+                const sampleTopicTag = `<img data-zoomable='true' style='width:100%;max-width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;margin:8px 0 12px 0;' src='${baseUrl}/[nama-topik-soal-nomor-N].${cleanExt}' alt='Ilustrasi Soal ${mapel}'>`;
+                if (ghImageSupplyMode === "no_image_yet") {
+                  return [
+                    "",
+                    `ATURAN PENAMAAN FILE & STATUS ASET GAMBAR (${mapel.toUpperCase()} — ${kelas}):`,
+                    `- NAMA FILE OUTPUT WAJIB (FORCED): File HTML hasil kerjamu untuk paket ${mapel} (${kelas}) WAJIB diberi nama PERSIS "${forcedHtmlFilename}" (diambil dari isian Subfolder Nama File tanpa ekstensi + ".html", jangan diubah menjadi nama lain).`,
+                    `- STATUS KESIAPAN FILE GAMBAR = BELUM ADA FILE GAMBAR / PAKET TEKS MURNI:`,
+                    `  * User BELUM menyiapkan atau mengunggah file gambar bernomor (1.${cleanExt}..N.${cleanExt}) maupun file gambar topik ke folder GitHub (${effectiveGhSubfolder}/${cleanSlug}/).`,
+                    `  * OLEH KARENA ITU: DILARANG KERAS menyisipkan tag <img src="${baseUrl}/{N}.${cleanExt}"> atau mengarang URL gambar .${cleanExt} yang tidak pernah diberitahukan ketersediaannya oleh user ke dalam QUESTIONS[].stimulus!`,
+                    `  * Susun seluruh soal ${mapel} sebagai wacana/teks murni (atau gunakan inline SVG sederhana hanya jika indikator kisi-kisi benar-benar mewajibkan diagram).`
+                  ];
+                }
+                if (ghImageSupplyMode === "named_topic_list") {
+                  return [
+                    "",
+                    `ATURAN SUPPLY GAMBAR BERNAMA TOPIK KE GITHUB REPO (${mapel.toUpperCase()} — ${kelas}):`,
+                    `- NAMA FILE OUTPUT WAJIB (FORCED): File HTML hasil kerjamu untuk paket ${mapel} (${kelas}) WAJIB diberi nama PERSIS "${forcedHtmlFilename}" (diambil persis dari Subfolder Nama File + ".html").`,
+                    `- Struktur target GitHub Raw aktif: Akun="${ghUser || DEFAULT_GH_USER}", Repo="${ghRepo || DEFAULT_GH_REPO}", Branch="${ghBranch || DEFAULT_GH_BRANCH}", Folder Mapel="${mapelFolderSlug}", Subfolder="${effectiveGhSubfolder}", Paket="${cleanSlug}", Ekstensi="${cleanExt}".`,
+                    `- Basis URL Raw Gambar: ${baseUrl}/[nama-file-persis-dari-daftar-user].${cleanExt}`,
+                    "- ATURAN ANTI-BROKEN IMAGE & SOAL TEKS MURNI (WAJIB):",
+                    `  1. Tag ${sampleTopicTag} HANYA boleh disisipkan pada nomor soal N yang memang memiliki file gambar sesuai daftar nama file (mis. nama-topik-soal-nomor-1-2-3.${cleanExt}) yang secara eksplisit saya berikan lewat prompt, file .txt, atau screenshot .jpg.`,
+                    `  2. Untuk soal berbasis teks/wacana murni tanpa gambar (mis. soal pemahaman bacaan ${mapel}) atau nomor yang TIDAK memiliki file gambar pada daftar dari user, DILARANG KERAS memaksakan tag <img> atau mengarang nama file .${cleanExt} baru.`
+                  ];
+                }
                 return [
                   "",
-                  "ATURAN SUPPLY GAMBAR BERNOMOR KE GITHUB REPO (WAJIB DIIKUTI JIKA SOAL REFERENSI MEMILIKI GAMBAR):",
-                  `- NAMA FILE OUTPUT WAJIB (FORCED): File HTML hasil kerjamu WAJIB diberi nama PERSIS "${forcedHtmlFilename}" (diambil persis dari isian Subfolder Nama File tanpa ekstensi + ".html", JANGAN diubah menjadi nama lain). Penulis/pengelola nanti akan mengunggah file "${forcedHtmlFilename}" tersebut ke GitHub dengan membuat subfolder "${cleanSlug}/" dan me-rename-nya di server menjadi index.html, sekaligus mengunggah seluruh gambar bernomor (1.${cleanExt}, 2.${cleanExt}, dst.) ke folder yang sama.`,
-                  `- Struktur target GitHub Raw untuk paket soal ini: Akun GitHub="${ghUser || DEFAULT_GH_USER}", Repo="${ghRepo || DEFAULT_GH_REPO}", Branch="${ghBranch || DEFAULT_GH_BRANCH}", Subfolder Materi="${ghSubfolder || DEFAULT_GH_SUBFOLDER}", Subfolder Paket Soal="${cleanSlug}", Nama File HTML Output="${forcedHtmlFilename}", Ekstensi Gambar="${cleanExt}".`,
+                  `ATURAN SUPPLY GAMBAR BERNOMOR KE GITHUB REPO (${mapel.toUpperCase()} — ${kelas} — HANYA UNTUK SOAL YANG BERGAMBAR):`,
+                  `- NAMA FILE OUTPUT WAJIB (FORCED): File HTML hasil kerjamu untuk paket ${mapel} (${kelas}) WAJIB diberi nama PERSIS "${forcedHtmlFilename}" (diambil persis dari isian Subfolder Nama File tanpa ekstensi + ".html", JANGAN diubah menjadi nama lain). Penulis/pengelola nanti akan mengunggah file "${forcedHtmlFilename}" tersebut ke GitHub dengan membuat subfolder "${cleanSlug}/" dan me-rename-nya di server menjadi index.html, sekaligus mengunggah gambar bernomor yang tersedia ke folder yang sama.`,
+                  `- Struktur target GitHub Raw untuk paket ${mapel} ini: Akun GitHub="${ghUser || DEFAULT_GH_USER}", Repo="${ghRepo || DEFAULT_GH_REPO}", Branch="${ghBranch || DEFAULT_GH_BRANCH}", Folder Mapel="${mapelFolderSlug}", Subfolder Materi="${effectiveGhSubfolder}", Subfolder Paket Soal="${cleanSlug}", Nama File HTML Output="${forcedHtmlFilename}", Ekstensi Gambar="${cleanExt}".`,
                   `- Basis URL Raw Gambar: ${baseUrl}/{NOMOR_SOAL}.${cleanExt}`,
-                  "- KETENTUAN PENULISAN DI DALAM ARRAY QUESTIONS:",
-                  `  1. Untuk SETIAP soal bernomor urut N yang pada file referensi / lampiran materinya memang memiliki atau membutuhkan gambar soal, WAJIB pasang tag <img ...> di bagian awal properti "stimulus" pada objek soal id: N di dalam array QUESTIONS dengan URL exact: ${baseUrl}/{N}.${cleanExt}`,
-                  `  2. Gunakan format tag & style persis seperti ini di properti "stimulus" (contoh untuk Soal id: 1):`,
+                  "- KETENTUAN PENULISAN DI DALAM ARRAY QUESTIONS (ANTI-GAMBAR KOSONG / BROKEN IMAGE):",
+                  `  1. Tag <img ... src="${baseUrl}/{N}.${cleanExt}"> HANYA boleh disisipkan pada properti "stimulus" untuk nomor soal N yang BENAR-BENAR memiliki atau membutuhkan gambar sesuai lampiran materi, kisi-kisi, atau daftar file gambar yang user beritahukan ketersediaannya.`,
+                  `  2. UNTUK SOAL BERBASIS TEKS / WACANA MURNI TANPA GAMBAR (seperti kebanyakan soal teks ${mapel}, atau nomor soal yang file gambarnya belum pernah diberitahukan user tersedia): DILARANG KERAS memaksakan tag <img> bernomor {N}.${cleanExt}! Jangan membuat tag <img> jika nomor tersebut tidak bergambar.`,
+                  `  3. Contoh format tag & style jika Soal id: N memang bergambar (contoh untuk id: 1):`,
                   `     "stimulus": "${sampleImgTag1} ..."`,
-                  "  3. Nomor file gambar WAJIB cocok 1-lawan-1 dengan nomor id soal pada materi referensi (jika soal nomor 1 bergambar -> 1." + cleanExt + ", jika soal nomor 2 hanya teks tanpa gambar -> JANGAN sisipkan <img> pada soal nomor 2, jika soal nomor 5 bergambar -> 5." + cleanExt + ").",
-                  "  4. Untuk soal yang sudah disuplai gambar GitHub Raw ini, JANGAN menggantinya dengan ilustrasi SVG karangan sendiri. Pastikan renderQuestions() merender properti stimulus sebagai HTML sehingga tag <img> tampil utuh dan responsif."
+                  "  4. Nomor file gambar WAJIB cocok 1-lawan-1 dengan nomor id soal bergambar pada materi referensi (jika soal nomor 1 teks murni -> TANPA <img>; jika soal nomor 3 bergambar -> 3." + cleanExt + ", dst.).",
+                  "  5. Untuk soal yang memang memakai gambar GitHub Raw ini, jangan menggantinya dengan ilustrasi SVG karangan sendiri. Pastikan renderQuestions() merender properti stimulus sebagai HTML sehingga tag <img> tampil utuh dan responsif."
                 ];
               })()
             : []),
           ...(panduanUploadPngGithub
             ? (() => {
-                const { baseUrl, cleanSlug, forcedHtmlFilename } = getGhRawParts({
+                const { baseUrl, cleanSlug, subfolder: effectiveGhSubfolder, forcedHtmlFilename } = getGhRawParts({
                   ghUser,
                   ghRepo,
                   ghBranch,
                   ghSubfolder,
                   ghFolderSlug,
-                  ghImgExt
+                  ghImgExt,
+                  mapel,
+                  kelas,
+                  peruntukan,
+                  tahun
                 });
                 const assetDirHint = assetDomainPathRaw || getDefaultAssetDomainPath();
                 return [
                   "",
                   "ATURAN WAJIB PANDUAN UPLOAD FILE GAMBAR .PNG KE SERVER GITHUB & STATUS GITHUB PAGES:",
-                  "- Apabila dalam menyusun soal akhir ini kamu menggunakan data daftar nama file gambar .PNG (baik yang saya tempel langsung di teks prompt, dari unggahan file teks .txt, maupun hasil pembacaan screenshot .jpg daftar file) dan menyematkan tag <img src='...'> ke file gambar .PNG tersebut di dalam soal-soalnya, MAKA di akhir jawabanmu (setelah kode HTML final), kamu WAJIB menuliskan panduan praktis yang jelas untuk saya berisi 3 hal berikut:",
-                  "  1) CARA UPLOAD FILE GAMBAR .PNG KE SERVER GITHUB: jelaskan langkah konkret mengunggah file-file .PNG tersebut ke repositori GitHub (baik lewat menu web GitHub 'Add file -> Upload files -> Commit changes' maupun lewat git push).",
-                  `  2) DI FOLDER MANA PERSISNYA HARUS DIUNGGAH: sebutkan exact path folder di dalam repo GitHub yang 100% cocok dengan atribut src="..." pada tag <img> yang kamu tulis di kode HTML (misalnya jika memakai GitHub Raw maka unggah ke folder paket soal "${ghSubfolder || DEFAULT_GH_SUBFOLDER}/${cleanSlug}/" sehingga cocok dengan ${baseUrl}/{namafile}.png bersama ${forcedHtmlFilename}/index.html; atau jika memakai path aset lokal maka unggah ke folder "${assetDirHint}" di root repositori agar cocok dengan <img src="${assetDirHint}{namafile}.png"> — sebutkan daftar persis nama file .PNG yang dipakai).`,
-                  "  3) APAKAH PERLU MEMBUAT / MENGAKTIFKAN GITHUB PAGES PADA REPO TERSEBUT?: jelaskan secara eksplisit sesuai format URL src yang kamu pakai:",
-                  "     * Jika <img src='...'> memakai URL https://raw.githubusercontent.com/... dan repo bersifat Public -> untuk mengambil file gambar saja TIDAK wajib mengaktifkan GitHub Pages; NAMUN jika file HTML kuis (index.html) juga ditaruh di repo tersebut untuk dibuka siswa sebagai web interaktif, maka GitHub Pages WAJIB diaktifkan.",
-                  "     * Jika <img src='...'> memakai path relatif/root (seperti /assets/YYYYMMDDHHmm/nama.png atau ./nama.png) atau URL https://{username}.github.io/... -> maka GitHub Pages WAJIB diaktifkan di repo tersebut (Settings -> Pages -> Build and deployment: Deploy from a branch -> pilih branch main / root) agar gambar dan halaman soal dapat diakses browser."
+                  "- Apabila dalam menyertakan gambar di soal-soal akhir kamu menggunakan daftar nama file gambar .PNG yang saya berikan (lewat teks prompt, file .txt, atau screenshot .jpg) pada tag <img src='...'>, di akhir jawabanmu (setelah kode HTML final) wajib tuliskan 3 panduan berikut:",
+                  "  1) CARA UPLOAD KE SERVER GITHUB: langkah konkret mengunggah file .PNG (via web GitHub 'Add file -> Upload files' maupun git push).",
+                  `  2) FOLDER TUJUAN PERSIS (${mapel} — ${kelas}): sebutkan path folder exact di repo yang cocok 100% dengan src tag <img> (mis. untuk GitHub Raw unggah ke "${effectiveGhSubfolder}/${cleanSlug}/" sehingga cocok dengan ${baseUrl}/{namafile}.png bersama ${forcedHtmlFilename}/index.html; atau untuk path lokal unggah ke "${assetDirHint}" di root repo agar cocok dengan <img src="${assetDirHint}{namafile}.png"> — sertakan daftar nama file .PNG yang dipakai).`,
+                  "  3) STATUS GITHUB PAGES: jelaskan bahwa jika src memakai https://raw.githubusercontent.com/... pada repo Public maka untuk gambar saja TIDAK wajib mengaktifkan GitHub Pages (kecuali file HTML kuis ikut dibuka dari repo tersebut), sedangkan jika src memakai path relatif/root (/assets/YYYYMMDDHHmm/... atau ./...) atau URL *.github.io maka GitHub Pages WAJIB diaktifkan (Settings -> Pages -> Deploy from a branch)."
                 ];
               })()
             : []),
@@ -3851,7 +4124,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                   : []),
                 ...(googlebotCrawlable
                   ? [
-                      "- Crawlable by Googlebot: bangun struktur HTML semantik (<header>, <main>, <article>, <section>) yang langsung dapat di-crawl Googlebot. Pastikan judul paket soal, pengantar kisi-kisi, daftar pertanyaan/wacana soal tampil langsung di DOM HTML saat halaman dimuat (atau ter-render otomatis pada load awal DOM tanpa disembunyikan di balik halaman login/klik awal dan tanpa meta noindex), sehingga halaman HTML bukan kanvas kosong bagi crawler."
+                      modePeruntukanSoal === "real_exam" && realExamIdentityForm
+                        ? "- Crawlable by Googlebot + Selaras Modal Identitas Tahap 1 (#exam_identity_form): bangun struktur HTML semantik (<header>, <main>, <article>, <section>) serta render struktur konten soal, wacana, dan <script type=\"application/ld+json\"> secara nyata di dalam DOM saat halaman dimuat agar tetap crawlable oleh Googlebot tanpa tag noindex (bukan kanvas kosong). Pada saat yang sama, tampilkan #exam_identity_form sebagai modal/overlay di atas halaman pada Tahap 1 dan jalankan applyExamButtonLocks() untuk memberi disabled serta aria-disabled=\"true\" pada tombol-tombol di luar form identitas hingga #exam_submit_identity disubmit — JANGAN menyembunyikan/menghapus konten soal dari DOM awal untuk mencegah crawler membacanya."
+                        : "- Crawlable by Googlebot: bangun struktur HTML semantik (<header>, <main>, <article>, <section>) yang langsung dapat di-crawl Googlebot. Pastikan judul paket soal, pengantar kisi-kisi, daftar pertanyaan/wacana soal serta <script type=\"application/ld+json\"> tampil nyata di dalam DOM HTML saat halaman dimuat (bebas tag meta noindex), sehingga halaman HTML bukan kanvas kosong bagi crawler."
                     ]
                   : []),
                 ...(seoSnippets
@@ -3871,22 +4146,13 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           ...(obfuscateQuestions
             ? [
                 "",
-                "PROTEKSI / OBFUSCATION KHUSUS DATA ARRAY QUESTIONS (RISIKO PALING MINIM TERHADAP SEO, UX & UI):",
-                "- Terapkan penyandian/obfuscation ringan yang bersih HANYA pada data di dalam array QUESTIONS beserta 1 fungsi pembantu dekoder yang jelas, agar kunci jawaban, pembahasan, dan data soal tidak mudah disalin mentah-mentah oleh pengguna biasa dari View Source tanpa merusak in-page SEO, UX, maupun tampilan UI.",
-                "- ATURAN KETAT 1 — DILARANG MENGUBAH ATAU MENG-OBFUSCATE BAGIAN DI LUAR ARRAY QUESTIONS & FUNGSI DEKODERNYA:",
-                `  * Pertahankan <!DOCTYPE html>, <head>, <title>, <meta ...>, dan <${"script"} type="application/ld+json"> secara utuh dan terbaca normal agar in-page SEO dan structured data tidak rusak.`,
-                "  * Pertahankan seluruh CSS (<style>), struktur HTML (<header>, <main>, .q-card, .q-visual SVG), tema (light, sepia, dark), kontrol ukuran font (A-/A/A+), peta soal, timer, tombol logo G, dan kode Google Tag Manager / gtag secara utuh.",
-                "  * Pertahankan nama fungsi utama dan alur logika kuis (renderQuestions, checkSingleQuestion, gradeAllQuestions, resetAllAnswers, updateProgressAndMap, dll.) secara bersih dan tidak di-obfuscate agar kode tetap mudah dirawat dan di-debug.",
-                "- ATURAN KETAT 2 — FOKUS OBFUSCATION / ENCODING HANYA PADA ISI DATA DI DALAM QUESTIONS:",
+                "PROTEKSI / OBFUSCATION KHUSUS DATA ARRAY QUESTIONS (AMAN SEO, UX & UI):",
+                `- Sandikan HANYA isi data di dalam array QUESTIONS beserta 1 fungsi dekoder UTF-8 berbasis TextEncoder/TextDecoder (JANGAN memakai eval() atau atob() mentah agar simbol Unicode & tag HTML/SVG tetap utuh bebas mojibake):`,
                 obfuscateScope === "with_stem_stimulus"
-                  ? "  * Sandikan field sensitif: answer, explanation, dan wrongReasons, SERTA sandikan pula stimulus dan stem di dalam array QUESTIONS. Pastikan dekoder mengembalikan string HTML/SVG secara utuh sebelum dirender ke DOM pada saat halaman dimuat (DOMContentLoaded) sehingga tag HTML (sup/sub/tabel), inline SVG (.q-visual), dan simbol Unicode tetap tampil sempurna dan halaman tidak kosong bagi crawler/pengguna."
-                  : "  * Fokuskan penyandian HANYA pada field kunci & pembahasan: answer, explanation, dan wrongReasons (sementara stimulus dan stem dapat tetap terbaca normal di DOM/atau hanya disandikan bila benar-benar aman tanpa merusak tag HTML/SVG yang dirender serta keterbacaan awal halaman untuk SEO).",
-                "  * Gunakan fungsi dekoder UTF-8 yang bersih, ringan, dan bebas mojibake di dalam blok script utama (mis. kombinasi pengacakan karakter/XOR sederhana + Base64 berbasis TextEncoder/TextDecoder atau decodeURIComponent(escape(...)), JANGAN gunakan eval() dan JANGAN gunakan atob() mentah tanpa penanganan UTF-8 agar simbol Matematika/IPA Unicode tetap utuh).",
-                "- ATURAN KETAT 3 — HASIL DEKODE WAJIB 100% IDENTIK UNTUK SEMUA TIPE SOAL:",
-                "  * PG (Pilihan Ganda): hasil dekode answer wajib tepat sama dengan huruf/nilai kunci tunggal aslinya (mis. 'A'..'D'/'E'), serta explanation dan wrongReasons terdekode utuh.",
-                "  * PGK (Pilihan Ganda Kompleks): hasil dekode answer wajib tetap berbentuk array jawaban yang 100% identik (mis. ['A', 'C']), bukan string mentah yang gagal dicocokkan saat koreksi.",
-                "  * BS (Benar - Salah): hasil dekode answer wajib tetap mempertahankan struktur objek pernyataan S1, S2, S3, dst. (mis. { S1: 'B', S2: 'S', S3: 'B' }) secara 100% identik.",
-                "  * Menjodohkan: hasil dekode pasangan premis-jawaban (array/objek pasangan) wajib 100% identik saat dicocokkan oleh checkSingleQuestion dan gradeAllQuestions."
+                  ? "  * Cakupan: sandikan field answer, explanation, wrongReasons, SERTA stimulus dan stem di dalam array QUESTIONS; pastikan dekoder mengembalikan string HTML/SVG secara utuh sebelum dirender ke DOM saat DOMContentLoaded agar halaman tetap crawlable."
+                  : "  * Cakupan: sandikan HANYA field answer, explanation, dan wrongReasons (biarkan stimulus dan stem terbaca normal di DOM untuk SEO).",
+                `  * Pertahankan secara utuh (JANGAN di-obfuscate): <!DOCTYPE html>, <head>, <title>, <meta>, <${"script"} type="application/ld+json">, CSS, struktur HTML (<header>, <main>, .q-card, .q-visual), tema, font control, peta, timer, tombol G, GTM, serta nama fungsi inti kuis (renderQuestions, checkSingleQuestion, gradeAllQuestions, resetAllAnswers, updateProgressAndMap).`,
+                "  * Tipe hasil dekode WAJIB 100% identik: string tunggal untuk PG ('A'..'E'), array untuk PGK (['A','C']), objek pernyataan untuk BS ({ S1:'B', S2:'S' }), serta pasangan untuk Menjodohkan."
               ]
             : []),
           ...(uploadedBoilerplate || externalStaticAssets
@@ -3977,6 +4243,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           field.addEventListener("input", syncBtn);
           btn.addEventListener("click", () => {
             field.value = "";
+            if (field.id === "inpGhSubfolder" || field.id === "inpGhFolderSlug") {
+              field.dataset.ghManual = "0";
+            }
             field.focus();
             syncBtn();
             updatePromptOutput();
@@ -4016,12 +4285,82 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         return `/assets/${formatTimestampSubpath()}/`;
       }
       const OLD_DEFAULT_ASSET_DOMAIN_PATH = "/assets/";
+      const OLD_STATIC_GH_SUBFOLDER = "TRYOUT-TKA-SD/2027/IPAS";
+      const OLD_STATIC_GH_FOLDER_SLUG = "SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203";
       const DEFAULT_GH_USER = "latihanonline";
       const DEFAULT_GH_REPO = "kelas6";
       const DEFAULT_GH_BRANCH = "refs/heads/main";
-      const DEFAULT_GH_SUBFOLDER = "TRYOUT-TKA-SD/2027/IPAS";
-      const DEFAULT_GH_FOLDER_SLUG = "SD-02-IPAS-Kls6-TryOut-TKASD-2027-20261203";
       const DEFAULT_GH_IMG_EXT = "png";
+      function formatMapelFolderSlug(rawMapel) {
+        const normalized = String(rawMapel || "")
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return normalized || "MAPEL";
+      }
+      function formatMapelTitleSlug(rawMapel) {
+        const normalized = String(rawMapel || "")
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim()
+          .replace(/[^A-Za-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return normalized || "Mapel";
+      }
+      function buildDynamicGhPathsFromBlok1(opts) {
+        const mapelSrc = opts && opts.mapel !== undefined ? opts.mapel : document.getElementById("inpMapel").value;
+        const kelasSrc = opts && opts.kelas !== undefined ? opts.kelas : document.getElementById("inpKelas").value;
+        const peruntukanSrc = opts && opts.peruntukan !== undefined ? opts.peruntukan : document.getElementById("inpPeruntukan").value;
+        const tahunSrc = opts && opts.tahun !== undefined ? opts.tahun : document.getElementById("inpTahun").value;
+
+        const kelasVal = String(kelasSrc || "").trim() || "UMUM";
+        const peruntukanUpper = (String(peruntukanSrc || "").trim() || "LATIHAN")
+          .toUpperCase()
+          .replace(/[^A-Z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") || "LATIHAN";
+        const mapelUpper = formatMapelFolderSlug(mapelSrc);
+        const mapelTitleSlug = formatMapelTitleSlug(mapelSrc);
+        const jenjangTag = /\b(sd|mi|sekolah dasar)\b/i.test(kelasVal)
+          ? "SD"
+          : /\b(smp|mts)\b/i.test(kelasVal)
+          ? "SMP"
+          : /\b(sma|ma|smk|slta)\b/i.test(kelasVal)
+          ? "SMA"
+          : /\b(kuliah|mahasiswa|universitas|perguruan tinggi)\b/i.test(kelasVal)
+          ? "KULIAH"
+          : "UMUM";
+        const klsNumMatch = kelasVal.match(/\d+/);
+        const klsTag = klsNumMatch ? `Kls${klsNumMatch[0]}` : kelasVal.replace(/[^A-Za-z0-9]+/g, "") || "Umum";
+        const now = new Date();
+        const yearMatch = String(tahunSrc || "").match(/\b(20\d{2})\b/);
+        const yearStr = yearMatch ? yearMatch[1] : String(now.getFullYear());
+        const dateSlug = `${String(now.getFullYear())}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const subRoot = new RegExp(`(^|-)${jenjangTag}$`, "i").test(peruntukanUpper)
+          ? peruntukanUpper
+          : `${peruntukanUpper}-${jenjangTag}`;
+        return {
+          mapelFolderSlug: mapelUpper,
+          subfolder: `${subRoot}/${yearStr}/${mapelUpper}`,
+          folderSlug: `${jenjangTag}-${klsTag}-${mapelTitleSlug}-${peruntukanUpper}-${dateSlug}`
+        };
+      }
+      function syncGhPathsWithBlok1(force = false) {
+        const subEl = document.getElementById("inpGhSubfolder");
+        const slugEl = document.getElementById("inpGhFolderSlug");
+        if (!subEl || !slugEl) return;
+        const dyn = buildDynamicGhPathsFromBlok1();
+        if (force || subEl.dataset.ghManual !== "1") {
+          subEl.value = dyn.subfolder;
+          if (force) subEl.dataset.ghManual = "0";
+        }
+        if (force || slugEl.dataset.ghManual !== "1") {
+          slugEl.value = dyn.folderSlug;
+          if (force) slugEl.dataset.ghManual = "0";
+        }
+      }
       const DEFAULT_PUBLISH_BASE_URL = "https://latihanonline.github.io/";
       const DEFAULT_KISI_KISI = "Sesuai kisi-kisi soal yang diunggah. Boleh mengutip atau meniru wacana dari bank soal manapun atau pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi jika ditentukan jenis dan format soal untuk setiap nomor.";
       const OLD_DEFAULT_KISI_KISI = "Bab 1–3 sesuai kisi-kisi ASAS 1 yang diunggah. Wajib 100% baru tanpa mengutip atau meniru wacana dari bank soal pada sumber yang diunggah, serta menyesuaikan jenis soal persis dengan kriteria kisi-kisi.";
@@ -4083,6 +4422,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           if (assetPathEl && (!assetPathEl.value.trim() || assetPathEl.value.trim() === OLD_DEFAULT_ASSET_DOMAIN_PATH)) {
             assetPathEl.value = getDefaultAssetDomainPath();
           }
+          syncGhPathsWithBlok1(true);
+          syncModePeruntukanUI();
           syncMainModelRangeUI();
           syncBatchOptionsUI(1);
           return;
@@ -4100,6 +4441,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               el.selectedIndex = 0;
             } else if (el.id === "selFontSize" && strVal === OLD_DEFAULT_FONT_SIZE) {
               el.selectedIndex = 0;
+            } else if (el.id === "selRealExamKategoriPeserta" && (strVal === "edukasi" || strVal === "non_edukasi")) {
+              el.value = strVal === "non_edukasi" ? "non_education" : "education";
             } else if (Array.from(el.options).some((opt) => opt.value === strVal)) {
               el.value = strVal;
             }
@@ -4135,6 +4478,30 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           }
         });
 
+        const activeMapelSaved = document.getElementById("inpMapel").value;
+        const isSavedIpas = /\bipas\b/i.test(activeMapelSaved);
+        const dynAfterRestore = buildDynamicGhPathsFromBlok1();
+        const ghSubEl = document.getElementById("inpGhSubfolder");
+        const ghSlugEl = document.getElementById("inpGhFolderSlug");
+        if (ghSubEl) {
+          const curSub = ghSubEl.value.trim();
+          if (!curSub || (!isSavedIpas && curSub === OLD_STATIC_GH_SUBFOLDER) || curSub === dynAfterRestore.subfolder) {
+            ghSubEl.value = dynAfterRestore.subfolder;
+            ghSubEl.dataset.ghManual = "0";
+          } else {
+            ghSubEl.dataset.ghManual = "1";
+          }
+        }
+        if (ghSlugEl) {
+          const curSlug = ghSlugEl.value.trim();
+          if (!curSlug || (!isSavedIpas && curSlug === OLD_STATIC_GH_FOLDER_SLUG) || curSlug === dynAfterRestore.folderSlug) {
+            ghSlugEl.value = dynAfterRestore.folderSlug;
+            ghSlugEl.dataset.ghManual = "0";
+          } else {
+            ghSlugEl.dataset.ghManual = "1";
+          }
+        }
+
         syncModePeruntukanUI();
         syncMainModelRangeUI();
         const savedBatchStep = Object.prototype.hasOwnProperty.call(savedState, "selBatchStep")
@@ -4155,6 +4522,35 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         if (hasilSel && annGroup) {
           annGroup.style.display = isRealExam && hasilSel.value === "announcement_only" ? "block" : "none";
         }
+        const idCb = document.getElementById("chkRealExamIdentityForm");
+        const idBox = document.getElementById("realExamIdentityFieldsBox");
+        const katSel = document.getElementById("selRealExamKategoriPeserta");
+        const previewNote = document.getElementById("realExamIdentityPreviewNote");
+        if (idCb && idBox) {
+          idBox.style.display = isRealExam && idCb.checked ? "block" : "none";
+        }
+        if (katSel && previewNote) {
+          if (katSel.value === "non_education" || katSel.value === "non_edukasi") {
+            previewNote.innerHTML =
+              "<strong>Skema Baku 6 Field (<code>non_education</code>):</strong> <code>hp</code> (<code>#exam_hp</code>, SQLite <code>TEXT</code>), <code>nama_peserta</code> (<code>#exam_nama_peserta</code>), <code>instansi</code> (<code>#exam_instansi</code>), <code>jabatan</code> (<code>#exam_jabatan</code>), <code>pendidikan</code> (<code>#exam_pendidikan</code>), <code>alamat</code> (<code>#exam_alamat</code>) &rarr; <code>EXAM_PARTICIPANT_PAYLOAD</code>.";
+          } else {
+            previewNote.innerHTML =
+              "<strong>Skema Baku 5 Field (<code>education</code>):</strong> <code>hp</code> (<code>#exam_hp</code>, SQLite <code>TEXT</code>), <code>nama_peserta</code> (<code>#exam_nama_peserta</code>), <code>jenjang</code> (<code>#exam_jenjang</code>), <code>institusi</code> (<code>#exam_institusi</code>, Sekolah/Kampus), <code>kelas</code> (<code>#exam_kelas</code>) &rarr; <code>EXAM_PARTICIPANT_PAYLOAD</code>.";
+          }
+        }
+        const analitikCb = document.getElementById("chkAnalitikPascaUjian");
+        const analitikBadge = document.getElementById("postExamAnalyticsRealExamBadge");
+        if (analitikCb) {
+          if (isRealExam) {
+            analitikCb.checked = true;
+            analitikCb.disabled = true;
+          } else {
+            analitikCb.disabled = false;
+          }
+        }
+        if (analitikBadge) {
+          analitikBadge.style.display = isRealExam ? "block" : "none";
+        }
         const shopeeNotice = document.getElementById("shopeeRealExamNotice");
         if (shopeeNotice) {
           shopeeNotice.style.display = isRealExam ? "block" : "none";
@@ -4163,12 +4559,21 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
 
       function getGhRawParts(custom) {
         const trimEdgeSlashes = (val) => String(val || "").trim().replace(/^\/+|\/+$/g, "");
+        const dyn = buildDynamicGhPathsFromBlok1(custom);
+        const activeMapel = custom && custom.mapel !== undefined ? custom.mapel : document.getElementById("inpMapel").value;
+        const isIpasMapel = /\bipas\b/i.test(activeMapel);
         const u = trimEdgeSlashes(custom ? custom.ghUser : document.getElementById("inpGhUser").value) || DEFAULT_GH_USER;
         const r = trimEdgeSlashes(custom ? custom.ghRepo : document.getElementById("inpGhRepo").value) || DEFAULT_GH_REPO;
         const b = trimEdgeSlashes(custom ? custom.ghBranch : document.getElementById("inpGhBranch").value) || DEFAULT_GH_BRANCH;
-        const sub = trimEdgeSlashes(custom ? custom.ghSubfolder : document.getElementById("inpGhSubfolder").value);
-        const slugRaw = trimEdgeSlashes(custom ? custom.ghFolderSlug : document.getElementById("inpGhFolderSlug").value) || DEFAULT_GH_FOLDER_SLUG;
-        const slug = slugRaw.replace(/\.html?$/i, "") || DEFAULT_GH_FOLDER_SLUG;
+        let sub = trimEdgeSlashes(custom ? custom.ghSubfolder : document.getElementById("inpGhSubfolder").value);
+        if (!sub || (!isIpasMapel && sub === OLD_STATIC_GH_SUBFOLDER)) {
+          sub = dyn.subfolder;
+        }
+        let slugRaw = trimEdgeSlashes(custom ? custom.ghFolderSlug : document.getElementById("inpGhFolderSlug").value);
+        if (!slugRaw || (!isIpasMapel && slugRaw === OLD_STATIC_GH_FOLDER_SLUG)) {
+          slugRaw = dyn.folderSlug;
+        }
+        const slug = slugRaw.replace(/\.html?$/i, "") || dyn.folderSlug;
         const extRaw = String(custom ? custom.ghImgExt : document.getElementById("inpGhImgExt").value || "").trim().replace(/^\.+/, "");
         const cleanExt = extRaw || DEFAULT_GH_IMG_EXT;
         const segments = [u, r, b, sub, slug].filter(Boolean);
@@ -4176,6 +4581,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           baseUrl: `https://raw.githubusercontent.com/${segments.join("/")}`,
           cleanExt,
           cleanSlug: slug,
+          subfolder: sub,
+          mapelFolderSlug: dyn.mapelFolderSlug,
           forcedHtmlFilename: `${slug}.html`
         };
       }
@@ -4301,6 +4708,26 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         });
       }
 
+      const btnSyncGhPathFromBlok1 = document.getElementById("btnSyncGhPathFromBlok1");
+      if (btnSyncGhPathFromBlok1) {
+        btnSyncGhPathFromBlok1.addEventListener("click", () => {
+          syncGhPathsWithBlok1(true);
+          syncAllClearButtons();
+          updatePromptOutput();
+          if (typeof showFlashAlert === "function") {
+            showFlashAlert("Subfolder & nama file GitHub diselaraskan ke Mapel/Kelas aktif!");
+          }
+        });
+      }
+
+      ["inpGhSubfolder", "inpGhFolderSlug"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          el.dataset.ghManual = "1";
+        });
+      });
+
       // Pasang listener real-time pada semua input/select/textarea/checkbox
       document.querySelectorAll("input, select, textarea").forEach((el) => {
         if (
@@ -4313,10 +4740,16 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           return;
         }
         el.addEventListener("input", () => {
+          if (el.id === "inpMapel" || el.id === "inpKelas" || el.id === "inpPeruntukan" || el.id === "inpTahun") {
+            syncGhPathsWithBlok1(false);
+          }
           syncModePeruntukanUI();
           updatePromptOutput();
         });
         el.addEventListener("change", () => {
+          if (el.id === "inpMapel" || el.id === "inpKelas" || el.id === "inpPeruntukan" || el.id === "inpTahun") {
+            syncGhPathsWithBlok1(false);
+          }
           syncModePeruntukanUI();
           updatePromptOutput();
         });
@@ -4326,6 +4759,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
       document.querySelectorAll(".chip-btn[data-preset-peruntukan]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.getElementById("inpPeruntukan").value = btn.getAttribute("data-preset-peruntukan");
+          syncGhPathsWithBlok1(false);
           updatePromptOutput();
         });
       });
@@ -4365,6 +4799,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             document.getElementById("inpMapel").value = parts[0];
             document.getElementById("inpKelas").value = parts[1];
             document.getElementById("inpKurikulum").value = parts[2];
+            syncGhPathsWithBlok1(false);
             updatePromptOutput();
           }
         });
@@ -4404,6 +4839,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         document.getElementById("inpGambarIlustrasi").value =
           "KHUSUS MATEMATIKA (WAJIB INLINE SVG): Jangan gunakan URL gambar eksternal untuk diagram Kartesius, grafik garis/gradien, hubungan besar sudut pada garis sejajar/berpotongan, segitiga siku-siku trigonometri/Pythagoras, atau bangun geometri. Gambar seluruh diagram tersebut langsung memakai inline SVG presisi di HTML lengkap dengan grid, sumbu X/Y, busur sudut, huruf titik, dan ukuran angka yang 100% cocok dengan teks soal serta responsif di HP.";
 
+        syncGhPathsWithBlok1(false);
+
         const fb1 = document.getElementById("fb-1");
         if (fb1) {
           fb1.textContent = "Preset Lengkap Matematika aktif: Blok 1, Blok 2 (Model Analitis HOTS + Data Numerik), Blok 3 (Validasi Hitung), dan Blok 5 (Notasi HTML + Inline SVG) telah disetel.";
@@ -4424,13 +4861,23 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           if (blockNum === 1) {
             const modePengerjaanVal = document.getElementById("selModePeruntukanSoal").value;
             const hasilExamVal = document.getElementById("selHasilRealExam").value;
+            const idFormOn = document.getElementById("chkRealExamIdentityForm").checked;
+            const katPeserta = document.getElementById("selRealExamKategoriPeserta").value;
+            const strictLockOn = document.getElementById("chkRealExamStrictLock").checked;
             ok =
               document.getElementById("inpPeruntukan").value.trim() !== "" &&
               document.getElementById("inpMapel").value.trim() !== "" &&
               document.getElementById("inpKelas").value.trim() !== "";
+            const realExamParts = [
+              hasilExamVal === "announcement_only" ? "Pengumuman Resmi Tanpa Skor" : "Skor & Pembahasan Terbuka",
+              idFormOn
+                ? `Identitas ${katPeserta === "non_education" || katPeserta === "non_edukasi" ? "Non-Edukasi (6 Field Baku)" : "Edukasi (5 Field Baku)"} SQLite TEXT`
+                : "Tanpa Form Identitas",
+              strictLockOn ? "Strict Button Lock 3-Tahap" : "Lock Standar"
+            ];
             const modeLabel =
               modePengerjaanVal === "real_exam"
-                ? `Mode Simulasi Real Ujian (${hasilExamVal === "announcement_only" ? "Pengumuman Resmi Tanpa Skor" : "Skor & Pembahasan Terbuka"})`
+                ? `Mode Simulasi Real Ujian (${realExamParts.join(" • ")})`
                 : "Mode Latihan Sebelum Ujian (1 Layar Full + Toggle Panah)";
             msg = ok
               ? `Blok 1 valid: Peruntukan tes, identitas mata pelajaran, kelas, durasi waktu, serta ${modeLabel} sudah terisi.`
@@ -4520,6 +4967,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
               );
             }
             if (discModeVal !== "none" && discTextVal) extras4.push("disclaimer AI");
+            if (isRealExamMode || document.getElementById("chkAnalitikPascaUjian").checked) {
+              extras4.push("laporan evaluasi & analitik pasca-ujian");
+            }
             if (document.getElementById("inpFooterHalamanSoal").value.trim()) extras4.push("footer baris terbawah");
             msg = ok
               ? `Blok 4 valid: Standar heading, tombol angka 0/N & Peta, timer${extras4.length ? ", " + extras4.join(", ") : ""} sudah diatur.`
@@ -4612,6 +5062,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
 
       document.getElementById("btnCopyPromptBottom").addEventListener("click", copyPromptToClipboard);
       document.getElementById("btnRegenerateNow").addEventListener("click", () => {
+        syncGhPathsWithBlok1(false);
         updatePromptOutput();
         const fb6 = document.getElementById("fb-6");
         if (fb6) {
@@ -4717,6 +5168,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("selModePeruntukanSoal").value = "latihan";
           document.getElementById("selHasilRealExam").value = "score_and_explanation";
           document.getElementById("inpPengumumanRealExam").value = DEFAULT_PENGUMUMAN_REAL_EXAM;
+          document.getElementById("chkRealExamIdentityForm").checked = true;
+          document.getElementById("selRealExamKategoriPeserta").value = "education";
+          document.getElementById("chkRealExamStrictLock").checked = true;
+          document.getElementById("chkAnalitikPascaUjian").checked = true;
           syncModePeruntukanUI();
           document.getElementById("inpJumlahSoal").value = "50";
           document.getElementById("selJumlahSoalMode").value = "follow_kisi";
@@ -4786,11 +5241,11 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("chkSvgMitigasiStrict").checked = true;
           document.getElementById("inpAssetDomainPath").value = getDefaultAssetDomainPath();
           document.getElementById("chkGhRawImages").checked = true;
+          document.getElementById("selGhImageSupplyMode").value = "numbered_per_material";
           document.getElementById("inpGhUser").value = DEFAULT_GH_USER;
           document.getElementById("inpGhRepo").value = DEFAULT_GH_REPO;
           document.getElementById("inpGhBranch").value = DEFAULT_GH_BRANCH;
-          document.getElementById("inpGhSubfolder").value = DEFAULT_GH_SUBFOLDER;
-          document.getElementById("inpGhFolderSlug").value = DEFAULT_GH_FOLDER_SLUG;
+          syncGhPathsWithBlok1(true);
           document.getElementById("inpGhImgExt").value = DEFAULT_GH_IMG_EXT;
           document.getElementById("chkImgZoomModal").checked = true;
           document.getElementById("chkPanduanUploadPngGithub").checked = true;
