@@ -2119,6 +2119,9 @@
               <span><strong>Penguncian Tombol Ketat 3 Tahap (Strict Button Lock)</strong> — Tahap 1: hanya input <code>#exam_identity_form</code> &amp; <code>#exam_submit_identity</code> aktif; Tahap 2: hanya Opsi Soal Pertama aktif (timer mulai jalan); Tahap 3: buka Navigasi, Peta &amp; Selesai Ujian (CEK &amp; utilitas tetap <code>disabled</code>)</span>
             </label>
           </div>
+          <div class="preset-chips" style="margin-top: 10px; margin-bottom: 0;">
+            <button type="button" class="chip-btn" id="btnPresetRealExamTkaAsli">Terapkan Layout &amp; Palet: Model TKA Asli (PUSMENDIK / ANBK)</button>
+          </div>
         </div>
       </div>
 
@@ -2619,9 +2622,13 @@
           <span>Kustomisasi Desain &amp; Kenyamanan Belajar Anak</span>
         </div>
 
+        <div class="preset-chips" style="margin-top: 0; margin-bottom: 12px;">
+          <button type="button" class="chip-btn" id="btnPresetModelTkaAsli">Terapkan Layout &amp; Palet Warna: Model TKA Asli (PUSMENDIK / ANBK)</button>
+        </div>
+
         <div class="form-grid-2">
           <div class="field-group">
-            <label for="selPaletWarna">Coloring Palette Default (10 Pilihan Nyaman Mata Anak)</label>
+            <label for="selPaletWarna">Coloring Palette Default (11 Pilihan Nyaman Mata &amp; Simulasi)</label>
             <select id="selPaletWarna">
               <option value="Warm Paper & Slate Blue (Rekomendasi Default): Utama canvas #F6F4EE + teks #1E293B | Sekunder kartu #FFFFFF, border #E2DEC9, panel #EFECE2 | Tersier aksen biru teduh #2563EB & sorotan #DBEAFE" selected>1. Warm Paper &amp; Slate Blue (Rekomendasi Default)</option>
               <option value="White & Black Classic (Lembar Ujian Kertas): Utama canvas #FAFAFA + teks #111827 | Sekunder kartu #FFFFFF, border #D1D5DB, panel #F3F4F6 | Tersier aksen hitam grafit #1F2937 & sorotan #E5E7EB">2. White &amp; Black Classic (Kertas Ujian)</option>
@@ -2633,6 +2640,7 @@
               <option value="Sage Mint & Charcoal (Hijau Daun Anti-Stres): Utama canvas #F0F7F4 + teks #1C2B25 | Sekunder kartu #FFFFFF, border #C6DFD4, panel #E3F1EB | Tersier aksen emerald teduh #059669 & amber #D97706">8. Sage Mint &amp; Charcoal</option>
               <option value="Warm Lavender & Indigo (Pastel Tenang): Utama canvas #F7F5FC + teks #1F1B2E | Sekunder kartu #FFFFFF, border #DDD6FE, panel #EDE9FE | Tersier aksen indigo #4F46E5 & violet lembut #7C3AED">9. Warm Lavender &amp; Indigo</option>
               <option value="Soft Charcoal & Amber Sand (Mode Senja Bebas Cahaya Biru): Utama canvas #1C1917 + teks #F5F5F4 | Sekunder kartu #292524, border #44403C, panel #322E2B | Tersier aksen amber hangat #F59E0B & pasir #FDE68A">10. Soft Charcoal &amp; Amber Sand</option>
+              <option value="Model TKA Asli (PUSMENDIK / ANBK — Biru Institusi & Kartu Putih): Banner atas biru navy diagonal #2D5B8E–#3B70A8 + teks #FFFFFF | Canvas #F8FAFC, kartu soal putih overlapping #FFFFFF, border #CBD5E1, teks utama #1E293B | Aksen tombol CBT biru #0D6EFD (Informasi Soal, Daftar Soal, Berikutnya, Opsi Aktif), merah #DC3545 (Soal sebelumnya), kuning amber #FFC107 (Ragu-ragu), kapsul waktu putih outline #CBD5E1, hijau #198754 (Benar pasca-submit)">11. Model TKA Asli (PUSMENDIK / ANBK — Biru Institusi &amp; Kartu Putih)</option>
             </select>
           </div>
 
@@ -2663,15 +2671,17 @@
               <option value="Header Ramping & Auto-Hide Saat Scroll Down (default menyusut setelah scroll ke bawah dan hanya menyisakan 1 baris tipis berisi tombol Peta ([Awal]–[Akhir]); panel header penuh muncul kembali saat tombol Peta diklik atau scroll di paling atas)" selected>Auto-Hide Saat Scroll (Sisakan 1 Baris Tombol Peta)</option>
               <option value="Header Ultra-Minimalis (judul 1 baris sangat ringkas + bar sticky tipis untuk tombol angka 0/N, tombol Peta & Timer)">Ultra-Minimalis + Bar Sticky Tipis</option>
               <option value="Header Informatif Proporsional (badge tahun ajaran, judul, subjudul & bar status lengkap namun tetap ringkas di layar HP)">Informatif Proporsional</option>
+              <option value="Model TKA Asli (Banner Biru PUSMENDIK/ANBK dengan pola poligon diagonal + identitas peserta kanan atas, menumpuk lembut di atas kartu soal putih berisi Soal nomor X, Ukuran font soal A A A, INFORMASI SOAL, Sisa Waktu, dan Daftar Soal)">Model TKA Asli (Banner Biru PUSMENDIK/ANBK + Kartu Overlapping)</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label for="selModeFokus">Mode Fokus Pengerjaan</label>
+            <label for="selModeFokus">Mode Fokus Pengerjaan &amp; Layout Ujian</label>
             <select id="selModeFokus">
               <option value="Daftar Vertikal Fokus Baca (1 kolom vertikal ke bawah di HP, kontainer utama lega & proporsional di desktop >= 1024px max-width 1200px dengan pemanfaatan ruang cerdas, jeda antar kartu soal lega 22px)" selected>Daftar Vertikal Fokus Baca (1 Kolom)</option>
               <option value="Sediakan tombol toggle agar siswa bisa memilih Tampilkan Semua Soal Vertikal atau Mode Fokus 1 Soal per Layar (Sebelumnya/Selanjutnya)">Toggle: Semua Soal / 1 Soal per Layar</option>
               <option value="Mode Fokus 1 Soal per Layar sebagai tampilan utama dilengkapi tombol Sebelumnya/Selanjutnya dan tombol Peta cepat">1 Soal per Layar (Step-by-Step)</option>
+              <option value="Model TKA Asli (PUSMENDIK / ANBK — Desktop >= 1024px Split 2 Panel Stimulus|Soal berborder & scroll mandiri, HP <= 640px Vertikal Otomatis, Kartu Putih Overlapping Banner Biru, Bar Atas Informasi/Sisa Waktu/Daftar Soal, serta 3 Tombol Pill Bawah Merah-Kuning-Biru)">Model TKA Asli (PUSMENDIK / ANBK — Split 2 Panel &amp; 3 Tombol Navigasi)</option>
             </select>
           </div>
         </div>
@@ -3057,9 +3067,47 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         <div class="preset-chips" style="margin-top: 0; margin-bottom: 8px;">
           <button type="button" class="chip-btn" id="btnPresetGtmOfficial">Pasang Snippet Resmi GTM-5NQQMSNN (Default)</button>
         </div>
-        <p class="small-note" style="margin: 0;">
+        <p class="small-note" style="margin: 0 0 14px 0;">
           Setelan <code>GTM-5NQQMSNN</code> (<code>&lt;script&gt;</code> di paling atas <code>&lt;head&gt;</code> &amp; <code>&lt;noscript&gt;</code> tepat setelah <code>&lt;body&gt;</code>) saat ini disiapkan untuk publikasi di <code>https://latihanonline.github.io/</code> (tanpa menempelkan <code>G-V3Y5RPJ0MW</code> terpisah maupun <code>GTM-TWWF5NWM</code> / <code>GTM-XXXXXXX</code>). <strong>Antisipasi URL lain di masa depan:</strong> seluruh skrip kuis memakai deteksi domain otomatis (<code>location.hostname</code> &amp; <code>location.pathname</code>) agar tetap jalan di domain mana saja; bila kelak pindah/menambah URL baru, cukup ubah kolom <em>Target URL</em> di atas dan daftarkan domain baru di GTM/GA4 (atau ganti snippet kontainer GTM di kolom ini).
         </p>
+
+        <div class="vertical-options" style="margin-bottom: 10px;">
+          <label class="option-row-card sub-card">
+            <input type="checkbox" class="sub-option-cb" id="chkClickOutStatTracker" checked />
+            <div class="option-text-wrap">
+              <strong>Kompatibilitas Tracker ClickOutStat (Jalur 1 Shopee &amp; Jalur 2 Exam Tracker 6 Dimensi) <span class="suboption-tag">send.js • Psikometrik</span></strong>
+              <span>Menyematkan 1 baris skrip <code>https://clickoutstat.pages.dev/send.js</code> dan memerintahkan AI pembuat HTML/CSS/JS menyelaraskan seluruh kontrak DOM (<code>meta[name="quiz-title"]</code>/<code>test-category</code>, <code>#examIdentityOverlay</code>, <code>&lt;article class="q-card"&gt;</code> dengan <code>data-question-number</code> asli &amp; <code>data-question-topic</code>, <code>.option-card</code>/<code>.bs-btn</code>, <code>.btn-ragu</code>, <code>.map-num-btn</code>, koreksi <code>.exp-box</code>/<code>.correct-opt</code>, <code>#gradeAllBtn</code>/<code>#submitAllBtn</code>/<code>#confirmSubmitNowBtn</code>/<code>#resetAllBtn</code>, serta <code>data-position</code> Shopee) sesuai <code>doku.tracker.html</code>.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-grid-2" id="clickOutStatConfigGroup" style="margin-bottom: 0;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="inpTrackerScriptUrl">URL Script Tracker ClickOutStat (<code>send.js</code>)</label>
+            <input
+              type="text"
+              id="inpTrackerScriptUrl"
+              value="https://clickoutstat.pages.dev/send.js"
+              placeholder="https://clickoutstat.pages.dev/send.js"
+            />
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="selTrackerTestCategory">Kategori Tes Baku (<code>meta[name="test-category"]</code>)</label>
+            <select id="selTrackerTestCategory">
+              <option value="auto" selected>Otomatis Ikuti Peruntukan Tes Blok 1 (Disarankan)</option>
+              <option value="TKA / UTBK">TKA / UTBK</option>
+              <option value="CPNS">CPNS</option>
+              <option value="Kedinasan">Kedinasan</option>
+              <option value="TPA">TPA</option>
+              <option value="PSAS">PSAS</option>
+              <option value="ASAS">ASAS</option>
+              <option value="Ujian Semesteran">Ujian Semesteran</option>
+              <option value="PTS / UTS">PTS / UTS</option>
+              <option value="Ulangan Harian">Ulangan Harian</option>
+              <option value="Try Out">Try Out</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="suboptions-panel" id="questionsObfuscationPanel">
@@ -3528,6 +3576,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         const googlebotCrawlable = document.getElementById("chkGooglebotCrawlable").checked;
         const publishBaseUrl = document.getElementById("inpPublishBaseUrl").value.trim();
         const seoSnippets = document.getElementById("inpSeoSnippets").value.trim();
+        const clickOutStatTracker = document.getElementById("chkClickOutStatTracker").checked;
+        const trackerScriptUrl = document.getElementById("inpTrackerScriptUrl").value.trim() || DEFAULT_TRACKER_SCRIPT_URL;
+        const trackerCategoryMode = document.getElementById("selTrackerTestCategory").value;
         const obfuscateQuestions = document.getElementById("chkObfuscateQuestions").checked;
         const obfuscateScope = document.getElementById("selObfuscateScope").value;
 
@@ -3698,6 +3749,9 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           }
         }
 
+        const isTkaAsliPalette = /Model TKA Asli/i.test(paletWarna);
+        const isTkaAsliLayout = /Model TKA Asli/i.test(modeFokus) || /Model TKA Asli/i.test(ukuranHeader);
+
         const designLines = [
           "DESAIN VISUAL, PALET WARNA, TIPOGRAFI, HEADER & FOKUS SISWA:",
           `- Coloring palette default: ${paletWarna}.`,
@@ -3705,19 +3759,48 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           `- Ukuran font & hierarki: ${fontSize}.`,
           `- Ukuran header: ${ukuranHeader}.`,
           modePeruntukanSoal === "real_exam"
-            ? `- Mode tampilan, koreksi & penguncian kontrol: ikuti sepenuhnya Mode 1 (Simulasi Real Ujian) — 1 soal/layar dengan ◀/▶ & Peta; warna aksen tersier untuk pilihan aktif tanpa bocoran warna benar/salah sebelum submit${realExamStrictLock ? "; kontrol tema warna & A-/A/A+ bila dirender wajib disabled selama ujian" : ""}.`
+            ? `- Mode tampilan, koreksi & penguncian kontrol: ikuti sepenuhnya Mode 1 (Simulasi Real Ujian) — 1 soal/layar dengan ${isTkaAsliLayout ? "navigasi 3 tombol Model TKA Asli (◀ Soal sebelumnya / ☐ Ragu-ragu / Soal berikutnya ▶) & Daftar Soal" : "◀/▶ & Peta"}; warna aksen ${isTkaAsliPalette ? "biru CBT #0D6EFD" : "tersier"} untuk pilihan aktif tanpa bocoran warna benar/salah sebelum submit${realExamStrictLock ? "; kontrol tema warna & A-/A/A+ bila dirender wajib disabled selama ujian" : ""}.`
             : tombolCekPerSoal
             ? "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) tampil hanya pada nomor yang sudah diklik tombol 'CEK' per soal atau setelah klik 'Selesai & Koreksi Semua'."
             : "- Aturan warna koreksi: gunakan warna aksen tersier untuk pilihan aktif saat siswa mengerjakan; warna hijau (benar) dan merah (salah) hanya tampil setelah klik 'Selesai & Koreksi Semua'.",
           ...(modePeruntukanSoal !== "real_exam"
             ? [
-                `- Mode fokus & alur tampilan (LATIHAN SEBELUM UJIAN): default tampilkan 1 layar full semua soal vertikal hingga akhir tanpa mengacak urutan soal/opsi, serta WAJIB sediakan tombol toggle agar siswa bisa berganti ke mode 1 layar 1 soal dengan navigasi panah kiri-kanan (◀ / ▶) dan dukungan shortcut keyboard panah (preferensi dasar: ${modeFokus}).`
+                isTkaAsliLayout
+                  ? "- Mode fokus & alur tampilan (Model TKA Asli — Latihan CBT): tampilkan 1 soal per layar bergaya CBT PUSMENDIK (split 2 panel Stimulus|Soal di desktop >= 1024px, vertikal di HP <= 640px) dengan navigasi Merah '◀ Soal sebelumnya', Kuning '☐ Ragu-ragu', Biru 'Soal berikutnya ▶', serta tombol 'Daftar Soal' (opsional sediakan toggle lihat semua soal untuk review)."
+                  : `- Mode fokus & alur tampilan (LATIHAN SEBELUM UJIAN): default tampilkan 1 layar full semua soal vertikal hingga akhir tanpa mengacak urutan soal/opsi, serta WAJIB sediakan tombol toggle agar siswa bisa berganti ke mode 1 layar 1 soal dengan navigasi panah kiri-kanan (◀ / ▶) dan dukungan shortcut keyboard panah (preferensi dasar: ${modeFokus}).`
               ]
             : [])
         ];
+        if (isTkaAsliPalette || isTkaAsliLayout) {
+          designLines.push(
+            "- SPESIFIKASI RESMI 'MODEL TKA ASLI' (SIMULASI CBT PUSMENDIK / ANBK):",
+            ...(isTkaAsliPalette
+              ? [
+                  "  * Palet Warna Model TKA Asli: Banner atas biru institusional gradasi #2D5B8E ke #3B70A8 (berpola faset poligon diagonal halus, teks #FFFFFF, badge identitas peserta kanan atas #6BA4D9), canvas halaman #F8FAFC, kartu ujian putih mengambang #FFFFFF (border-radius: 10px, shadow halus 0 6px 20px rgba(15,23,42,0.10), watermark samar opsional opacity 0.03–0.05 di pojok kanan atas), teks utama #1E293B, border frame soal #CBD5E1/#E2E8F0, tombol utama biru CBT #0D6EFD (INFORMASI SOAL, Daftar Soal, Soal berikutnya, Mulai, opsi aktif), tombol merah #DC3545 (Soal sebelumnya), tombol kuning/amber #FFC107 (Ragu-ragu), kapsul waktu putih berbingkai #CBD5E1, dan hijau #198754 (benar pasca-submit)."
+                ]
+              : []),
+            ...(isTkaAsliLayout
+              ? [
+                  "  * Banner Atas & Kartu Soal Overlapping: Tampilkan banner biru penuh di atas (judul/aplikasi ujian di kiri, kode/nama peserta + ikon toga di kanan), lalu posisikan kartu ujian putih utama sedikit menumpuk ke atas batas bawah banner biru (overlapping halus).",
+                  "  * Bar Kontrol Atas Kartu Soal: Sisi kiri tampilkan judul 'Soal nomor X' dan pengatur 'Ukuran font soal: A  A  A' (3 ukuran huruf); sisi kanan tampilkan 3 kapsul sejajar: tombol biru 'INFORMASI SOAL', kapsul putih 'Sisa Waktu : HH:MM:SS' (tabular-nums), tombol biru 'Daftar Soal ⊞', serta label mata pelajaran tepat di bawahnya.",
+                  "  * Kontainer Soal Split 2 Panel (Desktop >= 1024px) vs Vertikal (HP <= 640px & Tablet): Di layar Desktop >= 1024px, bingkai area soal (border: 1px solid #CBD5E1; border-radius: 6px;) otomatis membagi soal yang memiliki wacana/stimulus/gambar/grafik menjadi 2 kolom berdampingan (~50% Kiri Stimulus/Wacana/Gambar | garis pemisah vertikal putus-putus 1px dashed #CBD5E1 | ~50% Kanan Pertanyaan & Opsi Jawaban) dengan scroll vertikal mandiri pada masing-masing panel; bila soal tidak memiliki stimulus panjang, tampilkan rapi proporsional. Di layar HP (<= 640px) & Tablet, otomatis menumpuk vertikal 1 kolom penuh bebas overflow horizontal dengan area sentuh opsi >= 48px. Gunakan radio lingkaran untuk PG dan kotak centang untuk PGK.",
+                  "  * Bar Navigasi Bawah 3 Tombol Pill Berwarna: Kiri merah '◀ Soal sebelumnya' (#DC3545), Tengah kuning/amber '☐ Ragu-ragu' (#FFC107), Kanan biru 'Soal berikutnya ▶' (#0D6EFD; pada nomor terakhir sertakan/ubah menjadi 'Selesai & Submit Tes' dengan dialog konfirmasi in-page). Di layar HP <= 640px, susun/wrap ke-3 tombol tersebut secara rapi agar tetap mudah disentuh tanpa terpotong.",
+                  "  * Mekanisme Tombol 'Ragu-ragu' & Peta Soal Berwarna Kuning: Tombol '☐ Ragu-ragu' wajib memakai class '.btn-ragu' dan atribut 'data-ragu-btn' (tanpa class '.option-card'/'.opt-btn' dan tanpa kata 'prev'/'next'/'kembali' pada id/class/data-action) sebagai toggle per nomor soal untuk melabeli soal yang jawabannya masih diragukan peserta (saat aktif, toggle class '.is-ragu' + aria-pressed='true' pada tombol serta data-ragu='true' pada '<article class=\"q-card\">'). Pada peta nomor 'Daftar Soal ⊞' (.map-grid / .map-panel dengan tombol '.map-num-btn' ber-atribut data-nav-question=\"<kisiNo>\"), setiap nomor yang berstatus Ragu-ragu WAJIB diberi class '.is-ragu' berwarna khusus KUNING (#FFC107 dengan teks kontras gelap) yang langsung terlihat menonjol dibanding Terjawab (biru) dan Belum Dijawab (putih berbingkai), serta langsung hilang/kembali ke status Terjawab atau Belum Dijawab bila peserta mengklik ulang tombol Ragu-ragu.",
+                  "  * Notifikasi Peringatan Soal Ragu-ragu & Cek Ulang Sebelum Submit: Saat peserta menekan tombol 'Selesai & Submit Tes' (#submitAllBtn), periksa daftar nomor soal yang masih dilabeli Ragu-ragu (maupun yang belum dijawab). Apabila masih ada soal berstatus Ragu-ragu, WAJIB munculkan dialog/notifikasi in-page yang menyebutkan secara eksplisit nomor-nomor soal tersebut (misalnya: 'Perhatian: Soal nomor [2, 5, 12] masih dilabeli Ragu-ragu. Apakah Anda yakin tetap submit sekarang, atau ingin mengecek ulang soal tersebut?') lengkap dengan tombol 'Cek Ulang Soal Ragu-ragu' (yang langsung menutup dialog dan melompat ke soal Ragu-ragu pertama atau membuka Daftar Soal kuning agar peserta bisa memeriksa/mengubah jawabannya) dan tombol 'Ya, Tetap Submit Sekarang' (#confirmSubmitNowBtn).",
+                  "  * Modal 'Daftar Soal ⊞' & 'INFORMASI SOAL': Bungkus bar navigasi dengan class '.slide-nav-bar' / '.quiz-nav' dan beri tombol Sebelumnya/Berikutnya class yang memuat 'prev'/'next' (mis. '.nav-prev-btn' / '.nav-next-btn'). Tombol 'Daftar Soal ⊞' membuka panel grid '.map-panel' / '.map-grid' nomor 1..N (tombol '.map-num-btn' memakai data-nav-question=\"<kisiNo>\") dengan legenda & indikator warna status (Aktif, Terjawab biru, Ragu-ragu kuning #FFC107, Belum Dijawab putih berbingkai) di mana klik nomor langsung melompat ke soal tersebut + tombol tutup ✕; tombol 'INFORMASI SOAL' membuka ringkasan informasi paket ujian.",
+                  "  * Layar Konfirmasi Tes Pra-Ujian: Jika menyertakan layar awal/form identitas peserta sebelum mulai, bungkus di dalam '#examIdentityOverlay' (.identity-overlay, data-exam-identity-overlay) dan tampilkan kartu putih mengambang di atas banner biru bertajuk 'Konfirmasi Tes' dengan baris bergaris bawah tipis (Nama Tes, Status Tes, Waktu Tes, Alokasi Waktu Tes) serta tombol biru penuh 'Mulai'."
+                ]
+              : [])
+          );
+        }
         if (studentThemeSwitcher && !(modePeruntukanSoal === "real_exam" && realExamStrictLock)) {
           designLines.push(
-            "- Pemilih 10 Tema Warna untuk Siswa (Theme Switcher via CSS variables data-theme + localStorage): sediakan dropdown/selector kecil di bar atas agar siswa dapat berganti-ganti di antara 10 palet berikut sesuai kenyamanan matanya:",
+            `- Pemilih ${isTkaAsliPalette ? "11" : "10"} Tema Warna untuk Siswa (Theme Switcher via CSS variables data-theme + localStorage): sediakan dropdown/selector kecil di bar atas agar siswa dapat berganti-ganti di antara palet berikut sesuai kenyamanan matanya${isTkaAsliPalette ? ' (jadikan "Model TKA Asli PUSMENDIK/ANBK" sebagai tema aktif default urutan pertama)' : ""}:`,
+            ...(isTkaAsliPalette
+              ? [
+                  "  0) Model TKA Asli — PUSMENDIK / ANBK (#F8FAFC / #1E293B | Banner #2D5B8E–#3B70A8 | Kartu #FFFFFF | Aksen #0D6EFD, #DC3545, #FFC107)"
+                ]
+              : []),
             "  1) Warm Paper & Slate Blue (#F6F4EE / #1E293B | Kartu #FFFFFF | Aksen #2563EB)",
             "  2) White & Black Classic (#FAFAFA / #111827 | Kartu #FFFFFF | Aksen #1F2937)",
             "  3) Black & White Monochrome Dark (#0B0F14 / #F3F4F6 | Kartu #141923 | Aksen #E5E7EB)",
@@ -3842,12 +3925,18 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             ? [
                 "MEKANISME PENGERJAAN SOAL — MODE 1: SIMULASI REAL UJIAN (KETAT & ANTI-CONTEK):",
                 "- [OVERRIDE KETAT SIMULASI UJIAN]: Terapkan seluruh aturan mekanisme ujian berikut secara mutlak:",
-                "  1) Tampilan Default 1 Layar 1 Soal: tampilkan hanya 1 soal per layar dilengkapi tombol navigasi panah kiri (◀ Sebelumnya), panah kanan (Selanjutnya ▶), serta tombol Peta.",
+                isTkaAsliLayout
+                  ? "  1) Tampilan Default 1 Layar 1 Soal (Model TKA Asli PUSMENDIK): tampilkan hanya 1 soal per layar (split 2 panel Stimulus|Soal di desktop >= 1024px, vertikal di HP <= 640px) dilengkapi 3 tombol bawah ('◀ Soal sebelumnya' merah, '☐ Ragu-ragu' kuning, 'Soal berikutnya ▶' biru) serta tombol 'Daftar Soal ⊞'."
+                  : "  1) Tampilan Default 1 Layar 1 Soal: tampilkan hanya 1 soal per layar dilengkapi tombol navigasi panah kiri (◀ Sebelumnya), panah kanan (Selanjutnya ▶), serta tombol Peta.",
                 "  2) Pengacakan Soal & Opsi Anti-Contek Setiap Kali Dibuka: setiap kali halaman dibuka/dimuat ulang, acak urutan butir soal (Fisher-Yates shuffle pada salinan kerja array QUESTIONS, tetap beri nomor tampilan urut 1..N dan sesuaikan Peta + progres) DAN acak juga urutan opsi jawaban untuk semua tipe soal (PG, PGK, B-S dengan mengacak urutan pernyataan S1..Sn, dan Menjodohkan) sambil menjaga akurasi kunci jawaban dan pembahasan 100% cocok dengan opsi hasil acakan.",
-                "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: di kotak timer atas maupun kotak mengambang WAKTU, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan terus-menerus hingga selesai.",
+                isTkaAsliLayout
+                  ? "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: pada kapsul 'Sisa Waktu : HH:MM:SS' di pojok kanan atas kartu soal, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan terus-menerus hingga selesai."
+                  : "  3) Timer Ketat Tanpa Jeda & Tanpa Tombol Off: di kotak timer atas maupun kotak mengambang WAKTU, DILARANG menyediakan tombol Jeda/Pause maupun tombol Off/Matikan. Countdown berjalan terus-menerus hingga selesai.",
                 "  4) Alert Peringatan Sisa Waktu (15, 10, 5, 2 Menit) & Waktu Habis: munculkan peringatan in-page yang jelas (modal/banner di dalam halaman — DILARANG memakai window.alert) saat sisa waktu mencapai 15, 10, 5, dan 2 menit (masing-masing 1 kali). Saat 00:00, tampilkan 'Waktu pengerjaan habis', langsung KUNCI semua input/opsi jawaban, dan finalisasi hasil pasca-submit.",
                 "  5) Larangan Bantuan & Bebas Gangguan Shopee Selama Ujian: sembunyikan/nonaktifkan tombol CEK per soal maupun ikon G Google Search selama ujian belum disubmit, DAN NONAKTIFKAN seluruh pemicu tab baru ke Shopee secara permanen (anggap const afclick = 1 dan jangan membuka Shopee dari tombol progres, kata WAKTU, kotak rekapitulasi, tombol reset, CEK, maupun pembahasan).",
-                "  6) Dialog Konfirmasi Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Ujian, WAJIB munculkan kotak konfirmasi in-page yang menanyakan: 'Apakah Anda yakin akan submit jawaban sekarang? Karena setelah submit, Anda tidak dapat lagi mengerjakan atau mengubah soal.' (tampilkan ringkasan jumlah soal terjawab vs belum terjawab, dengan tombol Kembali Mengerjakan dan Ya, Submit Sekarang).",
+                isTkaAsliLayout
+                  ? "  6) Dialog Konfirmasi & Peringatan Soal Ragu-ragu Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Tes, WAJIB periksa daftar soal yang masih dilabeli Ragu-ragu serta jumlah soal terjawab vs belum terjawab, lalu munculkan kotak konfirmasi in-page. Jika masih ada soal berstatus Ragu-ragu, WAJIB tampilkan peringatan eksplisit yang menyebutkan daftar nomor soalnya (misalnya: 'Soal nomor [2, 5, 12] masih dilabeli Ragu-ragu. Apakah Anda yakin akan tetap submit jawaban sekarang, atau ingin mengecek ulang?') dengan tombol 'Cek Ulang Soal Ragu-ragu' (otomatis melompat ke nomor ragu-ragu pertama / membuka Daftar Soal berwarna kuning), tombol 'Kembali Mengerjakan', dan tombol 'Ya, Tetap Submit Sekarang'."
+                  : "  6) Dialog Konfirmasi Sebelum Submit Selesai: ketika siswa menekan tombol Selesai & Submit Ujian, WAJIB munculkan kotak konfirmasi in-page yang menanyakan: 'Apakah Anda yakin akan submit jawaban sekarang? Karena setelah submit, Anda tidak dapat lagi mengerjakan atau mengubah soal.' (tampilkan ringkasan jumlah soal terjawab vs belum terjawab, dengan tombol Kembali Mengerjakan dan Ya, Submit Sekarang).",
                 ...(hasilRealExam === "announcement_only"
                   ? [
                       "  7) Hasil Pasca-Submit (SISTEM PENGUMUMAN — SKOR DISEMBUNYIKAN):",
@@ -3874,8 +3963,8 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 ...(realExamIdentityForm
                   ? [
                       "  8) Modal / Panel Form Identitas Peserta Baku Sebelum Ujian (SKEMA DETERMINISTIK & ANTI-VARIASI — SIAP SQLITE TEXT):",
-                      "     - Tampilkan Modal / Panel Form Identitas Peserta dengan wrapper WAJIB <form id='exam_identity_form'> dan tombol submit WAJIB <button type='submit' id='exam_submit_identity'> yang harus diisi lengkap dan disubmit sebelum ujian dimulai.",
-                      "     - ATURAN ANTI-VARIASI MUTLAK: DILARANG mengarang nama atribut name/id baru, menambah field ekstra (seperti NISN, email, token, nomor absen, atau tanggal lahir), mengurangi jumlah field, atau mengubah urutan field saat membuat maupun memperbarui/generate ulang soal di percobaan berikutnya.",
+                      "     - Bungkus Modal / Panel Form Identitas Peserta dengan kontainer WAJIB <div id='examIdentityOverlay' class='identity-overlay' data-exam-identity-overlay> berisi wrapper <form id='exam_identity_form'> dan tombol submit WAJIB <button type='submit' id='exam_submit_identity'> yang harus diisi lengkap dan disubmit sebelum ujian dimulai (saat disubmit, tambahkan class '.hidden' dan style 'display: none' pada #examIdentityOverlay agar tracker menunda timer Soal 1 hingga modal ditutup).",
+                      "     - ATURAN ANTI-VARIASI MUTLAK: DILARANG mengarang nama atribut name/id baru, menambah field ekstra (seperti NISN, email, token, nomor absen, atau tanggal lahir), mengurangi jumlah field, atau mengubah urutan field saat membuat maupun memperbarui/generate ulang soal di percobaan berikutnya. Pertahankan name & id baku di bawah ini sambil menambahkan atribut bantu 'data-profile-field' pada inputnya (mis. data-profile-field='phone' pada #exam_hp, 'username' pada #exam_nama_peserta, 'institution_name'/'school_name' pada #exam_institusi/#exam_instansi, 'grade_or_class' pada #exam_kelas/#exam_jenjang, 'position_or_role' pada #exam_jabatan).",
                       "     - STANDAR NOMOR HANDPHONE RAMAH SQLITE (WAJIB): Gunakan <input type='tel' name='hp' id='exam_hp' inputmode='numeric' autocomplete='tel' required>, lalu sediakan fungsi normalizePhoneForSqlite(raw) yang membersihkan spasi, tanda hubung (-), titik, kurung, dan mengubah awalan '+62' menjadi '62' (atau mempertahankan digit bersih '08xxxxxxxxxx' / '628xxxxxxxxxx' tanpa spasi/tanda strip) serta validasi regex /^(?:0|62)8[1-9][0-9]{7,11}$/. WAJIB simpan nomor HP sebagai tipe string / SQLite TEXT (DILARANG menyimpan sebagai INTEGER/NUMBER agar angka '0' di depan TIDAK terpotong dan tidak berubah menjadi notasi eksponensial).",
                       ...(realExamKategoriPeserta === "non_education"
                         ? [
@@ -3910,7 +3999,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                       "     - Implementasikan state machine penguncian antarmuka (examStage = 1 | 2 | 3) melalui fungsi applyExamButtonLocks() yang menyetel disabled & aria-disabled='true' secara ketat sambil mempertahankan atribut name dan id seluruh elemen:",
                       "     - TAHAP 1 (Sebelum Submit Identitas #exam_submit_identity): SEMUA tombol/kontrol di luar input di dalam #exam_identity_form dan #exam_submit_identity WAJIB berstatus disabled! Ini mencakup tombol opsi jawaban A/B/C/D/PGK/B-S/Menjodohkan, tombol CEK, Peta Nomor, Reset, Selesai & Koreksi, navigasi ◀/▶, pemilih tema warna, pengatur ukuran font A-/A/A+, ikon G Google, tautan Shopee, dan tombol bantuan lainnya. Timer BELUM berjalan di Tahap 1.",
                       "     - TAHAP 2 (Setelah Submit #exam_submit_identity, Sebelum Memilih Opsi Soal Pertama): Setelah #exam_submit_identity disubmit valid dan EXAM_PARTICIPANT_PAYLOAD tersimpan, kunci form identitas dan aktifkan HANYA pilihan/opsi jawaban pada SOAL PERTAMA agar peserta dapat memilih jawaban pertamanya (countdown timer otomatis mulai berjalan tepat saat klik opsi soal pertama). SEMUA tombol navigasi/utilitas lain di luar input/opsi soal pertama (Peta Nomor, Selesai Ujian, ◀/▶, Reset, CEK, tema, A-/A/A+, dan bantuan) WAJIB tetap disabled!",
-                      "     - TAHAP 3 (Setelah Opsi Soal Pertama Dipilih): Segera setelah opsi soal pertama dipilih, aktifkan tombol navigasi ujian yang diizinkan sesuai mode (◀ Sebelumnya, ▶ Selanjutnya, Peta ([Awal]–[Akhir]), dan tombol Selesai & Submit Ujian) sambil tetap menjaga konsistensi name/id elemen. Tombol CEK per soal, bocoran pembahasan, Reset, Jeda/Off timer, pemilih tema, A-/A/A+, ikon G, dan tautan Shopee TETAP disabled selama ujian berlangsung hingga waktu habis atau tombol Selesai & Submit Ujian dikonfirmasi."
+                      `     - TAHAP 3 (Setelah Opsi Soal Pertama Dipilih): Segera setelah opsi soal pertama dipilih, aktifkan tombol navigasi ujian yang diizinkan sesuai mode (${isTkaAsliLayout ? "◀ Soal sebelumnya, ☐ Ragu-ragu, Soal berikutnya ▶, Daftar Soal ⊞, INFORMASI SOAL" : "◀ Sebelumnya, ▶ Selanjutnya, Peta ([Awal]–[Akhir])"}, dan tombol Selesai & Submit Ujian) sambil tetap menjaga konsistensi name/id elemen. Tombol CEK per soal, bocoran pembahasan, Reset, Jeda/Off timer, pemilih tema, A-/A/A+, ikon G, dan tautan Shopee TETAP disabled selama ujian berlangsung hingga waktu habis atau tombol Selesai & Submit Ujian dikonfirmasi.`
                     ]
                   : [])
               ]
@@ -3941,26 +4030,36 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           ...modePengerjaanLines,
           "",
           "STANDAR HEADING, MENU & COUNTDOWN TIMER:",
-          `- Heading (tampilkan baris judul ini saja tanpa badge tahun ajaran atau subjudul terpisah): ${interpolateTokens(headingStandar)}.`,
-          `- Menu & navigasi interaktif: ${menuStandar}.`,
-          "  * Penulisan label tombol counter & Peta WAJIB ringkas:",
-          "    - Tombol penghitung progres soal HANYA menampilkan angka saja TANPA kata 'Terjawab' (misalnya '0/5' atau '0/50', dan berubah menjadi '3/5' saat 3 soal terisi).",
-          "    - Tombol Peta soal WAJIB ditulis 'Peta ([Awal]–[Akhir])' tanpa kata 'Nomor', menyesuaikan konteks rentang nomor soal pada halaman (misalnya 'Peta (46-50)' untuk 5 soal nomor 46–50, atau 'Peta (1–50)' untuk 50 soal).",
-          ...(/peta/i.test(menuStandar)
+          ...(isTkaAsliLayout
             ? [
-                "  * Kotak/panel Peta wajib dilengkapi tombol tanda '✕' di pojok kanan atas untuk menutup panel secara manual, serta auto-close otomatis menutup kembali setelah 6 detik sejak dibuka (gunakan clearTimeout saat ditutup manual, diklik nomor, atau dibuka ulang agar timer tidak bentrok)."
+                `- Heading & Identitas Tes (Model TKA Asli): tampilkan pada banner biru atas PUSMENDIK/ANBK (${interpolateTokens(headingStandar)}), sedangkan di dalam kartu soal putih tampilkan judul 'Soal nomor X' di kiri dan label mapel '${mapel}' di kanan atas.`,
+                "- Menu & Navigasi CBT Model TKA Asli: gunakan tombol biru 'INFORMASI SOAL', kapsul 'Sisa Waktu : HH:MM:SS', tombol biru 'Daftar Soal ⊞' (grid nomor 1..N dengan status Aktif, Terjawab biru, Ragu-ragu kuning #FFC107, Belum dijawab putih + tombol '✕' tutup; klik nomor langsung menuju soal), 3 tombol navigasi bawah berwarna ('◀ Soal sebelumnya' merah, '☐ Ragu-ragu' kuning toggle penanda ragu-ragu, 'Soal berikutnya ▶' biru / 'Selesai & Submit Tes'), serta notifikasi daftar nomor Ragu-ragu saat hendak submit agar peserta bisa memilih cek ulang atau tetap submit.",
+                modePeruntukanSoal === "real_exam"
+                  ? `- Posisi & perilaku Timer (${durasi} menit): tampilkan countdown 'Sisa Waktu : HH:MM:SS' di kapsul kanan atas kartu soal (tabular-nums, tetap terlihat jelas saat scroll di HP maupun desktop tanpa menutupi soal; tanpa tombol Jeda maupun Off${realExamStrictLock ? ", mulai berjalan saat opsi soal pertama dipilih pada Tahap 2" : ""}).`
+                  : `- Posisi & perilaku Timer (${durasi} menit): tampilkan countdown 'Sisa Waktu : HH:MM:SS' di kapsul kanan atas kartu soal (tabular-nums; mulai berjalan saat klik opsi pertama dan tetap terlihat rapi di HP maupun desktop).`
               ]
-            : []),
-          ...(headerAutoHidePeta
-            ? [
-                "- Perilaku Auto-Hide Panel Header Saat Scroll Down (Default Aktif):",
-                "  * Jadikan panel header sticky/fixed di atas layar, namun saat siswa menggulir halaman ke bawah (scroll down, mis. window.scrollY > 60px), panel header OTOMATIS menyusut/auto-hide (menyembunyikan judul, subjudul, badge, tombol angka '0/N', tombol 'Selesai & Koreksi Semua', 'A-/A/A+', pemilih tema, dan baris 'Reset'/timer atas) sehingga hanya menyisakan 1 BARIS TIPIS SAJA yang berisi tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)').",
-                "  * Ketika siswa menekan tombol 'Peta ([Awal]–[Akhir])' saat header dalam keadaan tersembunyi/menyusut, panel header penuh LANGSUNG MUNCUL KEMBALI (bersamaan dengan membuka/toggle kotak Peta soal), dan tetap muncul rapi sampai siswa menutup/menggulir halaman lebih lanjut; saat scroll kembali ke posisi paling atas (<= 30px), header penuh juga tampil normal."
-              ]
-            : []),
-          modePeruntukanSoal === "real_exam"
-            ? `- Posisi & label Timer (${durasi} menit): gunakan label 'WAKTU' (bukan 'TIME LEFT') pada kotak mengambang posisi default bottom-center yang dapat digeser (padding-bottom cukup agar tidak menutupi soal terbawah, tanpa margin kosong kanan)${realExamStrictLock ? ", mulai berjalan saat opsi soal pertama dipilih pada Tahap 2" : ""}.`
-            : `- Timer (${durasi} menit): ${timerStandar}. Pastikan tulisan label pada kotak timer mengambang WAJIB memakai kata 'WAKTU' (bukan 'TIME LEFT').`,
+            : [
+                `- Heading (tampilkan baris judul ini saja tanpa badge tahun ajaran atau subjudul terpisah): ${interpolateTokens(headingStandar)}.`,
+                `- Menu & navigasi interaktif: ${menuStandar}.`,
+                "  * Penulisan label tombol counter & Peta WAJIB ringkas:",
+                "    - Tombol penghitung progres soal HANYA menampilkan angka saja TANPA kata 'Terjawab' (misalnya '0/5' atau '0/50', dan berubah menjadi '3/5' saat 3 soal terisi).",
+                "    - Tombol Peta soal WAJIB ditulis 'Peta ([Awal]–[Akhir])' tanpa kata 'Nomor', menyesuaikan konteks rentang nomor soal pada halaman (misalnya 'Peta (46-50)' untuk 5 soal nomor 46–50, atau 'Peta (1–50)' untuk 50 soal).",
+                ...(/peta/i.test(menuStandar)
+                  ? [
+                      "  * Kotak/panel Peta wajib dilengkapi tombol tanda '✕' di pojok kanan atas untuk menutup panel secara manual, serta auto-close otomatis menutup kembali setelah 6 detik sejak dibuka (gunakan clearTimeout saat ditutup manual, diklik nomor, atau dibuka ulang agar timer tidak bentrok)."
+                    ]
+                  : []),
+                ...(headerAutoHidePeta
+                  ? [
+                      "- Perilaku Auto-Hide Panel Header Saat Scroll Down (Default Aktif):",
+                      "  * Jadikan panel header sticky/fixed di atas layar, namun saat siswa menggulir halaman ke bawah (scroll down, mis. window.scrollY > 60px), panel header OTOMATIS menyusut/auto-hide (menyembunyikan judul, subjudul, badge, tombol angka '0/N', tombol 'Selesai & Koreksi Semua', 'A-/A/A+', pemilih tema, dan baris 'Reset'/timer atas) sehingga hanya menyisakan 1 BARIS TIPIS SAJA yang berisi tombol 'Peta ([Awal]–[Akhir])' (mis. 'Peta (46-50)').",
+                      "  * Ketika siswa menekan tombol 'Peta ([Awal]–[Akhir])' saat header dalam keadaan tersembunyi/menyusut, panel header penuh LANGSUNG MUNCUL KEMBALI (bersamaan dengan membuka/toggle kotak Peta soal), dan tetap muncul rapi sampai siswa menutup/menggulir halaman lebih lanjut; saat scroll kembali ke posisi paling atas (<= 30px), header penuh juga tampil normal."
+                    ]
+                  : []),
+                modePeruntukanSoal === "real_exam"
+                  ? `- Posisi & label Timer (${durasi} menit): gunakan label 'WAKTU' (bukan 'TIME LEFT') pada kotak mengambang posisi default bottom-center yang dapat digeser (padding-bottom cukup agar tidak menutupi soal terbawah, tanpa margin kosong kanan)${realExamStrictLock ? ", mulai berjalan saat opsi soal pertama dipilih pada Tahap 2" : ""}.`
+                  : `- Timer (${durasi} menit): ${timerStandar}. Pastikan tulisan label pada kotak timer mengambang WAJIB memakai kata 'WAKTU' (bukan 'TIME LEFT').`
+              ]),
           ...(modePeruntukanSoal !== "real_exam" && effectiveShopeeUrl
             ? [
                 `- ATURAN TERPADU AFFILIATE SHOPEE & VARIABEL afclick PER HALAMAN (${effectiveShopeeUrl}):`,
@@ -3971,7 +4070,12 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 "    1) Tombol angka progress pengerjaan (mis. '0/50' atau '4/50'): jika diklik dan afclick != 1, panggil triggerShopeeAffiliateOnce('tombol_progress') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
                 "    2) Tulisan 'WAKTU' pada movable timer (menggantikan 'TIME LEFT'): jadikan kata 'WAKTU' dapat diklik (tanpa mengganggu fungsi drag geser timer maupun tombol Jeda/Lanjut/Off); jika kata 'WAKTU' diklik dan afclick != 1, panggil triggerShopeeAffiliateOnce('label_waktu') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
                 "    3) Kotak 'Rekapitulasi Hasil Latihan' (kartu display skor akhir / Benar Penuh / Kurang Tepat / Salah/Kosong): jika diklik di bagian mana pun dari kotak Rekapitulasi tersebut dan afclick != 1, panggil triggerShopeeAffiliateOnce('kotak_rekapitulasi') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1.",
-                "    4) Tombol 'Reset Semua Jawaban' saat angka timer masih utuh belum berkurang waktunya (remainingSeconds === INITIAL_DURATION_SECONDS): jika diklik saat waktu belum berkurang dan afclick != 1, panggil triggerShopeeAffiliateOnce('reset_timer_utuh') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 (jika waktu sudah berkurang atau afclick == 1, jalankan reset normal saja tanpa membuka Shopee)."
+                "    4) Tombol 'Reset Semua Jawaban' saat angka timer masih utuh belum berkurang waktunya (remainingSeconds === INITIAL_DURATION_SECONDS): jika diklik saat waktu belum berkurang dan afclick != 1, panggil triggerShopeeAffiliateOnce('reset_timer_utuh') untuk membuka tab baru ke SHOPEE_AFFILIATE_URL, kirim event dataLayer, dan set afclick = 1 (jika waktu sudah berkurang atau afclick == 1, jalankan reset normal saja tanpa membuka Shopee).",
+                ...(clickOutStatTracker
+                  ? [
+                      "  * INTEGRASI JALUR 1 CLICKOUTSTAT (data-position): Pada seluruh tautan/tombol pemicu Shopee (maupun tautan/tombol affiliate langsung atau wadah blok rekomendasinya), WAJIB sertakan atribut data-position='<posisi_snake_case>' (mis. atas_tombol_progress, atas_label_waktu, tengah_tombol_cek, tengah_kotak_pembahasan, bawah_kotak_rekapitulasi, atas_tombol_reset) — JANGAN ubah/hapus logika afclick dan JANGAN menaruh data-position pada tombol soal ujian atau kontainer raksasa <main>/<body>."
+                    ]
+                  : [])
               ]
             : []),
           ...(modePeruntukanSoal !== "real_exam" && tombolCekPerSoal
@@ -4423,9 +4527,54 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
                 obfuscateScope === "with_stem_stimulus"
                   ? "  * Cakupan: sandikan field answer, explanation, wrongReasons, SERTA stimulus dan stem di dalam array QUESTIONS; pastikan dekoder mengembalikan string HTML/SVG secara utuh sebelum dirender ke DOM saat DOMContentLoaded agar halaman tetap crawlable."
                   : "  * Cakupan: sandikan HANYA field answer, explanation, dan wrongReasons (biarkan stimulus dan stem terbaca normal di DOM untuk SEO).",
-                `  * Pertahankan secara utuh (JANGAN di-obfuscate): <!DOCTYPE html>, <head>, <title>, <meta>, <${"script"} type="application/ld+json">, CSS, struktur HTML (<header>, <main>, .q-card, .q-visual), tema, font control, peta, timer, tombol G, GTM, serta nama fungsi inti kuis (renderQuestions, checkSingleQuestion, gradeAllQuestions, resetAllAnswers, updateProgressAndMap).`,
+                `  * Pertahankan secara utuh (JANGAN di-obfuscate): <!DOCTYPE html>, <head>, <title>, <meta>, <${"script"} type="application/ld+json">, CSS, struktur HTML (<header>, <main>, <article class="q-card">, data-question-number, data-question-topic, .q-visual, #examIdentityOverlay), tema, font control, peta, timer, tombol G, GTM, skrip tracker send.js, serta nama fungsi inti kuis (renderQuestions, checkSingleQuestion, gradeAllQuestions, resetAllAnswers, updateProgressAndMap). Pastikan properti q.kisiNo dan q.topic di QUESTIONS tetap tersedia bersih untuk dataset DOM.`,
                 "  * Tipe hasil dekode WAJIB 100% identik: string tunggal untuk PG ('A'..'E'), array untuk PGK (['A','C']), objek pernyataan untuk BS ({ S1:'B', S2:'S' }), serta pasangan untuk Menjodohkan."
               ]
+            : []),
+          ...(clickOutStatTracker
+            ? (() => {
+                const resolvedTrackerCategory = (() => {
+                  if (trackerCategoryMode && trackerCategoryMode !== "auto") return trackerCategoryMode;
+                  const p = String(peruntukan || "").trim().toUpperCase();
+                  if (/\b(TKA|UTBK|SNBT)\b/.test(p)) return "TKA / UTBK";
+                  if (/\bCPNS\b/.test(p)) return "CPNS";
+                  if (/\bKEDINASAN\b/.test(p)) return "Kedinasan";
+                  if (/\bTPA\b/.test(p)) return "TPA";
+                  if (/\bPSAS\b/.test(p)) return "PSAS";
+                  if (/\bASAS\b/.test(p)) return "ASAS";
+                  if (/\b(SEMESTER|PAT|PAS|UAS)\b/.test(p)) return "Ujian Semesteran";
+                  if (/\b(PTS|UTS)\b/.test(p)) return "PTS / UTS";
+                  if (/\b(ULHAR|ULANGAN\s*HARIAN|UH)\b/.test(p)) return "Ulangan Harian";
+                  if (/\b(TRY\s*OUT|TO)\b/.test(p)) return "Try Out";
+                  return peruntukan || "ASAS";
+                })();
+                const cleanQuizTitle = `${mapel} ${kelas} • ${peruntukan}${tahun ? " " + tahun : ""}`.replace(/\s+/g, " ").trim();
+                return [
+                  "",
+                  "KOMPATIBILITAS TRACKER CLICKOUTSTAT (JALUR 1 SHOPEE & JALUR 2 EXAM TRACKER 6 DIMENSI):",
+                  "- ATURAN ISOLASI WAJIB:",
+                  `  1) Muat skrip pelacak tunggal ini di <head> atau tepat sebelum </body>: <${"script"} src="${trackerScriptUrl}" defer></${"script"}>`,
+                  "  2) JANGAN mengubah, menimpa, atau menghapus logika afclick / clickoutstat maupun event tombol Shopee (jika halaman memuat tautan/tombol Shopee atau affiliate lain, wajib pasang data-position='<posisi_snake_case>' seperti atas_soal, tengah_pembahasan, bawah_penutup pada link/tombol atau wadah langsungnya — DILARANG menaruh data-position pada <main>/<body> atau tombol soal ujian).",
+                  "  3) JANGAN membuat fetch() manual ke endpoint tracker ujian — seluruh pelacakan waktu, perpindahan soal, tab blur/visibilitychange, revisi jawaban, Ragu-ragu, dan koreksi otomatis dibaca oleh send.js dari kontrak DOM berikut:",
+                  "- BAGIAN 1 — META PAKET, IDENTITAS PRA-TES & KONTRAK DOM KARTU SOAL:",
+                  "  * Meta Paket & Kategori Tes di <head> (WAJIB):",
+                  `    - <meta name="quiz-title" content="${cleanQuizTitle}" />`,
+                  `    - <meta name="test-category" content="${resolvedTrackerCategory}" /> (gunakan kategori baku konsisten: TKA / UTBK | CPNS | Kedinasan | TPA | PSAS | ASAS | Ujian Semesteran | PTS / UTS | Ulangan Harian | Try Out)`,
+                  `    - <meta name="subject" content="${mapel}" /> dan <meta name="grade" content="${kelas}" />`,
+                  "  * Modal / Form Identitas Pra-Tes (Jika Ada): bungkus dengan id='examIdentityOverlay' (class 'identity-overlay', data-exam-identity-overlay), dan tambahkan class '.hidden' atau 'display: none' saat peserta klik Mulai agar timer Soal 1 ditahan selama modal terbuka. Beri atribut data-profile-field ('test_user_id', 'username', 'school_name'/'institution_name', 'grade_or_class', 'city', 'phone'/'email'/'position_or_role') pada inputnya dan simpan profil ke window.EXAM_PARTICIPANT_PAYLOAD (serta localStorage key 'EXAM_PARTICIPANT_PAYLOAD').",
+                  "  * Struktur Kartu Soal (Semua Mode: Scroll Penuh maupun 1-Soal-Per-Slide): setiap butir soal WAJIB dibungkus <article class='q-card' id='soal-1..N'> sesuai urutan tampil DOM, dengan 2 atribut wajib:",
+                  "    - data-question-number: nomor butir ASLI/permanen dari bank soal (String(q.kisiNo ?? q.displayNo)), meskipun soal diacak (buildShuffledExamQuestions) sehingga displayNo berubah menjadi 1..N agar agregasi lintas peserta tetap membandingkan butir asli yang sama.",
+                  "    - data-question-topic: nama topik/indikator/subtes yang bersih & konsisten (3–6 topik per paket, JANGAN campur tag 'PG'/'C3'/'HOTS' ke dalam data-question-topic; taruh tag tipe/kognitif di pill .q-tags terpisah).",
+                  "    - Di dalam renderQuestions(), tempelkan tepat setelah article.dataset.qIndex = qIdx;: article.dataset.questionNumber = String(q.kisiNo ?? q.displayNo); article.dataset.questionTopic = q.topic || '';",
+                  "- BAGIAN 2 — KONTRAK DOM PENGUKURAN ANALISIS 6 DIMENSI:",
+                  "  1) Pilihan Opsi & Deteksi Distraktor: PG/PGK gunakan .option-card atau .opt-btn dengan data-opt-key='A'..'E' huruf kapital, toggle .selected / .is-selected dan aria-pressed='true' saat dipilih (untuk PGK beri teks 'PGK'/'Kompleks' di .q-tags atau .opt-checkbox-mark); Benar-Salah bungkus tiap pernyataan di <tr class='bs-row'> berisi .bs-btn ('B'/'S' dengan .selected); Menjodohkan gunakan <select> di dalam .q-card. Pisahkan tombol non-jawaban (.btn-cek, .btn-ragu, .google-g-btn, .exp-box/.explanation-box) agar tidak memicu answer_changes palsu.",
+                  "  2) Penanda Koreksi, Skor Akhir & Dampak Revisi: pakai tombol .btn-cek (id='cek-btn-<id>'), #gradeAllBtn (scroll mode) atau #submitAllBtn -> #confirmSubmitNowBtn (slide/simulasi), serta #resetAllBtn. Pasca-koreksi tampilkan .exp-box.visible (atau .explanation-box.visible) dengan badge .exp-status.ok / .partial / .bad (atau .exp-status-badge), tandai opsi .correct-opt/.is-correct-reveal & .wrong-opt/.is-wrong-reveal, pasang data-answer-status='correct|partial|wrong|unanswered' dan data-correct-answer pada .q-card, serta tampilkan skor angka 0–100 di #statScore / .score-big / [data-exam-score].",
+                  "  3) Navigasi & Peta Soal: bungkus peta dengan .map-grid / .map-panel / .question-map berisi tombol .map-num-btn ber-atribut data-nav-question='<kisiNo>' (teks tombol tetap displayNo 1..N); bungkus prev/next di .slide-nav-bar / .quiz-nav dengan id/class mengandung 'prev'/'next'/'sebelum'/'selanjut'; tetap izinkan peserta melewati soal kosong lalu kembali lagi lewat peta.",
+                  "  4) Tombol 'Ragu-ragu': wajib sediakan tombol toggle per kartu dengan class '.btn-ragu' dan atribut 'data-ragu-btn' (toggle .is-ragu + aria-pressed='true' pada tombol dan data-ragu='true' / .is-ragu pada .q-card). ISOLASI KATA KUNCI: DILARANG memberi class .option-card/.opt-btn atau id/class/data-action berisi 'prev'/'next'/'kembali' pada tombol Ragu-ragu. Sinkronkan status kuning .is-ragu ke .map-num-btn (tanpa mengubah data-nav-question kisiNo), tampilkan peringatan daftar nomor Ragu-ragu di modal konfirmasi sebelum #confirmSubmitNowBtn, kunci .btn-ragu pasca-koreksi, dan bersihkan seluruh state Ragu-ragu saat #resetAllBtn.",
+                  "- BAGIAN 3 — KUALITAS PSIKOMETRIK MATERI SOAL & PENGECOH:",
+                  "  * Kelompokkan butir soal menjadi 3–6 nama topik (topic) yang seragam ejaannya; susun sebaran kesulitan (recall cepat, prosedural multi-langkah, dan HOTS bertingkat) dengan kisiNo terurut rapi (level C1–C6/L1–L3 taruh di .q-tags terpisah); bangun seluruh opsi pengecoh dari miskonsepsi nyata (bukan asal) lengkap dengan pembahasan diagnostik per opsi (wrongReasons)."
+                ];
+              })()
             : []),
           ...(uploadedBoilerplate || externalStaticAssets
             ? [
@@ -4692,7 +4841,16 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         `height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`,
         "<!-- End Google Tag Manager (noscript) -->"
       ].join("\n");
+      const DEFAULT_TRACKER_SCRIPT_URL = "https://clickoutstat.pages.dev/send.js";
       let isRestoringFormState = true;
+
+      function syncClickOutStatUI() {
+        const cb = document.getElementById("chkClickOutStatTracker");
+        const grp = document.getElementById("clickOutStatConfigGroup");
+        if (cb && grp) {
+          grp.style.display = cb.checked ? "grid" : "none";
+        }
+      }
 
       function getPersistableFormFields() {
         return Array.from(
@@ -4731,6 +4889,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           }
           syncGhPathsWithBlok1(true);
           syncModePeruntukanUI();
+          syncClickOutStatUI();
           syncMainModelRangeUI();
           syncBatchOptionsUI(1);
           return;
@@ -4812,6 +4971,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         }
 
         syncModePeruntukanUI();
+        syncClickOutStatUI();
         syncMainModelRangeUI();
         const savedBatchStep = Object.prototype.hasOwnProperty.call(savedState, "selBatchStep")
           ? parseInt(savedState.selBatchStep, 10) || 1
@@ -4996,6 +5156,14 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
         });
       });
 
+      const chkClickOutStatTrackerEl = document.getElementById("chkClickOutStatTracker");
+      if (chkClickOutStatTrackerEl) {
+        chkClickOutStatTrackerEl.addEventListener("change", () => {
+          syncClickOutStatUI();
+          updatePromptOutput();
+        });
+      }
+
       const btnPresetGtmOfficial = document.getElementById("btnPresetGtmOfficial");
       if (btnPresetGtmOfficial) {
         btnPresetGtmOfficial.addEventListener("click", () => {
@@ -5019,6 +5187,37 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             showFlashAlert("Template HTML/CSS/JS tautan pengumuman & download sertifikat disisipkan.");
           }
         });
+      }
+
+      function applyModelTkaAsliPreset(forceRealExamMode = false) {
+        const selectMatchingOption = (selectEl, pattern) => {
+          if (!selectEl) return;
+          const idx = Array.from(selectEl.options).findIndex((opt) => pattern.test(opt.value) || pattern.test(opt.text));
+          if (idx >= 0) selectEl.selectedIndex = idx;
+        };
+        if (forceRealExamMode) {
+          const modeSel = document.getElementById("selModePeruntukanSoal");
+          if (modeSel) modeSel.value = "real_exam";
+          syncModePeruntukanUI();
+        }
+        selectMatchingOption(document.getElementById("selPaletWarna"), /Model TKA Asli/i);
+        selectMatchingOption(document.getElementById("selUkuranHeader"), /Model TKA Asli/i);
+        selectMatchingOption(document.getElementById("selModeFokus"), /Model TKA Asli/i);
+        const autoHideCb = document.getElementById("chkHeaderAutoHidePeta");
+        if (autoHideCb) autoHideCb.checked = false;
+        updatePromptOutput();
+        if (typeof showFlashAlert === "function") {
+          showFlashAlert("Layout & Palet Warna Model TKA Asli (PUSMENDIK / ANBK) diterapkan.");
+        }
+      }
+
+      const btnPresetModelTkaAsli = document.getElementById("btnPresetModelTkaAsli");
+      if (btnPresetModelTkaAsli) {
+        btnPresetModelTkaAsli.addEventListener("click", () => applyModelTkaAsliPreset(false));
+      }
+      const btnPresetRealExamTkaAsli = document.getElementById("btnPresetRealExamTkaAsli");
+      if (btnPresetRealExamTkaAsli) {
+        btnPresetRealExamTkaAsli.addEventListener("click", () => applyModelTkaAsliPreset(true));
       }
 
       const btnRefreshAssetTimestamp = document.getElementById("btnRefreshAssetTimestamp");
@@ -5318,6 +5517,7 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
             const pubBaseVal = document.getElementById("inpPublishBaseUrl").value.trim();
             if (pubBaseVal) seoNotes.push(`Target: ${pubBaseVal}`);
             if (document.getElementById("inpSeoSnippets").value.trim() !== "") seoNotes.push("Snippet GTM/GA/AdSense/GSC");
+            if (document.getElementById("chkClickOutStatTracker").checked) seoNotes.push("Tracker ClickOutStat (/send.js)");
             if (document.getElementById("chkSvgMitigasiStrict").checked) seoNotes.push("Mitigasi SVG + Aset Lokal");
             if (document.getElementById("chkGhRawImages").checked) seoNotes.push("Gambar GitHub Raw (N.png)");
             if (document.getElementById("chkImgZoomModal").checked) seoNotes.push("Modal Zoom Gambar");
@@ -5586,6 +5786,10 @@ height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&l
           document.getElementById("chkGooglebotCrawlable").checked = true;
           document.getElementById("inpPublishBaseUrl").value = DEFAULT_PUBLISH_BASE_URL;
           document.getElementById("inpSeoSnippets").value = DEFAULT_SEO_SNIPPETS;
+          document.getElementById("chkClickOutStatTracker").checked = true;
+          document.getElementById("inpTrackerScriptUrl").value = DEFAULT_TRACKER_SCRIPT_URL;
+          document.getElementById("selTrackerTestCategory").selectedIndex = 0;
+          syncClickOutStatUI();
           document.getElementById("chkObfuscateQuestions").checked = true;
           document.getElementById("selObfuscateScope").selectedIndex = 0;
 
